@@ -16,6 +16,7 @@ Ajukan pertanyaan ini kepada klien/user untuk mengumpulkan data:
 7. **[D7] Visual Style & Typography:** Apakah ada preferensi font dasar? (Misal: Modern sans-serif, elegan serif).
 8. **[D8] Primary & Secondary Color:** Apa hex code warna utama dan sekunder brand Anda?
 9. **[D9] Hashtag Style:** Apa hashtag kampanye yang akan ditaruh di akhir halaman?
+10. **[D10] Aset Logo:** Apakah Anda sudah memiliki file Logo asli? (Jika ada, sebutkan lokasinya atau upload. Jika belum ada, bilang belum agar AI membuatkan logo teks/judul).
 
 ---
 *Setelah user melengkapi formulir ini, AI berhak melanjutkan ke Fase Konstruksi JSON.*

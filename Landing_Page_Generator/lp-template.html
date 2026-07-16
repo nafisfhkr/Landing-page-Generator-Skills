@@ -21,12 +21,32 @@
 </head>
 <body>
 
+  <!-- Navigation / Logo Bar -->
+  <nav id="navbar" class="navbar">
+    <div class="container">
+      <div id="brand-logo-container" class="brand-logo">
+        <!-- Logo Image or Text will be injected here -->
+      </div>
+    </div>
+  </nav>
+
   <!-- [P1] Hero Section -->
   <section id="hero" class="section hero scroll-reveal">
-    <div class="container">
-      <h1 id="hero-headline">Headline</h1>
-      <p id="hero-subheadline">Subheadline</p>
-      <a href="#cta" id="hero-cta" class="btn btn-primary">CTA</a>
+    <div class="container hero-container">
+      <div class="hero-content">
+        <h1 id="hero-headline">Headline</h1>
+        <p id="hero-subheadline">Subheadline</p>
+        
+        <!-- Hero Stats (Optional) -->
+        <div id="hero-stats" class="hero-stats">
+          <!-- JSON Injected Here -->
+        </div>
+
+        <a href="#cta" id="hero-cta" class="btn btn-primary btn-large">CTA</a>
+      </div>
+      <div class="hero-image-wrapper">
+        <img id="hero-image" src="assets/placeholder-hero.jpg" alt="Hero Visual">
+      </div>
     </div>
   </section>
 

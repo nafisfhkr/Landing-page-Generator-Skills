@@ -2,15 +2,34 @@
   "brand": "Nama Brand Klien",
   "tagline": "Tagline/Slogan Utama",
   "theme": {
+    "logo_url": "",
     "primary_color": "#000000",
     "secondary_color": "#FFFFFF",
     "font_family": "Inter, sans-serif"
   },
   "sections": {
     "hero": {
-      "headline": "Headline Utama (dari Tagline)",
+      "headline": "Headline Utama <span>Teks Highlight</span>",
       "subheadline": "Kalimat penjelas hook",
-      "cta_text": "Teks Tombol CTA"
+      "cta_text": "Teks Tombol CTA",
+      "image_url": "",
+      "stats": [
+        {
+          "icon": "🏆",
+          "value": "50+",
+          "label": "Proyek Selesai"
+        },
+        {
+          "icon": "👥",
+          "value": "30+",
+          "label": "Klien Puas"
+        },
+        {
+          "icon": "✅",
+          "value": "99%",
+          "label": "Success Rate"
+        }
+      ]
     },
     "pas": {
       "problem": "Rasa sakit audiens",
