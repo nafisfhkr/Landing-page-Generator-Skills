@@ -1,0 +1,21 @@
+.final-cta {
+  background-color: var(--primary-color); 
+  color: #fff; 
+  text-align: center;
+  padding: var(--space-xxl) 0;
+}
+
+.final-cta h2 { 
+  color: #fff; 
+  margin-bottom: var(--space-lg); 
+}
+
+.final-cta .btn { 
+  background-color: #fff; 
+  color: var(--primary-color); 
+}
+
+.final-cta .btn:hover {
+  background-color: var(--bg-light);
+  transform: translateY(-2px);
+}

@@ -1,0 +1,23 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-lg);
+}
+
+.grid-item {
+  background: #fff; 
+  padding: var(--space-lg); 
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.grid-item:hover { 
+  transform: translateY(-5px); 
+}
+
+.grid-icon { 
+  font-size: 3rem; 
+  margin-bottom: 1rem; 
+}
