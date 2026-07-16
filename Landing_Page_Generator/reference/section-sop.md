@@ -1,0 +1,52 @@
+# SOP Copywriting: 8 Pola Seksi Baku (P1-P8)
+
+Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruksi. Tulis konten pemasaran seolah-olah Anda adalah *copywriter* kelas atas yang berfokus pada konversi penjualan. Pastikan gaya bahasa selalu mematuhi **[D6] Tone of Voice** dan DILARANG mengandung **[D4] Banned Content**.
+
+## [P1] Hero Section
+- **Tujuan:** Memancing ketertarikan instan (*hook*) dalam 3 detik pertama.
+- **Copywriting:** 
+  - Gunakan **[D1] Tagline** sebagai `headline` masif.
+  - Tambahkan 1 kalimat sub-headline penjelas.
+  - Tampilkan tombol utama menggunakan **[D5] Standard CTA**.
+
+## [P2] Problem-Agitation-Solution (PAS)
+- **Tujuan:** Menyadarkan audiens akan masalahnya dan memberikan empati.
+- **Copywriting:** 
+  - **Problem:** Tulis masalah spesifik yang dihadapi **[D3] Target Audience**.
+  - **Agitation:** "Kipas" masalah tersebut agar terasa mendesak (Apa ruginya jika tidak diselesaikan?).
+  - **Solution:** Perkenalkan brand ini sebagai pahlawan jalan keluar instan.
+
+## [P3] Layanan / Grid
+- **Tujuan:** Menjabarkan fitur/servis yang konkret dan mudah dibaca.
+- **Copywriting:** 
+  - Pecah layanan menjadi poin array terstruktur (disarankan genap: 4 atau 6). 
+  - Setiap layanan punya *Icon/Emoji*, *Judul Pendek*, dan *Deskripsi* maksimal 2 kalimat.
+
+## [P4] Why Us / Keunggulan
+- **Tujuan:** Membangun *Unique Selling Proposition* (USP). Mengapa harus kami?
+- **Copywriting:** 
+  - Ekstrak intisari dari **[D2] Visi & Misi**.
+  - Ubah menjadi argumen keunggulan yang tidak terbantahkan.
+
+## [P5] Testimonial & Portfolio
+- **Tujuan:** Menghilangkan rasa skeptis menggunakan *Social Proof*.
+- **Copywriting:** 
+  - Jika klien tidak memberi data asli, buat *dummy* 3-4 testimoni realistis dengan pujian terhadap efektivitas solusi yang ditawarkan.
+
+## [P6] FAQ (Akordion)
+- **Tujuan:** Menghilangkan pertanyaan di benak klien yang berpotensi membatalkan pembelian.
+- **Copywriting:** 
+  - Sebarkan **[D4] Key Vocabulary** di dalam daftar pertanyaan ini.
+  - Susun 4-5 pertanyaan umum yang sering ditanyakan pembeli (Contoh harga, garansi, proses).
+
+## [P7] Final CTA
+- **Tujuan:** Menarik tuas emosi terakhir untuk memaksa konversi/klik.
+- **Copywriting:** 
+  - Tulis headline ajakan yang memicu *Fear of Missing Out* (FOMO).
+  - Tampilkan **[D5] Standard CTA** dengan tombol berukuran paling dominan.
+
+## [P8] Trust Badge & Footer
+- **Tujuan:** Meninggalkan kesan profesional penutup.
+- **Copywriting:** 
+  - Tuliskan klaim bergaransi atau lencana kepuasan.
+  - Tutup halaman dengan **[D9] Hashtag Style** sebagai penegas memori *brand*.

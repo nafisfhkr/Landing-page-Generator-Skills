@@ -1,0 +1,25 @@
+/* Token Identitas Visual Global (:root) */
+:root {
+  /* Akan di-override oleh AI berdasarkan D8 dan D7 */
+  --primary-color: #007bff;
+  --secondary-color: #6c757d;
+  
+  /* Neutral Colors */
+  --bg-light: #f8f9fa;
+  --bg-dark: #212529;
+  --text-main: #333333;
+  --text-muted: #666666;
+
+  /* Typography */
+  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Spacing System */
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 5rem;
+  --space-xxl: 8rem;
+
+  /* Layout Boundaries */
+  --max-width: 1200px;
+}

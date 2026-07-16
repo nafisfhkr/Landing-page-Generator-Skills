@@ -1,0 +1,58 @@
+{
+  "brand": "Nama Brand Klien",
+  "tagline": "Tagline/Slogan Utama",
+  "theme": {
+    "primary_color": "#000000",
+    "secondary_color": "#FFFFFF",
+    "font_family": "Inter, sans-serif"
+  },
+  "sections": {
+    "hero": {
+      "headline": "Headline Utama (dari Tagline)",
+      "subheadline": "Kalimat penjelas hook",
+      "cta_text": "Teks Tombol CTA"
+    },
+    "pas": {
+      "problem": "Rasa sakit audiens",
+      "agitation": "Konsekuensi masalah",
+      "solution": "Jalan keluar (produk ini)"
+    },
+    "grid_layanan": [
+      {
+        "icon": "🚀",
+        "title": "Nama Layanan 1",
+        "description": "Penjelasan singkat layanan 1"
+      },
+      {
+        "icon": "⚡",
+        "title": "Nama Layanan 2",
+        "description": "Penjelasan singkat layanan 2"
+      }
+    ],
+    "why_us": [
+      "Argumen USP 1 (dari Misi)",
+      "Argumen USP 2",
+      "Argumen USP 3"
+    ],
+    "testimonial": [
+      {
+        "name": "Budi Santoso",
+        "feedback": "Hasilnya luar biasa, masalah saya selesai!"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Apakah ini bergaransi?",
+        "answer": "Tentu saja, kami memberikan garansi uang kembali."
+      }
+    ],
+    "final_cta": {
+      "headline": "Jangan tunggu lagi, mulai sekarang!",
+      "cta_text": "Teks Tombol CTA"
+    },
+    "footer": {
+      "trust_badge": "Dipercaya oleh 1.000+ pelanggan",
+      "hashtag": "#TulisHashtagDisini"
+    }
+  }
+}

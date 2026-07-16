@@ -1,0 +1,23 @@
+.why-us .usp-list {
+  list-style: none; 
+  max-width: 800px; 
+  margin: 0 auto;
+}
+
+.why-us .usp-list li {
+  display: flex; 
+  align-items: center; 
+  margin-bottom: var(--space-md);
+  font-size: 1.1rem; 
+  background: #fff; 
+  padding: 1rem; 
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.why-us .checkmark {
+  color: var(--primary-color); 
+  font-weight: bold; 
+  margin-right: 1rem; 
+  font-size: 1.5rem;
+}

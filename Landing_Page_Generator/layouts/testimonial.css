@@ -1,0 +1,22 @@
+.testimonial-grid {
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+  gap: var(--space-lg);
+}
+
+.testi-card {
+  background: #fff; 
+  padding: var(--space-lg); 
+  border-radius: 8px; 
+  font-style: italic;
+  border-left: 4px solid var(--primary-color);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.testi-card .name { 
+  font-weight: bold; 
+  font-style: normal; 
+  margin-top: 1rem; 
+  text-align: right; 
+  color: var(--primary-color);
+}

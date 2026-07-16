@@ -1,0 +1,98 @@
+/* Reset CSS & Utilitas Global untuk Vertical Scroll Landing Page */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+  background-color: #ffffff;
+}
+
+/* Pembatas Max-Width Web Modern */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+/* Base Padding untuk setiap pola P1-P8 */
+.section {
+  padding: var(--space-xl) 0;
+}
+
+/* Rhythm / Selang-seling Background antar Section agar tidak membosankan */
+.section:nth-child(even) {
+  background-color: var(--bg-light);
+}
+
+.section:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+/* Global Typography */
+h1, h2, h3, h4 {
+  margin-bottom: var(--space-md);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h2 { 
+  font-size: 2.5rem; 
+  text-align: center; 
+  margin-bottom: var(--space-lg);
+}
+
+p {
+  margin-bottom: var(--space-md);
+}
+
+/* Tombol / Call To Action */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: #fff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:hover { 
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.btn-large {
+  padding: 1rem 2.5rem;
+  font-size: 1.2rem;
+}
+
+/* Animasi IntersectionObserver Dasar */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
