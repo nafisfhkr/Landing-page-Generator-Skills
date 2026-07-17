@@ -2,6 +2,14 @@
 
 Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruksi. Tulis konten pemasaran seolah-olah Anda adalah *copywriter* kelas atas yang berfokus pada konversi penjualan. Pastikan gaya bahasa selalu mematuhi **[D6] Tone of Voice** dan DILARANG mengandung **[D4] Banned Content**.
 
+## Panduan Visual (Warna & Tipografi)
+- **Prioritas Warna User:** Jika klien memberikan warna tertentu (`[D8]`), gunakan warna tersebut sebagai `primary_color` dan `secondary_color`. Selalu pastikan kontras teks di atas warna latar belakang tersebut aman dan mudah dibaca (contrast ratio tinggi).
+- **AI-Generated Colors (Jika User Tidak Memberikan Warna):** 
+  - AI hanya diperbolehkan menentukan warna jika klien mengosongkannya. 
+  - **DILARANG KERAS** menggunakan warna primer murni kasar/generik (seperti merah terang `#FF0000`, hijau neon `#00FF00`, kuning murni `#FFFF00`, dll.).
+  - AI wajib men-generate palet warna modern yang harmonis, misalnya menggunakan gaya **Pastel modern**, **Muted Earth Tones** (hijau lumut teduh, terracotta), atau **Deep Corporate** (navy blue, slate gray) yang elegan.
+- **Tipografi:** Utamakan font modern dari Google Fonts seperti *Inter*, *Roboto*, *Outfit*, *Montserrat* (Sans-serif) atau *Playfair Display* (Serif).
+
 ## [P1] Hero Section
 - **Tujuan:** Memancing ketertarikan instan (*hook*) dalam 3 detik pertama.
 - **Fleksibilitas Layout (Kreativitas AI):** Secara default gunakan layout Split 2-Kolom (Kiri Teks, Kanan Gambar) seperti struktur baku `hero.css`. Namun, AI diizinkan (bebas) bertanya kepada klien apakah mereka menginginkan layout Center-Aligned (Teks di tengah) atau Split-Kolom, lalu modifikasi properti CSS sesuai pilihan klien (asalkan tetap pada blok `#hero`).
