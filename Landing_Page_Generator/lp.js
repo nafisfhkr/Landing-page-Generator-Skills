@@ -175,6 +175,6 @@ function renderLandingPage(config) {
   // P8: Footer / Trust Badge
   if (sections.footer) {
     if(document.getElementById("trust-badge")) document.getElementById("trust-badge").textContent = sections.footer.trust_badge || "";
-    if(document.getElementById("hashtag")) document.getElementById("hashtag").textContent = sections.footer.hashtag || "";
+    if(document.getElementById("copyright")) document.getElementById("copyright").textContent = sections.footer.copyright || "";
   }
 }

@@ -9,6 +9,7 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
   - Gunakan **[D1] Tagline** sebagai `headline` masif.
   - Tambahkan 1 kalimat sub-headline penjelas.
   - Tampilkan tombol utama menggunakan **[D5] Standard CTA**.
+  - Jika menampilkan statistik / trust indicators, gunakan tag HTML **FontAwesome** untuk ikonnya (seperti `<i class="fa-solid fa-trophy"></i>`). **DILARANG** menggunakan emoji seperti 🏆 atau ✅.
 
 ## [P2] Problem-Agitation-Solution (PAS)
 - **Tujuan:** Menyadarkan audiens akan masalahnya dan memberikan empati.
@@ -21,7 +22,8 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
 - **Tujuan:** Menjabarkan fitur/servis yang konkret dan mudah dibaca.
 - **Copywriting:** 
   - Pecah layanan menjadi poin array terstruktur (disarankan genap: 4 atau 6). 
-  - Setiap layanan punya *Icon/Emoji*, *Judul Pendek*, dan *Deskripsi* maksimal 2 kalimat.
+  - Setiap layanan wajib memiliki **Ikon profesional dari library FontAwesome** (ditulis dalam bentuk tag HTML utuh seperti `<i class="fa-solid fa-bolt"></i>`). **DILARANG KERAS** menggunakan emoji/emoticon karena terkesan tidak profesional (AI Slop).
+  - Setiap layanan memiliki *Judul Pendek* dan *Deskripsi* maksimal 2 kalimat.
 
 ## [P4] Why Us / Keunggulan
 - **Tujuan:** Membangun *Unique Selling Proposition* (USP). Mengapa harus kami?
@@ -50,4 +52,4 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
 - **Tujuan:** Meninggalkan kesan profesional penutup.
 - **Copywriting:** 
   - Tuliskan klaim bergaransi atau lencana kepuasan.
-  - Tutup halaman dengan **[D9] Hashtag Style** sebagai penegas memori *brand*.
+  - Tutup halaman dengan informasi **Copyright resmi** yang mencantumkan nama perusahaan dan tahun berjalan (Contoh: `© 2026 TechNova. All Rights Reserved.`). **DILARANG** menggunakan hashtag mentah.

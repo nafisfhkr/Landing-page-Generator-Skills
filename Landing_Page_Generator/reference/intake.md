@@ -13,9 +13,9 @@ Ajukan pertanyaan ini kepada klien/user untuk mengumpulkan data:
 4. **[D4] Key Vocabulary & Banned Content:** Kata kunci spesifik apa yang wajib digunakan? Dan adakah kata pantangan (misal: "murahan", "bajakan") yang DILARANG keras ditulis?
 5. **[D5] Standard CTA:** Apa teks tombol ajakan utama (Call to Action) yang Anda inginkan? (Contoh: "Konsultasi Gratis", "Beli Sekarang").
 6. **[D6] Tone of Voice:** Bagaimana gaya bahasa penulisannya? (Contoh: Profesional, Santai, Edukatif, Agresif).
-7. **[D7] Visual Style & Typography:** Apakah ada preferensi font dasar? (Misal: Modern sans-serif, elegan serif).
-8. **[D8] Primary & Secondary Color:** Apa hex code warna utama dan sekunder brand Anda?
-9. **[D9] Hashtag Style:** Apa hashtag kampanye yang akan ditaruh di akhir halaman?
+7. **[D7] Visual Style & Typography:** Tawarkan pilihan font dasar Google Fonts kepada user. (Misal: Modern Sans-Serif seperti *Inter*, *Roboto*, *Outfit*, atau Serif Elegan seperti *Playfair Display*, *Lora*). Tanyakan mana yang mereka inginkan.
+8. **[D8] Primary & Secondary Color:** Apa hex code warna utama dan sekunder brand Anda? **PENTING UNTUK AI:** Pastikan warna latar belakang dan teks memiliki kontras yang tinggi (misal: jangan meletakkan teks putih di atas tombol kuning terang; gunakan warna gelap untuk teks jika latar belakang terang, dan sebaliknya).
+9. **[D9] Copyright & Nama Perusahaan:** Bagaimana tulisan hak cipta (copyright) resmi di bagian bawah/footer yang Anda inginkan? (Contoh: `© 2026 TechNova. All Rights Reserved.`).
 10. **[D10] Aset Logo:** Apakah Anda sudah memiliki file Logo asli? (Jika ada, sebutkan lokasinya atau upload. Jika belum ada, bilang belum agar AI membuatkan logo teks/judul).
 
 ---
