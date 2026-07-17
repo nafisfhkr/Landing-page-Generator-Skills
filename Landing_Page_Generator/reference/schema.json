@@ -2,15 +2,34 @@
   "brand": "Nama Brand Klien",
   "tagline": "Tagline/Slogan Utama",
   "theme": {
+    "logo_url": "",
     "primary_color": "#000000",
     "secondary_color": "#FFFFFF",
     "font_family": "Inter, sans-serif"
   },
   "sections": {
     "hero": {
-      "headline": "Headline Utama (dari Tagline)",
+      "headline": "Headline Utama <span>Teks Highlight</span>",
       "subheadline": "Kalimat penjelas hook",
-      "cta_text": "Teks Tombol CTA"
+      "cta_text": "Teks Tombol CTA",
+      "image_url": "",
+      "stats": [
+        {
+          "icon": "<i class=\"fa-solid fa-trophy\"></i>",
+          "value": "50+",
+          "label": "Proyek Selesai"
+        },
+        {
+          "icon": "<i class=\"fa-solid fa-users\"></i>",
+          "value": "30+",
+          "label": "Klien Puas"
+        },
+        {
+          "icon": "<i class=\"fa-solid fa-circle-check\"></i>",
+          "value": "99%",
+          "label": "Success Rate"
+        }
+      ]
     },
     "pas": {
       "problem": "Rasa sakit audiens",
@@ -19,12 +38,12 @@
     },
     "grid_layanan": [
       {
-        "icon": "🚀",
+        "icon": "<i class=\"fa-solid fa-rocket\"></i>",
         "title": "Nama Layanan 1",
         "description": "Penjelasan singkat layanan 1"
       },
       {
-        "icon": "⚡",
+        "icon": "<i class=\"fa-solid fa-bolt\"></i>",
         "title": "Nama Layanan 2",
         "description": "Penjelasan singkat layanan 2"
       }
@@ -52,7 +71,7 @@
     },
     "footer": {
       "trust_badge": "Dipercaya oleh 1.000+ pelanggan",
-      "hashtag": "#TulisHashtagDisini"
+      "copyright": "© 2026 Nama Perusahaan. All Rights Reserved."
     }
   }
 }

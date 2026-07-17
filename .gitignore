@@ -3,3 +3,7 @@ compro/
 # Mencegah output landing page klien ter-commit
 landing_pages/
 config.json
+prompt.txt*
+.agents/
+fixplan1.md*
+plan.md*
