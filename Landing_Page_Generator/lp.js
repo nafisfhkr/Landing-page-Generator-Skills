@@ -22,7 +22,26 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* =========================================
-     2. RENDER JSON CONFIG TO HTML
+     2. HAMBURGER MENU INTERACTIVE
+     ========================================= */
+  const hamburgerBtn = document.getElementById('hamburger-btn');
+  const navLinks = document.getElementById('nav-links');
+  if (hamburgerBtn && navLinks) {
+    hamburgerBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Tutup menu otomatis jika salah satu tautan diklik
+    const links = navLinks.querySelectorAll('a');
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+  }
+
+  /* =========================================
+     3. RENDER JSON CONFIG TO HTML
      ========================================= */
   // Objek landingConfig di-inject oleh AI di script config.js sebelum file ini dipanggil.
   if (typeof landingConfig !== 'undefined') {

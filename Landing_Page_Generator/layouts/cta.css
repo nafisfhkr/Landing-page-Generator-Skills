@@ -1,16 +1,16 @@
-.final-cta {
+.section.final-cta {
   background-color: var(--primary-color); 
   color: #fff; 
   text-align: center;
   padding: var(--space-xxl) 0;
 }
 
-.final-cta h2 { 
+.section.final-cta h2 { 
   color: #fff; 
   margin-bottom: var(--space-lg); 
 }
 
-.final-cta .btn { 
+.section.final-cta .btn { 
   background-color: #fff; 
   color: var(--primary-color); 
 }
