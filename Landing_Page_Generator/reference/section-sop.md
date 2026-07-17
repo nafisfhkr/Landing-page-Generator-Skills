@@ -4,6 +4,7 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
 
 ## [P1] Hero Section
 - **Tujuan:** Memancing ketertarikan instan (*hook*) dalam 3 detik pertama.
+- **Fleksibilitas Layout (Kreativitas AI):** Secara default gunakan layout Split 2-Kolom (Kiri Teks, Kanan Gambar) seperti struktur baku `hero.css`. Namun, AI diizinkan (bebas) bertanya kepada klien apakah mereka menginginkan layout Center-Aligned (Teks di tengah) atau Split-Kolom, lalu modifikasi properti CSS sesuai pilihan klien (asalkan tetap pada blok `#hero`).
 - **Copywriting:** 
   - Gunakan **[D1] Tagline** sebagai `headline` masif.
   - Tambahkan 1 kalimat sub-headline penjelas.

@@ -50,9 +50,13 @@ body {
   z-index: 1000;
 }
 
-.brand-logo {
+.navbar .container {
   display: flex;
+  justify-content: space-between;
   align-items: center;
+}
+
+.brand-logo {
   font-size: 1.5rem;
   font-weight: 800;
   color: var(--primary-color);
@@ -61,6 +65,24 @@ body {
 .brand-logo img {
   max-height: 40px;
   width: auto;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--primary-color);
 }
 
 /* Global Typography */
