@@ -18,15 +18,46 @@
   <link rel="stylesheet" href="layouts/faq.css">
   <link rel="stylesheet" href="layouts/cta.css">
   <link rel="stylesheet" href="layouts/trust-badge.css">
+  <!-- FontAwesome untuk ikon profesional -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
+  <!-- Navigation / Logo Bar -->
+  <nav id="navbar" class="navbar">
+    <div class="container">
+      <div id="brand-logo-container" class="brand-logo">
+        <!-- Logo Image or Text will be injected here -->
+      </div>
+      <button id="hamburger-btn" class="hamburger-btn" aria-label="Toggle Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#testimonial">Portofolio</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+  </nav>
+
   <!-- [P1] Hero Section -->
   <section id="hero" class="section hero scroll-reveal">
-    <div class="container">
-      <h1 id="hero-headline">Headline</h1>
-      <p id="hero-subheadline">Subheadline</p>
-      <a href="#cta" id="hero-cta" class="btn btn-primary">CTA</a>
+    <div class="container hero-container">
+      <div class="hero-content">
+        <h1 id="hero-headline">Headline</h1>
+        <p id="hero-subheadline">Subheadline</p>
+        
+        <!-- Hero Stats (Optional) -->
+        <div id="hero-stats" class="hero-stats">
+          <!-- JSON Injected Here -->
+        </div>
+
+        <a href="#cta" id="hero-cta" class="btn btn-primary btn-large">CTA</a>
+      </div>
+      <div class="hero-image-wrapper">
+        <img id="hero-image" src="assets/placeholder-hero.jpg" alt="Hero Visual">
+      </div>
     </div>
   </section>
 
@@ -100,7 +131,7 @@
   <footer id="footer" class="section footer scroll-reveal">
     <div class="container">
       <div id="trust-badge" class="trust-badge">Trust Badge</div>
-      <div id="hashtag" class="hashtag">#Hashtag</div>
+      <div id="copyright" class="copyright">© 2026 Nama Perusahaan.</div>
     </div>
   </footer>
 

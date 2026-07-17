@@ -2,20 +2,124 @@
   min-height: 80vh;
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
   background: linear-gradient(135deg, var(--bg-light) 0%, #ffffff 100%);
+  padding: var(--space-xl) 0;
+  overflow: hidden;
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.hero-content {
+  text-align: left;
 }
 
 .hero h1 { 
-  font-size: 3.5rem; 
+  font-size: 4rem; 
   margin-bottom: 1.5rem; 
-  color: var(--primary-color); 
+  color: var(--text-main);
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+/* AI Highlight (Warna Primer) */
+.hero h1 strong, .hero h1 span {
+  color: var(--primary-color);
 }
 
 .hero p { 
-  font-size: 1.25rem; 
-  max-width: 600px; 
-  margin: 0 auto 2rem; 
+  font-size: 1.2rem; 
+  margin-bottom: 2rem; 
   color: var(--text-muted); 
+  max-width: 90%;
+}
+
+/* Stats Layout (Venturo Style) */
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Hero Image Right Column */
+.hero-image-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image-wrapper img {
+  width: 100%;
+  max-width: 400px;
+  max-height: 400px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  object-fit: cover;
+}
+
+/* Mobile Responsive */
+@media (max-width: 992px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: var(--space-lg);
+  }
+  
+  .hero-content {
+    text-align: center;
+    order: 2; /* Teks di bawah gambar pada mobile, atau biarkan di atas */
+  }
+
+  .hero p {
+    max-width: 100%;
+  }
+
+  .hero-stats {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+  
+  .hero-stats {
+    gap: 1.25rem;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
 }

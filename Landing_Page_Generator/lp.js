@@ -22,7 +22,26 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* =========================================
-     2. RENDER JSON CONFIG TO HTML
+     2. HAMBURGER MENU INTERACTIVE
+     ========================================= */
+  const hamburgerBtn = document.getElementById('hamburger-btn');
+  const navLinks = document.getElementById('nav-links');
+  if (hamburgerBtn && navLinks) {
+    hamburgerBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Tutup menu otomatis jika salah satu tautan diklik
+    const links = navLinks.querySelectorAll('a');
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+  }
+
+  /* =========================================
+     3. RENDER JSON CONFIG TO HTML
      ========================================= */
   // Objek landingConfig di-inject oleh AI di script config.js sebelum file ini dipanggil.
   if (typeof landingConfig !== 'undefined') {
@@ -37,6 +56,21 @@ function renderLandingPage(config) {
     if(config.theme.primary_color) root.style.setProperty('--primary-color', config.theme.primary_color);
     if(config.theme.secondary_color) root.style.setProperty('--secondary-color', config.theme.secondary_color);
     if(config.theme.font_family) root.style.setProperty('--font-main', config.theme.font_family);
+    
+    // Logo / Navbar injection
+    const logoContainer = document.getElementById("brand-logo-container");
+    if(logoContainer) {
+      if(config.theme.logo_url && config.theme.logo_url !== "") {
+        logoContainer.innerHTML = `<img src="${config.theme.logo_url}" alt="${config.brand || 'Logo Brand'}">`;
+      } else {
+        logoContainer.textContent = config.brand || "Nama Brand";
+      }
+    }
+  }
+
+  // Meta Title
+  if(config.brand && document.getElementById("meta-title")) {
+    document.getElementById("meta-title").textContent = config.brand + " | " + (config.tagline || "Landing Page");
   }
 
   const sections = config.sections;
@@ -44,9 +78,29 @@ function renderLandingPage(config) {
 
   // P1: Hero
   if (sections.hero) {
-    if(document.getElementById("hero-headline")) document.getElementById("hero-headline").textContent = sections.hero.headline || "";
+    if(document.getElementById("hero-headline")) {
+      // Mengubah pattern "<span>" untuk Highlight warna primer
+      document.getElementById("hero-headline").innerHTML = sections.hero.headline || "";
+    }
     if(document.getElementById("hero-subheadline")) document.getElementById("hero-subheadline").textContent = sections.hero.subheadline || "";
     if(document.getElementById("hero-cta")) document.getElementById("hero-cta").textContent = sections.hero.cta_text || "Mulai Sekarang";
+    
+    // Inject Image (jika ada)
+    if(document.getElementById("hero-image") && sections.hero.image_url) {
+      document.getElementById("hero-image").src = sections.hero.image_url;
+    }
+
+    // Inject Stats (Venturo style)
+    if (sections.hero.stats && Array.isArray(sections.hero.stats) && document.getElementById("hero-stats")) {
+      const statsContainer = document.getElementById("hero-stats");
+      statsContainer.innerHTML = sections.hero.stats.map(stat => `
+        <div class="stat-item">
+          <div class="stat-icon">${stat.icon || ''}</div>
+          <div class="stat-value">${stat.value || ''}</div>
+          <div class="stat-label">${stat.label || ''}</div>
+        </div>
+      `).join('');
+    }
   }
 
   // P2: PAS
@@ -140,6 +194,6 @@ function renderLandingPage(config) {
   // P8: Footer / Trust Badge
   if (sections.footer) {
     if(document.getElementById("trust-badge")) document.getElementById("trust-badge").textContent = sections.footer.trust_badge || "";
-    if(document.getElementById("hashtag")) document.getElementById("hashtag").textContent = sections.footer.hashtag || "";
+    if(document.getElementById("copyright")) document.getElementById("copyright").textContent = sections.footer.copyright || "";
   }
 }

@@ -2,12 +2,22 @@
 
 Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruksi. Tulis konten pemasaran seolah-olah Anda adalah *copywriter* kelas atas yang berfokus pada konversi penjualan. Pastikan gaya bahasa selalu mematuhi **[D6] Tone of Voice** dan DILARANG mengandung **[D4] Banned Content**.
 
+## Panduan Visual (Warna & Tipografi)
+- **Prioritas Warna User:** Jika klien memberikan warna tertentu (`[D8]`), gunakan warna tersebut sebagai `primary_color` dan `secondary_color`. Selalu pastikan kontras teks di atas warna latar belakang tersebut aman dan mudah dibaca (contrast ratio tinggi).
+- **AI-Generated Colors (Jika User Tidak Memberikan Warna):** 
+  - AI hanya diperbolehkan menentukan warna jika klien mengosongkannya. 
+  - **DILARANG KERAS** menggunakan warna primer murni kasar/generik (seperti merah terang `#FF0000`, hijau neon `#00FF00`, kuning murni `#FFFF00`, dll.).
+  - AI wajib men-generate palet warna modern yang harmonis, misalnya menggunakan gaya **Pastel modern**, **Muted Earth Tones** (hijau lumut teduh, terracotta), atau **Deep Corporate** (navy blue, slate gray) yang elegan.
+- **Tipografi:** Utamakan font modern dari Google Fonts seperti *Inter*, *Roboto*, *Outfit*, *Montserrat* (Sans-serif) atau *Playfair Display* (Serif).
+
 ## [P1] Hero Section
 - **Tujuan:** Memancing ketertarikan instan (*hook*) dalam 3 detik pertama.
+- **Fleksibilitas Layout (Kreativitas AI):** Secara default gunakan layout Split 2-Kolom (Kiri Teks, Kanan Gambar) seperti struktur baku `hero.css`. Namun, AI diizinkan (bebas) bertanya kepada klien apakah mereka menginginkan layout Center-Aligned (Teks di tengah) atau Split-Kolom, lalu modifikasi properti CSS sesuai pilihan klien (asalkan tetap pada blok `#hero`).
 - **Copywriting:** 
   - Gunakan **[D1] Tagline** sebagai `headline` masif.
   - Tambahkan 1 kalimat sub-headline penjelas.
   - Tampilkan tombol utama menggunakan **[D5] Standard CTA**.
+  - Jika menampilkan statistik / trust indicators, gunakan tag HTML **FontAwesome** untuk ikonnya (seperti `<i class="fa-solid fa-trophy"></i>`). **DILARANG** menggunakan emoji seperti 🏆 atau ✅.
 
 ## [P2] Problem-Agitation-Solution (PAS)
 - **Tujuan:** Menyadarkan audiens akan masalahnya dan memberikan empati.
@@ -20,7 +30,8 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
 - **Tujuan:** Menjabarkan fitur/servis yang konkret dan mudah dibaca.
 - **Copywriting:** 
   - Pecah layanan menjadi poin array terstruktur (disarankan genap: 4 atau 6). 
-  - Setiap layanan punya *Icon/Emoji*, *Judul Pendek*, dan *Deskripsi* maksimal 2 kalimat.
+  - Setiap layanan wajib memiliki **Ikon profesional dari library FontAwesome** (ditulis dalam bentuk tag HTML utuh seperti `<i class="fa-solid fa-bolt"></i>`). **DILARANG KERAS** menggunakan emoji/emoticon karena terkesan tidak profesional (AI Slop).
+  - Setiap layanan memiliki *Judul Pendek* dan *Deskripsi* maksimal 2 kalimat.
 
 ## [P4] Why Us / Keunggulan
 - **Tujuan:** Membangun *Unique Selling Proposition* (USP). Mengapa harus kami?
@@ -49,4 +60,4 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
 - **Tujuan:** Meninggalkan kesan profesional penutup.
 - **Copywriting:** 
   - Tuliskan klaim bergaransi atau lencana kepuasan.
-  - Tutup halaman dengan **[D9] Hashtag Style** sebagai penegas memori *brand*.
+  - Tutup halaman dengan informasi **Copyright resmi** yang mencantumkan nama perusahaan dan tahun berjalan (Contoh: `© 2026 TechNova. All Rights Reserved.`). **DILARANG** menggunakan hashtag mentah.
