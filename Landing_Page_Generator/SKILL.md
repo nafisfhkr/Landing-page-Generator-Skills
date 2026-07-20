@@ -36,14 +36,21 @@ Pola P1-P8 wajib berurutan secara ketat dari atas ke bawah:
 - Tanyakan 9 poin data (D1-D9) berdasarkan panduan `reference/intake.md` kepada user. Tunggu konfirmasi.
 
 ### Langkah 1 — Setup Folder Target
-- Buat folder proyek khusus `landing_pages/<nama_brand>/`.
+- Buat folder proyek khusus `landing_pages/<seo-friendly-slug-brand>/` (slug wajib berformat *kebab-case*, misalnya `EcoNest` -> `econest` atau `Solaris Finance` -> `solaris-finance`).
 - Copy template blueprint ini (HTML, JS, CSS) ke folder tujuan.
 
 ### Langkah 2 — Konstruksi JSON (Fase Kritis)
 - Susun *copywriting* dan data secara berurutan sesuai pedoman `reference/section-sop.md`.
+- Wajib menambahkan objek `"seo"` pada JSON config dengan meta tag lengkap, slug, dan Structured Data type (JSON-LD).
 - Export data tersebut ke dalam file `config.json` (format harus strictly mematuhi `reference/schema.json`).
 
 ### Langkah 3 — Eksekusi & QC
 - Verifikasi tidak ada Banned Content pada *config.json*.
 - Sistem/AI akan membaca *config.json* lalu menyuntikkannya ke dalam *layout* HTML template.
+- **Wajib menjalankan SEO Audit (Skor 0-100)** secara mandiri dan cetak laporannya ke *chat user* dengan poin pemeriksaan berikut:
+  - [ ] Meta Title & Description sesuai standar panjang karakter (Title <= 60, Desc <= 160)?
+  - [ ] URL Slug menggunakan kebab-case?
+  - [ ] Semantic HTML terpasang (<main>, <nav>, etc.) & hanya satu H1?
+  - [ ] Structured Data (JSON-LD) terpilih dengan tepat sesuai bidang bisnis?
+  - [ ] Image SEO diaktifkan (Alt, Lazy loading, Async)?
 - Tampilkan kepada user hasil `<brand>/index.html` berserta aset-aset pendukungnya.

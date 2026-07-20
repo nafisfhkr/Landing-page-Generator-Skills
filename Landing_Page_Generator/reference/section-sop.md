@@ -61,3 +61,18 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
 - **Copywriting:** 
   - Tuliskan klaim bergaransi atau lencana kepuasan.
   - Tutup halaman dengan informasi **Copyright resmi** yang mencantumkan nama perusahaan dan tahun berjalan (Contoh: `© 2026 TechNova. All Rights Reserved.`). **DILARANG** menggunakan hashtag mentah.
+
+## Panduan Tambahan: SEO & Aksesibilitas
+- **Penulisan Meta Title & Description:**
+  - `meta_title`: Pastikan ringkas (di bawah 60 karakter), informatif, dan mengandung kata kunci utama.
+  - `meta_description`: Tulis kalimat persuasif (di bawah 160 karakter) yang memicu klik pencarian (Click-Through Rate).
+- **Struktur Semantic & Heading:**
+  - Seluruh seksi di HTML secara otomatis terbungkus `<main>`. AI harus memastikan hanya ada satu `<h1>` (di Hero section). Gunakan `<h2>` untuk judul seksi, dan `<h3>` untuk sub-seksi.
+- **Kesesuaian Schema (JSON-LD):**
+  - Tentukan tipe schema secara presisi sesuai dengan karakteristik produk klien:
+    - *LocalBusiness*: Untuk bisnis fisik lokal.
+    - *SoftwareApplication*: Untuk SaaS / Aplikasi digital.
+    - *Product*: Untuk barang fisik atau layanan khusus.
+    - *Organization*: Untuk profil perusahaan besar.
+- **Formulasi URL Slug:**
+  - Selalu gunakan huruf kecil murni dengan pemisah tanda hubung (kebab-case) untuk properti `slug` (Contoh: `kopi-hijau-sehat`).

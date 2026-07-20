@@ -68,9 +68,51 @@ function renderLandingPage(config) {
     }
   }
 
-  // Meta Title
-  if(config.brand && document.getElementById("meta-title")) {
-    document.getElementById("meta-title").textContent = config.brand + " | " + (config.tagline || "Landing Page");
+  // Meta SEO & Social Sharing Injection
+  if (config.seo) {
+    if (config.seo.meta_title && document.getElementById("meta-title")) {
+      document.getElementById("meta-title").textContent = config.seo.meta_title;
+    } else if (config.brand && document.getElementById("meta-title")) {
+      document.getElementById("meta-title").textContent = config.brand + " | " + (config.tagline || "Landing Page");
+    }
+
+    const setMeta = (id, content) => {
+      const el = document.getElementById(id);
+      if (el && content) el.setAttribute("content", content);
+    };
+
+    setMeta("meta-desc", config.seo.meta_description);
+    setMeta("meta-keywords", config.seo.keywords);
+    setMeta("meta-author", config.seo.author || config.brand);
+    setMeta("meta-robots", config.seo.robots);
+
+    const canonicalLink = document.getElementById("canonical-link");
+    if (canonicalLink && config.seo.canonical_url) {
+      canonicalLink.setAttribute("href", config.seo.canonical_url);
+    }
+
+    // Open Graph
+    setMeta("og-title", config.seo.meta_title || config.brand);
+    setMeta("og-desc", config.seo.meta_description);
+    setMeta("og-image", config.seo.og_image);
+    const ogUrl = document.getElementById("og-url");
+    if (ogUrl && config.seo.canonical_url) ogUrl.setAttribute("content", config.seo.canonical_url);
+    setMeta("og-site-name", config.brand);
+
+    // Twitter Card
+    setMeta("twitter-title", config.seo.meta_title || config.brand);
+    setMeta("twitter-desc", config.seo.meta_description);
+    setMeta("twitter-image", config.seo.og_image);
+
+    // Preload hero image
+    const preloadHero = document.getElementById("preload-hero");
+    if (preloadHero && config.seo.og_image) {
+      preloadHero.setAttribute("href", config.seo.og_image);
+    }
+  } else {
+    if (config.brand && document.getElementById("meta-title")) {
+      document.getElementById("meta-title").textContent = config.brand + " | " + (config.tagline || "Landing Page");
+    }
   }
 
   const sections = config.sections;
@@ -196,4 +238,40 @@ function renderLandingPage(config) {
     if(document.getElementById("trust-badge")) document.getElementById("trust-badge").textContent = sections.footer.trust_badge || "";
     if(document.getElementById("copyright")) document.getElementById("copyright").textContent = sections.footer.copyright || "";
   }
+
+  // Structured Data (JSON-LD) Injection
+  if (config.seo && config.seo.json_ld_schema_type) {
+    const schemaScript = document.createElement("script");
+    schemaScript.type = "application/ld+json";
+
+    const schemaData = {
+      "@context": "https://schema.org",
+      "@type": config.seo.json_ld_schema_type,
+      "name": config.brand,
+      "description": config.seo.meta_description || config.tagline,
+      "url": config.seo.canonical_url || window.location.href
+    };
+
+    if (config.theme && config.theme.logo_url) {
+      schemaData.logo = config.theme.logo_url;
+    }
+
+    schemaScript.text = JSON.stringify(schemaData);
+    document.head.appendChild(schemaScript);
+  }
+
+  // Image SEO Loop (Lazy loading, alt tags, async decoding)
+  const images = document.querySelectorAll("img");
+  images.forEach(img => {
+    // Set alt tag yang deskriptif jika kosong
+    if (!img.alt || img.alt === "Hero Visual" || img.alt === "Logo Brand" || img.alt === "") {
+      img.alt = config.brand + " Visual Asset - " + (config.tagline || "");
+    }
+    
+    // Tambahkan lazy loading ke semua gambar KECUALI hero image
+    if (img.id !== "hero-image") {
+      img.setAttribute("loading", "lazy");
+    }
+    img.setAttribute("decoding", "async");
+  });
 }
