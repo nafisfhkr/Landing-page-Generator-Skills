@@ -1,6 +1,19 @@
 {
   "brand": "Nama Brand Klien",
   "tagline": "Tagline/Slogan Utama",
+  "seo": {
+    "slug": "contoh-nama-brand",
+    "meta_title": "Judul Khusus SEO (Maks 60 Karakter)",
+    "meta_description": "Deskripsi memikat dan mengandung keyword (Maks 160 Karakter)",
+    "keywords": "keyword1, keyword2, keyword3",
+    "author": "Nama Brand",
+    "robots": "index, follow",
+    "canonical_url": "https://domain.com/contoh-nama-brand",
+    "og_image": "URL gambar untuk thumbnail sosmed",
+    "og_type": "website",
+    "twitter_card": "summary_large_image",
+    "json_ld_schema_type": "LocalBusiness"
+  },
   "theme": {
     "logo_url": "",
     "primary_color": "#000000",
