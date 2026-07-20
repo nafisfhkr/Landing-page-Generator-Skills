@@ -79,6 +79,7 @@ function renderLandingPage(config) {
     if(config.theme.primary_color) root.style.setProperty('--primary-color', config.theme.primary_color);
     if(config.theme.secondary_color) root.style.setProperty('--secondary-color', config.theme.secondary_color);
     if(config.theme.font_family) root.style.setProperty('--font-main', config.theme.font_family);
+    if(config.theme.button_style) document.body.classList.add("btn-style-" + config.theme.button_style);
     
     // Logo / Navbar injection
     const logoContainer = document.getElementById("brand-logo-container");
@@ -399,7 +400,15 @@ function renderLandingPage(config) {
 
   // P8: Footer / Trust Badge
   if (sections.footer) {
-    if(document.getElementById("trust-badge")) document.getElementById("trust-badge").textContent = sections.footer.trust_badge || "";
+    const trustBadgeEl = document.getElementById("trust-badge");
+    if (trustBadgeEl) {
+      if (sections.footer.trust_badge && sections.footer.trust_badge !== "") {
+        trustBadgeEl.textContent = sections.footer.trust_badge;
+        trustBadgeEl.style.display = "";
+      } else {
+        trustBadgeEl.style.display = "none";
+      }
+    }
     if(document.getElementById("copyright")) document.getElementById("copyright").textContent = sections.footer.copyright || "";
   }
 

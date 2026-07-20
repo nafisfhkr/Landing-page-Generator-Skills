@@ -29,15 +29,17 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
   - `stack`: Blok masalah, agitasi, dan solusi menumpuk ke bawah (Default).
   - `cards`: Tiga kolom kartu berjejer horizontal (sangat ideal untuk menghemat ruang vertikal).
   - `simple`: Gaya minimalis tanpa background card tebal, hanya dibatasi garis pembatas atas yang elegan.
+  - `timeline`: Tampilan garis waktu vertikal dengan penanda bulat ikonik.
   *Wajib tentukan properti `layout_variant` ini di JSON.*
 - **Copywriting:** 
   - **Problem:** Tulis masalah spesifik yang dihadapi **[D3] Target Audience**.
   - **Agitation:** "Kipas" masalah tersebut agar terasa mendesak (Apa ruginya jika tidak diselesaikan?).
   - **Solution:** Perkenalkan brand ini sebagai pahlawan jalan keluar instan.
 - **Visual & Gambar:** 
-  - Wajib menyediakan `"image_url"` berupa gambar berkualitas tinggi yang relevan (misalnya wajah orang tersenyum lega untuk solusi, atau orang stres untuk problem).
-  - Jika klien tidak melampirkan gambar khusus, AI wajib mencari/menerapkan stok foto elegan bebas hak cipta dari Unsplash dengan format kata kunci pencarian berkualitas tinggi (contoh: `https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=600&q=80`). DILARANG menggunakan gambar/vektor kartun 3D generik.
+  - AI wajib menanyakan ketersediaan gambar pribadi terlebih dahulu. Jika user tidak memiliki gambar, tawarkan pilihan: mencarikan dari Unsplash atau men-generate gambar AI.
+  - Jika disetujui, sediakan gambar berkualitas tinggi yang relevan. DILARANG KERAS menggunakan `source.unsplash.com`. Gunakan format URL terverifikasi `https://images.unsplash.com/photo-[ID]?q=80&w=1080` atau placeholder andal seperti `https://picsum.photos/1080/720?random=[1-10]`.
   - **Wajib menentukan `"image_position"` (left | right) untuk membentuk Z-Pattern (Pola Menyambung Selang-Seling):** AI harus memeriksa tata letak Hero. Jika Hero meletakkan gambar di sebelah kanan (seperti pada layout `split-left`), maka `"image_position"` pada seksi PAS ini harus diatur ke `"left"` (gambar di sebelah kiri), begitupun sebaliknya. Ini mencegah visual landing page menjadi berat sebelah.
+  - Seksi PAS ini bersifat opsional gambarnya. Jika user tidak menghendaki gambar, `"image_url"` dan `"image_urls"` dikosongkan.
 
 ## [P3] Layanan / Grid
 - **Tujuan:** Menjabarkan fitur/servis yang konkret dan mudah dibaca.

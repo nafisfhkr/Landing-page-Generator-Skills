@@ -19,7 +19,8 @@
     "logo_icon": "Nama ikon Phosphor jika tidak memiliki file gambar logo (contoh: ph-tree, ph-anchor) (opsional)",
     "primary_color": "#000000",
     "secondary_color": "#FFFFFF",
-    "font_family": "Inter, sans-serif"
+    "font_family": "Inter, sans-serif",
+    "button_style": "rounded | pill | square"
   },
   "sections": {
     "hero": {
@@ -47,7 +48,7 @@
       ]
     },
     "pas": {
-      "layout_variant": "stack | cards | simple",
+      "layout_variant": "stack | cards | simple | timeline",
       "section_title": "Tantangan Utama Bisnis Anda (Kreatif)",
       "section_subtitle": "Sub-penjelasan masalah (Kreatif)",
       "image_url": "URL gambar pendukung masalah/solusi (opsional)",
@@ -116,7 +117,7 @@
       "image_position": "left | right"
     },
     "footer": {
-      "trust_badge": "Dipercaya oleh 1.000+ pelanggan",
+      "trust_badge": "Dipercaya oleh 1.000+ pelanggan (opsional, kosongkan jika tidak ingin ditampilkan)",
       "copyright": "© 2026 Nama Perusahaan. All Rights Reserved."
     }
   }
