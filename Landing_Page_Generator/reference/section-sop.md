@@ -29,15 +29,17 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
   - `stack`: Blok masalah, agitasi, dan solusi menumpuk ke bawah (Default).
   - `cards`: Tiga kolom kartu berjejer horizontal (sangat ideal untuk menghemat ruang vertikal).
   - `simple`: Gaya minimalis tanpa background card tebal, hanya dibatasi garis pembatas atas yang elegan.
+  - `timeline`: Tampilan garis waktu vertikal dengan penanda bulat ikonik.
   *Wajib tentukan properti `layout_variant` ini di JSON.*
 - **Copywriting:** 
   - **Problem:** Tulis masalah spesifik yang dihadapi **[D3] Target Audience**.
   - **Agitation:** "Kipas" masalah tersebut agar terasa mendesak (Apa ruginya jika tidak diselesaikan?).
   - **Solution:** Perkenalkan brand ini sebagai pahlawan jalan keluar instan.
 - **Visual & Gambar:** 
-  - Wajib menyediakan `"image_url"` berupa gambar berkualitas tinggi yang relevan (misalnya wajah orang tersenyum lega untuk solusi, atau orang stres untuk problem).
-  - Jika klien tidak melampirkan gambar khusus, AI wajib mencari/menerapkan stok foto elegan bebas hak cipta dari Unsplash dengan format kata kunci pencarian berkualitas tinggi (contoh: `https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=600&q=80`). DILARANG menggunakan gambar/vektor kartun 3D generik.
+  - AI wajib menanyakan ketersediaan gambar pribadi terlebih dahulu. Jika user tidak memiliki gambar, tawarkan pilihan: mencarikan dari Unsplash atau men-generate gambar AI.
+  - Jika disetujui, sediakan gambar berkualitas tinggi yang relevan. DILARANG KERAS menggunakan `source.unsplash.com`. Gunakan format URL terverifikasi `https://images.unsplash.com/photo-[ID]?q=80&w=1080` atau placeholder andal seperti `https://picsum.photos/1080/720?random=[1-10]`.
   - **Wajib menentukan `"image_position"` (left | right) untuk membentuk Z-Pattern (Pola Menyambung Selang-Seling):** AI harus memeriksa tata letak Hero. Jika Hero meletakkan gambar di sebelah kanan (seperti pada layout `split-left`), maka `"image_position"` pada seksi PAS ini harus diatur ke `"left"` (gambar di sebelah kiri), begitupun sebaliknya. Ini mencegah visual landing page menjadi berat sebelah.
+  - Seksi PAS ini bersifat opsional gambarnya. Jika user tidak menghendaki gambar, `"image_url"` dan `"image_urls"` dikosongkan.
 
 ## [P3] Layanan / Grid
 - **Tujuan:** Menjabarkan fitur/servis yang konkret dan mudah dibaca.
@@ -65,14 +67,37 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
   "why_us": {
     "section_title": "Mengapa Memilih Kami? (Kreatif)",
     "section_subtitle": "Sub-penjelasan singkat USP (Kreatif)",
+    "list_style": "bullets | checkmarks | numbers",
+    "image_position": "left | right",
     "items": [ ... ]
   }
   ```
 - **Copywriting:** 
   - Ekstrak intisari dari **[D2] Visi & Misi**.
   - Ubah menjadi argumen keunggulan yang tidak terbantahkan.
+- **Variasi Gaya & Visual:**
+  - AI wajib memilih `"list_style"` (bullets / checkmarks / numbers) secara acak agar bervariasi.
+  - Sediakan `"image_url"` atau `"image_urls"` (jika user menyetujui galeri minimal 3 foto) untuk ditampilkan di samping daftar. Atur `"image_position"` agar berlawanan dengan posisi gambar seksi di atasnya guna menjaga keseimbangan pola-Z. DILARANG membiarkan seluruh seksi memiliki gambar di sisi yang sama.
 
-## [P5] Testimonial & Portfolio
+## [P9] Portfolio
+- **Tujuan:** Menunjukkan bukti fisik hasil karya / proyek nyata yang berhasil dikerjakan guna membangun kredibilitas.
+- **Struktur JSON:**
+  ```json
+  "portfolio": {
+    "section_title": "Portofolio Karya Terbaik Kami",
+    "section_subtitle": "Galeri proyek dan hasil kurasi seni eksklusif",
+    "items": [
+      {
+        "image_url": "URL gambar karya / foto proyek",
+        "project_name": "Judul Karya / Nama Proyek"
+      }
+    ]
+  }
+  ```
+- **Copywriting:** Tentukan nama proyek yang spesifik dan terdengar profesional.
+- **Visual & Gambar:** Galeri gambar di-render dalam bentuk grid dengan aspek rasio `4:3`. Gambar akan membesar secara halus saat di-*hover* dan memunculkan kepsyen judul proyek.
+
+## [P5] Testimonial
 - **Tujuan:** Menghilangkan rasa skeptis menggunakan *Social Proof*.
 - **Struktur JSON:** Wajib diubah menjadi objek yang memuat judul seksi:
   ```json
@@ -108,6 +133,9 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
 - **Copywriting:** 
   - Tulis headline ajakan yang memicu *Fear of Missing Out* (FOMO).
   - Tampilkan **[D5] Standard CTA** dengan tombol berukuran paling dominan.
+- **Visual & Tata Letak:**
+  - Wajib menanyakan jika user ingin menyisipkan gambar orang/produk berkualitas tinggi di seksi penutup ini (`"image_url"`). 
+  - Jika ya, setel `"image_position"` agar bergantian secara Z-Pattern terhadap seksi di atasnya. Jika tidak ada aset dari user, AI wajib mencarikan gambar Unsplash yang dramatis dan relevan.
 
 ## [P8] Trust Badge & Footer
 - **Tujuan:** Meninggalkan kesan profesional penutup.
