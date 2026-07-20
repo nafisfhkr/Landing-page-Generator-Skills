@@ -14,15 +14,16 @@ Skill agentik untuk men-generate **Landing Page bisnis/brand** modern bergaya *s
 4. **Output DI LUAR folder skill:** Output JSON config dan landing page HTML diletakkan di `<project>/landing_pages/<brand>/`.
 
 ## Pola Komposisi Wajib (Struktur Baku)
-Pola P1-P8 wajib berurutan secara ketat dari atas ke bawah:
+Pola P1-P9 wajib berurutan secara ketat dari atas ke bawah:
 1. **[P1] Hero Section:** Tagline, CTA awal, Hook.
 2. **[P2] Problem-Agitation-Solution (PAS):** Penyelesaian masalah target audiens.
 3. **[P3] Layanan / Grid:** Array fitur/servis.
 4. **[P4] Why Us / Keunggulan:** Visi/Misi dan USP.
-5. **[P5] Testimonial & Portfolio:** Social proof.
-6. **[P6] FAQ:** Daftar pertanyaan (Akordion).
-7. **[P7] Final CTA:** Ajakan agresif.
-8. **[P8] Trust Badge:** Logo jaminan.
+5. **[P9] Portfolio:** Galeri visual karya / proyek selesai (Opsional, kosongkan jika tidak ada portofolio).
+6. **[P5] Testimonial:** Social proof berupa ulasan teks dari klien.
+7. **[P6] FAQ:** Daftar pertanyaan (Akordion).
+8. **[P7] Final CTA:** Ajakan agresif.
+9. **[P8] Trust Badge:** Logo jaminan.
 
 ## Struktur Blueprint Skill
 - `core.css`: Token warna & font (:root).

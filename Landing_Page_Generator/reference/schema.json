@@ -99,6 +99,16 @@
         }
       ]
     },
+    "portfolio": {
+      "section_title": "Portofolio Karya Terbaik Kami",
+      "section_subtitle": "Galeri proyek dan hasil kurasi seni eksklusif",
+      "items": [
+        {
+          "image_url": "URL gambar karya / foto proyek",
+          "project_name": "Judul Karya / Nama Proyek"
+        }
+      ]
+    },
     "faq": {
       "section_title": "Pertanyaan Umum (Kreatif)",
       "section_subtitle": "Segala hal yang sering ditanyakan tentang layanan kami",

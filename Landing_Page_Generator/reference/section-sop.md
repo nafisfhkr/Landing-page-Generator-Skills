@@ -79,7 +79,25 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
   - AI wajib memilih `"list_style"` (bullets / checkmarks / numbers) secara acak agar bervariasi.
   - Sediakan `"image_url"` atau `"image_urls"` (jika user menyetujui galeri minimal 3 foto) untuk ditampilkan di samping daftar. Atur `"image_position"` agar berlawanan dengan posisi gambar seksi di atasnya guna menjaga keseimbangan pola-Z. DILARANG membiarkan seluruh seksi memiliki gambar di sisi yang sama.
 
-## [P5] Testimonial & Portfolio
+## [P9] Portfolio
+- **Tujuan:** Menunjukkan bukti fisik hasil karya / proyek nyata yang berhasil dikerjakan guna membangun kredibilitas.
+- **Struktur JSON:**
+  ```json
+  "portfolio": {
+    "section_title": "Portofolio Karya Terbaik Kami",
+    "section_subtitle": "Galeri proyek dan hasil kurasi seni eksklusif",
+    "items": [
+      {
+        "image_url": "URL gambar karya / foto proyek",
+        "project_name": "Judul Karya / Nama Proyek"
+      }
+    ]
+  }
+  ```
+- **Copywriting:** Tentukan nama proyek yang spesifik dan terdengar profesional.
+- **Visual & Gambar:** Galeri gambar di-render dalam bentuk grid dengan aspek rasio `4:3`. Gambar akan membesar secara halus saat di-*hover* dan memunculkan kepsyen judul proyek.
+
+## [P5] Testimonial
 - **Tujuan:** Menghilangkan rasa skeptis menggunakan *Social Proof*.
 - **Struktur JSON:** Wajib diubah menjadi objek yang memuat judul seksi:
   ```json

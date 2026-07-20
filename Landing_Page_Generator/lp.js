@@ -298,6 +298,33 @@ function renderLandingPage(config) {
     }
   }
 
+  // P9: Portfolio
+  if (sections.portfolio) {
+    let portfolioItems = [];
+    if (Array.isArray(sections.portfolio)) {
+      portfolioItems = sections.portfolio;
+      renderSectionHeader("portfolio", null, "Portofolio Karya");
+    } else {
+      portfolioItems = sections.portfolio.items || [];
+      renderSectionHeader("portfolio", sections.portfolio, "Portofolio Karya");
+    }
+    const portfolioContainer = document.getElementById("portfolio-container");
+    const portfolioSec = document.getElementById("portfolio");
+    if(portfolioContainer && portfolioItems.length > 0 && portfolioSec) {
+      portfolioSec.style.display = "";
+      portfolioContainer.innerHTML = portfolioItems.map(item => `
+        <div class="portfolio-item">
+          ${item.image_url && item.image_url !== "" ? `<img src="${item.image_url}" alt="${item.project_name || 'Project'}">` : ''}
+          <div class="portfolio-overlay">
+            <h3>${item.project_name || 'Karya Seni'}</h3>
+          </div>
+        </div>
+      `).join('');
+    } else if (portfolioSec) {
+      portfolioSec.style.display = "none";
+    }
+  }
+
   // P5: Testimonial
   if (sections.testimonial) {
     let testiItems = [];
