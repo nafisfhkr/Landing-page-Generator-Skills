@@ -42,6 +42,11 @@ Pola P1-P8 wajib berurutan secara ketat dari atas ke bawah:
 ### Langkah 2 — Konstruksi JSON (Fase Kritis)
 - Susun *copywriting* dan data secara berurutan sesuai pedoman `reference/section-sop.md`.
 - Wajib menambahkan objek `"seo"` pada JSON config dengan meta tag lengkap, slug, dan Structured Data type (JSON-LD).
+- **Desain & Spacing Dinamis (Anti-AI-Slop):** 
+  - AI wajib menentukan properti `"layout_variant"` pada seksi Hero, PAS, dan Grid Layanan dengan memilih secara variatif (acak atau disesuaikan dengan jenis industri). DILARANG menggunakan varian default yang sama secara berturut-turut untuk proyek yang berbeda.
+  - AI wajib merumuskan `"section_title"` dan `"section_subtitle"` yang kreatif dan spesifik untuk setiap seksi P2 hingga P6 (PAS, Layanan, Why Us, Testimonial, FAQ) berdasarkan karakteristik bisnis klien.
+  - **Z-Pattern Layout & Gambar:** Wajib menggunakan **Phosphor Icons** (`ph ph-[icon-name]`) secara global. Untuk gambar PAS (P2), wajib menyertakan `"image_url"` dan menyetel `"image_position"` (left / right) berlawanan dengan posisi gambar Hero agar membentuk tata letak Z-Pattern menyilang yang dinamis. Testimonial (P5) wajib diisi `"avatar_url"`.
+  - **Dinamika FAQ:** Wajib menyetel `"icon_style"` (plus / caret / arrow-circle) pada FAQ (P6) secara bervariasi agar tampilan akordion tidak seragam/membosankan.
 - Export data tersebut ke dalam file `config.json` (format harus strictly mematuhi `reference/schema.json`).
 
 ### Langkah 3 — Eksekusi & QC

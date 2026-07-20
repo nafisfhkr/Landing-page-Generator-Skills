@@ -92,10 +92,25 @@ h1, h2, h3, h4 {
   line-height: 1.2;
 }
 
-h2 { 
-  font-size: 2.5rem; 
-  text-align: center; 
-  margin-bottom: var(--space-lg);
+.section-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto var(--space-xl);
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.5px;
+}
+
+.section-subtitle {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 0;
 }
 
 p {
@@ -187,8 +202,20 @@ p {
     display: flex;
   }
 
-  h2 {
-    font-size: 2rem;
+  .section {
+    padding: 2.5rem 0;
+  }
+
+  .section-header {
+    margin-bottom: var(--space-lg);
+  }
+
+  .section-title {
+    font-size: 1.85rem;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
   }
 }
 
