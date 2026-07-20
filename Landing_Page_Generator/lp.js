@@ -49,6 +49,29 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
+// Helper to render either single image or multiple images (gallery grid)
+function renderImageOrGallery(container, singleUrl, multiUrls) {
+  if (!container) return false;
+  
+  if (Array.isArray(multiUrls) && multiUrls.length > 0) {
+    container.innerHTML = `
+      <div class="image-gallery gallery-${multiUrls.length}">
+        ${multiUrls.map((url, idx) => `<img class="gallery-img img-${idx}" src="${url}" alt="Gallery Asset ${idx + 1}" loading="lazy" decoding="async">`).join('')}
+      </div>
+    `;
+    container.style.display = "";
+    return true;
+  } else if (singleUrl && singleUrl !== "") {
+    container.innerHTML = `<img src="${singleUrl}" alt="Visual Asset" loading="lazy" decoding="async">`;
+    container.style.display = "";
+    return true;
+  } else {
+    container.innerHTML = "";
+    container.style.display = "none";
+    return false;
+  }
+}
+
 function renderLandingPage(config) {
   // Theme Injection (:root)
   if(config.theme) {
@@ -62,6 +85,9 @@ function renderLandingPage(config) {
     if(logoContainer) {
       if(config.theme.logo_url && config.theme.logo_url !== "") {
         logoContainer.innerHTML = `<img src="${config.theme.logo_url}" alt="${config.brand || 'Logo Brand'}">`;
+      } else if (config.theme.logo_icon && config.theme.logo_icon !== "") {
+        // Gabungkan ikon Phosphor dengan teks nama brand
+        logoContainer.innerHTML = `<span class="logo-icon-fallback"><i class="${config.theme.logo_icon.startsWith('ph ') ? config.theme.logo_icon : 'ph ph-' + config.theme.logo_icon}"></i> ${config.brand || "Nama Brand"}</span>`;
       } else {
         logoContainer.textContent = config.brand || "Nama Brand";
       }
@@ -177,19 +203,12 @@ function renderLandingPage(config) {
     if(document.getElementById("pas-solution")) document.getElementById("pas-solution").textContent = sections.pas.solution || "";
     
     const pasSec = document.getElementById("pas");
-    
-    // Inject PAS image if provided
-    const pasImg = document.getElementById("pas-image");
     const pasImgContainer = document.getElementById("pas-image-container");
-    if (pasImg && pasImgContainer) {
-      if (sections.pas.image_url && sections.pas.image_url !== "") {
-        pasImg.src = sections.pas.image_url;
-        pasImgContainer.style.display = "";
-        if (pasSec) pasSec.classList.add("has-image");
-      } else {
-        pasImgContainer.style.display = "none";
-        if (pasSec) pasSec.classList.remove("has-image");
-      }
+    const hasPasImage = renderImageOrGallery(pasImgContainer, sections.pas.image_url, sections.pas.image_urls);
+    if (hasPasImage && pasSec) {
+      pasSec.classList.add("has-image");
+    } else if (pasSec) {
+      pasSec.classList.remove("has-image");
     }
 
     // Inject Image Position (Z-Pattern)
@@ -235,21 +254,46 @@ function renderLandingPage(config) {
   // P4: Why Us
   if (sections.why_us) {
     let whyUsItems = [];
+    let listStyle = "checkmarks";
     if (Array.isArray(sections.why_us)) {
       whyUsItems = sections.why_us;
       renderSectionHeader("why-us", null, "Kenapa Memilih Kami?");
     } else {
       whyUsItems = sections.why_us.items || [];
+      listStyle = sections.why_us.list_style || "checkmarks";
       renderSectionHeader("why-us", sections.why_us, "Kenapa Memilih Kami?");
     }
     const whyUsList = document.getElementById("why-us-list");
     if(whyUsList && whyUsItems.length > 0) {
-      whyUsList.innerHTML = whyUsItems.map(item => `
-        <li>
-          <span class="checkmark">✓</span>
-          <span>${item}</span>
-        </li>
-      `).join('');
+      whyUsList.className = "usp-list style-" + listStyle;
+      whyUsList.innerHTML = whyUsItems.map((item, idx) => {
+        let indicatorHtml = '<span class="checkmark"><i class="ph ph-check-circle"></i></span>';
+        if (listStyle === "bullets") {
+          indicatorHtml = '<span class="bullet-dot">•</span>';
+        } else if (listStyle === "numbers") {
+          indicatorHtml = `<span class="number-index">${idx + 1}.</span>`;
+        }
+        return `
+          <li>
+            ${indicatorHtml}
+            <span class="usp-text">${item}</span>
+          </li>
+        `;
+      }).join('');
+    }
+
+    const whyUsSec = document.getElementById("why-us");
+    const whyUsImgContainer = document.getElementById("why-us-image-container");
+    if (!Array.isArray(sections.why_us) && whyUsImgContainer) {
+      const hasWhyUsImg = renderImageOrGallery(whyUsImgContainer, sections.why_us.image_url, sections.why_us.image_urls);
+      if (hasWhyUsImg && whyUsSec) {
+        whyUsSec.classList.add("has-image");
+      } else if (whyUsSec) {
+        whyUsSec.classList.remove("has-image");
+      }
+      if (sections.why_us.image_position === "left" && whyUsSec) {
+        whyUsSec.classList.add("why-us--image-left");
+      }
     }
   }
 
@@ -332,6 +376,25 @@ function renderLandingPage(config) {
   if (sections.final_cta) {
     if(document.getElementById("cta-headline")) document.getElementById("cta-headline").textContent = sections.final_cta.headline || "";
     if(document.getElementById("cta-btn")) document.getElementById("cta-btn").textContent = sections.final_cta.cta_text || "";
+    
+    const ctaSec = document.getElementById("cta");
+    const ctaImgContainer = document.getElementById("cta-image-container");
+    const ctaImg = document.getElementById("cta-image");
+    
+    if (ctaImg && ctaImgContainer) {
+      if (sections.final_cta.image_url && sections.final_cta.image_url !== "") {
+        ctaImg.src = sections.final_cta.image_url;
+        ctaImgContainer.style.display = "";
+        if (ctaSec) ctaSec.classList.add("has-image");
+      } else {
+        ctaImgContainer.style.display = "none";
+        if (ctaSec) ctaSec.classList.remove("has-image");
+      }
+    }
+
+    if (sections.final_cta.image_position === "left" && ctaSec) {
+      ctaSec.classList.add("cta--image-left");
+    }
   }
 
   // P8: Footer / Trust Badge

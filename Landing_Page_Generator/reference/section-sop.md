@@ -65,12 +65,17 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
   "why_us": {
     "section_title": "Mengapa Memilih Kami? (Kreatif)",
     "section_subtitle": "Sub-penjelasan singkat USP (Kreatif)",
+    "list_style": "bullets | checkmarks | numbers",
+    "image_position": "left | right",
     "items": [ ... ]
   }
   ```
 - **Copywriting:** 
   - Ekstrak intisari dari **[D2] Visi & Misi**.
   - Ubah menjadi argumen keunggulan yang tidak terbantahkan.
+- **Variasi Gaya & Visual:**
+  - AI wajib memilih `"list_style"` (bullets / checkmarks / numbers) secara acak agar bervariasi.
+  - Sediakan `"image_url"` atau `"image_urls"` (jika user menyetujui galeri minimal 3 foto) untuk ditampilkan di samping daftar. Atur `"image_position"` agar berlawanan dengan posisi gambar seksi di atasnya guna menjaga keseimbangan pola-Z. DILARANG membiarkan seluruh seksi memiliki gambar di sisi yang sama.
 
 ## [P5] Testimonial & Portfolio
 - **Tujuan:** Menghilangkan rasa skeptis menggunakan *Social Proof*.
@@ -108,6 +113,9 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
 - **Copywriting:** 
   - Tulis headline ajakan yang memicu *Fear of Missing Out* (FOMO).
   - Tampilkan **[D5] Standard CTA** dengan tombol berukuran paling dominan.
+- **Visual & Tata Letak:**
+  - Wajib menanyakan jika user ingin menyisipkan gambar orang/produk berkualitas tinggi di seksi penutup ini (`"image_url"`). 
+  - Jika ya, setel `"image_position"` agar bergantian secara Z-Pattern terhadap seksi di atasnya. Jika tidak ada aset dari user, AI wajib mencarikan gambar Unsplash yang dramatis dan relevan.
 
 ## [P8] Trust Badge & Footer
 - **Tujuan:** Meninggalkan kesan profesional penutup.
