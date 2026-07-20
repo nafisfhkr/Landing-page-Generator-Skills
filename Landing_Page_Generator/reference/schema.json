@@ -22,62 +22,87 @@
   },
   "sections": {
     "hero": {
+      "layout_variant": "split-left | split-right | center",
       "headline": "Headline Utama <span>Teks Highlight</span>",
       "subheadline": "Kalimat penjelas hook",
       "cta_text": "Teks Tombol CTA",
       "image_url": "",
       "stats": [
         {
-          "icon": "<i class=\"fa-solid fa-trophy\"></i>",
+          "icon": "<i class=\"ph ph-trophy\"></i>",
           "value": "50+",
           "label": "Proyek Selesai"
         },
         {
-          "icon": "<i class=\"fa-solid fa-users\"></i>",
+          "icon": "<i class=\"ph ph-users\"></i>",
           "value": "30+",
           "label": "Klien Puas"
         },
         {
-          "icon": "<i class=\"fa-solid fa-circle-check\"></i>",
+          "icon": "<i class=\"ph ph-check-circle\"></i>",
           "value": "99%",
           "label": "Success Rate"
         }
       ]
     },
     "pas": {
+      "layout_variant": "stack | cards | simple",
+      "section_title": "Tantangan Utama Bisnis Anda (Kreatif)",
+      "section_subtitle": "Sub-penjelasan masalah (Kreatif)",
+      "image_url": "URL gambar pendukung masalah/solusi",
+      "image_position": "left | right",
       "problem": "Rasa sakit audiens",
       "agitation": "Konsekuensi masalah",
       "solution": "Jalan keluar (produk ini)"
     },
-    "grid_layanan": [
-      {
-        "icon": "<i class=\"fa-solid fa-rocket\"></i>",
-        "title": "Nama Layanan 1",
-        "description": "Penjelasan singkat layanan 1"
-      },
-      {
-        "icon": "<i class=\"fa-solid fa-bolt\"></i>",
-        "title": "Nama Layanan 2",
-        "description": "Penjelasan singkat layanan 2"
-      }
-    ],
-    "why_us": [
-      "Argumen USP 1 (dari Misi)",
-      "Argumen USP 2",
-      "Argumen USP 3"
-    ],
-    "testimonial": [
-      {
-        "name": "Budi Santoso",
-        "feedback": "Hasilnya luar biasa, masalah saya selesai!"
-      }
-    ],
-    "faq": [
-      {
-        "question": "Apakah ini bergaransi?",
-        "answer": "Tentu saja, kami memberikan garansi uang kembali."
-      }
-    ],
+    "grid_layanan": {
+      "layout_variant": "2-cols | 3-cols | 4-cols | list",
+      "section_title": "Layanan Terbaik Kami (Kreatif)",
+      "section_subtitle": "Mengapa layanan kami paling pas untuk Anda",
+      "items": [
+        {
+          "icon": "<i class=\"ph ph-rocket\"></i>",
+          "title": "Nama Layanan 1",
+          "description": "Penjelasan singkat layanan 1"
+        },
+        {
+          "icon": "<i class=\"ph ph-lightning\"></i>",
+          "title": "Nama Layanan 2",
+          "description": "Penjelasan singkat layanan 2"
+        }
+      ]
+    },
+    "why_us": {
+      "section_title": "Mengapa Memilih Kami? (Kreatif)",
+      "section_subtitle": "Keunggulan mutlak yang kami tawarkan",
+      "items": [
+        "Argumen USP 1 (dari Misi)",
+        "Argumen USP 2",
+        "Argumen USP 3"
+      ]
+    },
+    "testimonial": {
+      "section_title": "Apa Kata Klien Kami (Kreatif)",
+      "section_subtitle": "Testimoni jujur dari mereka yang telah mencoba",
+      "items": [
+        {
+          "name": "Budi Santoso",
+          "avatar_url": "URL foto profil klien",
+          "feedback": "Hasilnya luar biasa, masalah saya selesai!"
+        }
+      ]
+    },
+    "faq": {
+      "section_title": "Pertanyaan Umum (Kreatif)",
+      "section_subtitle": "Segala hal yang sering ditanyakan tentang layanan kami",
+      "icon_style": "plus | caret | arrow-circle",
+      "items": [
+        {
+          "question": "Apakah ini bergaransi?",
+          "answer": "Tentu saja, kami memberikan garansi uang kembali."
+        }
+      ]
+    },
     "final_cta": {
       "headline": "Jangan tunggu lagi, mulai sekarang!",
       "cta_text": "Teks Tombol CTA"

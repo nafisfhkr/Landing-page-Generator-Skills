@@ -115,6 +115,24 @@ function renderLandingPage(config) {
     }
   }
 
+  const renderSectionHeader = (sectionKey, sectionObj, defaultTitle) => {
+    const titleEl = document.getElementById(sectionKey + "-title");
+    const subtitleEl = document.getElementById(sectionKey + "-subtitle");
+    
+    if (titleEl) {
+      titleEl.innerHTML = (sectionObj && sectionObj.section_title) || defaultTitle;
+    }
+    
+    if (subtitleEl) {
+      if (sectionObj && sectionObj.section_subtitle) {
+        subtitleEl.innerHTML = sectionObj.section_subtitle;
+        subtitleEl.style.display = "";
+      } else {
+        subtitleEl.style.display = "none";
+      }
+    }
+  };
+
   const sections = config.sections;
   if(!sections) return;
 
@@ -132,6 +150,12 @@ function renderLandingPage(config) {
       document.getElementById("hero-image").src = sections.hero.image_url;
     }
 
+    // Inject Layout Variant
+    if(sections.hero.layout_variant) {
+      const heroSec = document.getElementById("hero");
+      if(heroSec) heroSec.classList.add("hero--" + sections.hero.layout_variant);
+    }
+
     // Inject Stats (Venturo style)
     if (sections.hero.stats && Array.isArray(sections.hero.stats) && document.getElementById("hero-stats")) {
       const statsContainer = document.getElementById("hero-stats");
@@ -147,30 +171,80 @@ function renderLandingPage(config) {
 
   // P2: PAS
   if (sections.pas) {
+    renderSectionHeader("pas", sections.pas, "Analisis Masalah & Solusi");
     if(document.getElementById("pas-problem")) document.getElementById("pas-problem").textContent = sections.pas.problem || "";
     if(document.getElementById("pas-agitation")) document.getElementById("pas-agitation").textContent = sections.pas.agitation || "";
     if(document.getElementById("pas-solution")) document.getElementById("pas-solution").textContent = sections.pas.solution || "";
+    
+    const pasSec = document.getElementById("pas");
+    
+    // Inject PAS image if provided
+    const pasImg = document.getElementById("pas-image");
+    const pasImgContainer = document.getElementById("pas-image-container");
+    if (pasImg && pasImgContainer) {
+      if (sections.pas.image_url && sections.pas.image_url !== "") {
+        pasImg.src = sections.pas.image_url;
+        pasImgContainer.style.display = "";
+        if (pasSec) pasSec.classList.add("has-image");
+      } else {
+        pasImgContainer.style.display = "none";
+        if (pasSec) pasSec.classList.remove("has-image");
+      }
+    }
+
+    // Inject Image Position (Z-Pattern)
+    if (sections.pas.image_position === "left" && pasSec) {
+      pasSec.classList.add("pas--image-left");
+    }
+
+    // Inject Layout Variant
+    if(sections.pas.layout_variant && pasSec) {
+      pasSec.classList.add("pas--" + sections.pas.layout_variant);
+    }
   }
 
   // P3: Grid Layanan
-  if (sections.grid_layanan && Array.isArray(sections.grid_layanan)) {
+  if (sections.grid_layanan) {
+    let gridItems = [];
+    let gridVariant = "";
+    if (Array.isArray(sections.grid_layanan)) {
+      gridItems = sections.grid_layanan;
+      renderSectionHeader("layanan", null, "Layanan Kami");
+    } else {
+      gridItems = sections.grid_layanan.items || [];
+      gridVariant = sections.grid_layanan.layout_variant || "";
+      renderSectionHeader("layanan", sections.grid_layanan, "Layanan Kami");
+    }
+
     const gridContainer = document.getElementById("grid-container");
-    if(gridContainer) {
-      gridContainer.innerHTML = sections.grid_layanan.map(item => `
+    if(gridContainer && gridItems.length > 0) {
+      gridContainer.innerHTML = gridItems.map(item => `
         <div class="grid-item">
           <div class="grid-icon">${item.icon}</div>
           <h3>${item.title}</h3>
           <p>${item.description}</p>
         </div>
       `).join('');
+
+      if(gridVariant) {
+        gridContainer.className = "grid grid--" + gridVariant;
+      }
     }
   }
 
   // P4: Why Us
-  if (sections.why_us && Array.isArray(sections.why_us)) {
+  if (sections.why_us) {
+    let whyUsItems = [];
+    if (Array.isArray(sections.why_us)) {
+      whyUsItems = sections.why_us;
+      renderSectionHeader("why-us", null, "Kenapa Memilih Kami?");
+    } else {
+      whyUsItems = sections.why_us.items || [];
+      renderSectionHeader("why-us", sections.why_us, "Kenapa Memilih Kami?");
+    }
     const whyUsList = document.getElementById("why-us-list");
-    if(whyUsList) {
-      whyUsList.innerHTML = sections.why_us.map(item => `
+    if(whyUsList && whyUsItems.length > 0) {
+      whyUsList.innerHTML = whyUsItems.map(item => `
         <li>
           <span class="checkmark">✓</span>
           <span>${item}</span>
@@ -180,27 +254,57 @@ function renderLandingPage(config) {
   }
 
   // P5: Testimonial
-  if (sections.testimonial && Array.isArray(sections.testimonial)) {
+  if (sections.testimonial) {
+    let testiItems = [];
+    if (Array.isArray(sections.testimonial)) {
+      testiItems = sections.testimonial;
+      renderSectionHeader("testimonial", null, "Apa Kata Klien Kami");
+    } else {
+      testiItems = sections.testimonial.items || [];
+      renderSectionHeader("testimonial", sections.testimonial, "Apa Kata Klien Kami");
+    }
     const testiContainer = document.getElementById("testimonial-container");
-    if(testiContainer) {
-      testiContainer.innerHTML = sections.testimonial.map(item => `
+    if(testiContainer && testiItems.length > 0) {
+      testiContainer.innerHTML = testiItems.map(item => `
         <div class="testi-card">
           <p class="feedback">"${item.feedback}"</p>
-          <p class="name">- ${item.name}</p>
+          <div class="testi-user">
+            ${item.avatar_url && item.avatar_url !== "" ? `<img class="testi-avatar" src="${item.avatar_url}" alt="${item.name}">` : ''}
+            <p class="name">${item.name}</p>
+          </div>
         </div>
       `).join('');
     }
   }
 
   // P6: FAQ
-  if (sections.faq && Array.isArray(sections.faq)) {
+  if (sections.faq) {
+    let faqItems = [];
+    let iconStyle = "plus";
+    if (Array.isArray(sections.faq)) {
+      faqItems = sections.faq;
+      renderSectionHeader("faq", null, "Pertanyaan Umum");
+    } else {
+      faqItems = sections.faq.items || [];
+      iconStyle = sections.faq.icon_style || "plus";
+      renderSectionHeader("faq", sections.faq, "Pertanyaan Umum");
+    }
+    
+    // Determine icon html based on style
+    let iconHtml = '<i class="ph ph-plus"></i>';
+    if (iconStyle === "caret") {
+      iconHtml = '<i class="ph ph-caret-down"></i>';
+    } else if (iconStyle === "arrow-circle") {
+      iconHtml = '<i class="ph ph-arrow-circle-down"></i>';
+    }
+
     const faqContainer = document.getElementById("faq-container");
-    if(faqContainer) {
-      faqContainer.innerHTML = sections.faq.map(item => `
+    if(faqContainer && faqItems.length > 0) {
+      faqContainer.innerHTML = faqItems.map(item => `
         <div class="faq-item">
           <button class="faq-question">
             ${item.question}
-            <span class="faq-icon">+</span>
+            <span class="faq-icon">${iconHtml}</span>
           </button>
           <div class="faq-answer">
             <p>${item.answer}</p>
@@ -214,13 +318,10 @@ function renderLandingPage(config) {
         btn.addEventListener("click", function() {
           this.classList.toggle("active");
           const answer = this.nextElementSibling;
-          const icon = this.querySelector(".faq-icon");
           if (answer.style.maxHeight) {
             answer.style.maxHeight = null;
-            icon.textContent = "+";
           } else {
             answer.style.maxHeight = answer.scrollHeight + "px";
-            icon.textContent = "-";
           }
         });
       });
