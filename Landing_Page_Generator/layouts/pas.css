@@ -91,11 +91,45 @@
   border-top-color: #68d391;
 }
 
+/* Variant: Timeline */
+.pas--timeline .pas-content {
+  position: relative;
+  padding-left: 2rem;
+  border-left: 2px dashed var(--primary-color);
+  text-align: left;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.pas--timeline .pas-block {
+  background-color: transparent !important;
+  border-left: none !important;
+  padding: 0;
+  margin-bottom: var(--space-lg);
+  position: relative;
+}
+.pas--timeline .pas-block::before {
+  content: '';
+  position: absolute;
+  left: -2.38rem;
+  top: 0.35rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  border: 2px solid #fff;
+}
+
 /* Layout Overrides for Images */
 .pas.has-image .pas-content {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: var(--space-md) !important;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.pas--cards.has-image .pas-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
 }
 
 /* Z-pattern: image on left side (desktop only) */
@@ -116,5 +150,8 @@
   }
   .pas--cards .pas-content {
     grid-template-columns: 1fr;
+  }
+  .pas--timeline .pas-content {
+    margin-left: 1rem;
   }
 }

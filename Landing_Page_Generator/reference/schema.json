@@ -16,9 +16,11 @@
   },
   "theme": {
     "logo_url": "",
+    "logo_icon": "Nama ikon Phosphor jika tidak memiliki file gambar logo (contoh: ph-tree, ph-anchor) (opsional)",
     "primary_color": "#000000",
     "secondary_color": "#FFFFFF",
-    "font_family": "Inter, sans-serif"
+    "font_family": "Inter, sans-serif",
+    "button_style": "rounded | pill | square"
   },
   "sections": {
     "hero": {
@@ -46,10 +48,11 @@
       ]
     },
     "pas": {
-      "layout_variant": "stack | cards | simple",
+      "layout_variant": "stack | cards | simple | timeline",
       "section_title": "Tantangan Utama Bisnis Anda (Kreatif)",
       "section_subtitle": "Sub-penjelasan masalah (Kreatif)",
-      "image_url": "URL gambar pendukung masalah/solusi",
+      "image_url": "URL gambar pendukung masalah/solusi (opsional)",
+      "image_urls": ["URL 1", "URL 2", "URL 3"],
       "image_position": "left | right",
       "problem": "Rasa sakit audiens",
       "agitation": "Konsekuensi masalah",
@@ -75,6 +78,10 @@
     "why_us": {
       "section_title": "Mengapa Memilih Kami? (Kreatif)",
       "section_subtitle": "Keunggulan mutlak yang kami tawarkan",
+      "list_style": "bullets | checkmarks | numbers",
+      "image_url": "URL gambar pendukung keunggulan (opsional)",
+      "image_urls": ["URL 1", "URL 2", "URL 3"],
+      "image_position": "left | right",
       "items": [
         "Argumen USP 1 (dari Misi)",
         "Argumen USP 2",
@@ -92,6 +99,16 @@
         }
       ]
     },
+    "portfolio": {
+      "section_title": "Portofolio Karya Terbaik Kami",
+      "section_subtitle": "Galeri proyek dan hasil kurasi seni eksklusif",
+      "items": [
+        {
+          "image_url": "URL gambar karya / foto proyek",
+          "project_name": "Judul Karya / Nama Proyek"
+        }
+      ]
+    },
     "faq": {
       "section_title": "Pertanyaan Umum (Kreatif)",
       "section_subtitle": "Segala hal yang sering ditanyakan tentang layanan kami",
@@ -105,10 +122,12 @@
     },
     "final_cta": {
       "headline": "Jangan tunggu lagi, mulai sekarang!",
-      "cta_text": "Teks Tombol CTA"
+      "cta_text": "Teks Tombol CTA",
+      "image_url": "URL gambar penarik konversi (opsional)",
+      "image_position": "left | right"
     },
     "footer": {
-      "trust_badge": "Dipercaya oleh 1.000+ pelanggan",
+      "trust_badge": "Dipercaya oleh 1.000+ pelanggan (opsional, kosongkan jika tidak ingin ditampilkan)",
       "copyright": "© 2026 Nama Perusahaan. All Rights Reserved."
     }
   }

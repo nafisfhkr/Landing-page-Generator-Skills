@@ -14,15 +14,16 @@ Skill agentik untuk men-generate **Landing Page bisnis/brand** modern bergaya *s
 4. **Output DI LUAR folder skill:** Output JSON config dan landing page HTML diletakkan di `<project>/landing_pages/<brand>/`.
 
 ## Pola Komposisi Wajib (Struktur Baku)
-Pola P1-P8 wajib berurutan secara ketat dari atas ke bawah:
+Pola P1-P9 wajib berurutan secara ketat dari atas ke bawah:
 1. **[P1] Hero Section:** Tagline, CTA awal, Hook.
 2. **[P2] Problem-Agitation-Solution (PAS):** Penyelesaian masalah target audiens.
 3. **[P3] Layanan / Grid:** Array fitur/servis.
 4. **[P4] Why Us / Keunggulan:** Visi/Misi dan USP.
-5. **[P5] Testimonial & Portfolio:** Social proof.
-6. **[P6] FAQ:** Daftar pertanyaan (Akordion).
-7. **[P7] Final CTA:** Ajakan agresif.
-8. **[P8] Trust Badge:** Logo jaminan.
+5. **[P9] Portfolio:** Galeri visual karya / proyek selesai (Opsional, kosongkan jika tidak ada portofolio).
+6. **[P5] Testimonial:** Social proof berupa ulasan teks dari klien.
+7. **[P6] FAQ:** Daftar pertanyaan (Akordion).
+8. **[P7] Final CTA:** Ajakan agresif.
+9. **[P8] Trust Badge:** Logo jaminan.
 
 ## Struktur Blueprint Skill
 - `core.css`: Token warna & font (:root).
@@ -43,9 +44,13 @@ Pola P1-P8 wajib berurutan secara ketat dari atas ke bawah:
 - Susun *copywriting* dan data secara berurutan sesuai pedoman `reference/section-sop.md`.
 - Wajib menambahkan objek `"seo"` pada JSON config dengan meta tag lengkap, slug, dan Structured Data type (JSON-LD).
 - **Desain & Spacing Dinamis (Anti-AI-Slop):** 
-  - AI wajib menentukan properti `"layout_variant"` pada seksi Hero, PAS, dan Grid Layanan dengan memilih secara variatif (acak atau disesuaikan dengan jenis industri). DILARANG menggunakan varian default yang sama secara berturut-turut untuk proyek yang berbeda.
-  - AI wajib merumuskan `"section_title"` dan `"section_subtitle"` yang kreatif dan spesifik untuk setiap seksi P2 hingga P6 (PAS, Layanan, Why Us, Testimonial, FAQ) berdasarkan karakteristik bisnis klien.
-  - **Z-Pattern Layout & Gambar:** Wajib menggunakan **Phosphor Icons** (`ph ph-[icon-name]`) secara global. Untuk gambar PAS (P2), wajib menyertakan `"image_url"` dan menyetel `"image_position"` (left / right) berlawanan dengan posisi gambar Hero agar membentuk tata letak Z-Pattern menyilang yang dinamis. Testimonial (P5) wajib diisi `"avatar_url"`.
+  - AI wajib menentukan properti `"layout_variant"` pada seksi Hero, PAS, dan Grid Layanan dengan memilih secara variatif.
+  - AI wajib merumuskan `"section_title"` dan `"section_subtitle"` yang kreatif dan spesifik untuk setiap seksi P2 hingga P6 berdasarkan karakteristik bisnis klien.
+  - **Z-Pattern Layout & Gambar:** Wajib menggunakan **Phosphor Icons** (`ph ph-[icon-name]`) secara global. Atur tata letak gambar pada seksi PAS (P2), Why Us (P4), dan Final CTA (P7) secara menyilang bergantian posisi (kiri/kanan) lewat properti `"image_position"` (left/right) untuk membentuk pola-Z visual yang dinamis.
+  - **Aturan Aset Gambar (PENTING):** AI wajib menanyakan ketersediaan gambar pribadi terlebih dahulu. Jika user tidak memiliki gambar, tawarkan pilihan: mencarikan dari Unsplash atau men-generate gambar AI. DILARANG KERAS menggunakan `source.unsplash.com` (karena sudah ditutup/blank). AI wajib menggunakan format URL terverifikasi `https://images.unsplash.com/photo-[ID]?q=80&w=1080` atau placeholder andal `https://picsum.photos/1080/720?random=[1-10]`.
+  - **Multi-Gambar (Galeri):** Jika seksi PAS (P2) atau Why Us (P4) menyetujui galeri (minimal 3 foto), gunakan properti `"image_urls": ["url1", "url2", "url3"]` alih-alih `"image_url"`.
+  - **Variasi List:** Seksi Why Us (P4) wajib menentukan properti `"list_style"` (bullets / checkmarks / numbers) secara acak atau disesuaikan untuk menghindari kesamaan desain list yang kaku.
+  - **Logo Fallback:** Jika user tidak memiliki logo, AI wajib menawarkan opsi logo berbasis teks elegan di bagian navigasi atau ikon logo Phosphor.
   - **Dinamika FAQ:** Wajib menyetel `"icon_style"` (plus / caret / arrow-circle) pada FAQ (P6) secara bervariasi agar tampilan akordion tidak seragam/membosankan.
 - Export data tersebut ke dalam file `config.json` (format harus strictly mematuhi `reference/schema.json`).
 
