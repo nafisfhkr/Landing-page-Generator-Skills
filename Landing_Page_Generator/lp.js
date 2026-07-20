@@ -176,6 +176,8 @@ function renderLandingPage(config) {
     if(document.getElementById("pas-agitation")) document.getElementById("pas-agitation").textContent = sections.pas.agitation || "";
     if(document.getElementById("pas-solution")) document.getElementById("pas-solution").textContent = sections.pas.solution || "";
     
+    const pasSec = document.getElementById("pas");
+    
     // Inject PAS image if provided
     const pasImg = document.getElementById("pas-image");
     const pasImgContainer = document.getElementById("pas-image-container");
@@ -183,15 +185,21 @@ function renderLandingPage(config) {
       if (sections.pas.image_url && sections.pas.image_url !== "") {
         pasImg.src = sections.pas.image_url;
         pasImgContainer.style.display = "";
+        if (pasSec) pasSec.classList.add("has-image");
       } else {
         pasImgContainer.style.display = "none";
+        if (pasSec) pasSec.classList.remove("has-image");
       }
     }
 
+    // Inject Image Position (Z-Pattern)
+    if (sections.pas.image_position === "left" && pasSec) {
+      pasSec.classList.add("pas--image-left");
+    }
+
     // Inject Layout Variant
-    if(sections.pas.layout_variant) {
-      const pasSec = document.getElementById("pas");
-      if(pasSec) pasSec.classList.add("pas--" + sections.pas.layout_variant);
+    if(sections.pas.layout_variant && pasSec) {
+      pasSec.classList.add("pas--" + sections.pas.layout_variant);
     }
   }
 
@@ -272,20 +280,31 @@ function renderLandingPage(config) {
   // P6: FAQ
   if (sections.faq) {
     let faqItems = [];
+    let iconStyle = "plus";
     if (Array.isArray(sections.faq)) {
       faqItems = sections.faq;
       renderSectionHeader("faq", null, "Pertanyaan Umum");
     } else {
       faqItems = sections.faq.items || [];
+      iconStyle = sections.faq.icon_style || "plus";
       renderSectionHeader("faq", sections.faq, "Pertanyaan Umum");
     }
+    
+    // Determine icon html based on style
+    let iconHtml = '<i class="ph ph-plus"></i>';
+    if (iconStyle === "caret") {
+      iconHtml = '<i class="ph ph-caret-down"></i>';
+    } else if (iconStyle === "arrow-circle") {
+      iconHtml = '<i class="ph ph-arrow-circle-down"></i>';
+    }
+
     const faqContainer = document.getElementById("faq-container");
     if(faqContainer && faqItems.length > 0) {
       faqContainer.innerHTML = faqItems.map(item => `
         <div class="faq-item">
           <button class="faq-question">
             ${item.question}
-            <span class="faq-icon">+</span>
+            <span class="faq-icon">${iconHtml}</span>
           </button>
           <div class="faq-answer">
             <p>${item.answer}</p>
@@ -299,13 +318,10 @@ function renderLandingPage(config) {
         btn.addEventListener("click", function() {
           this.classList.toggle("active");
           const answer = this.nextElementSibling;
-          const icon = this.querySelector(".faq-icon");
           if (answer.style.maxHeight) {
             answer.style.maxHeight = null;
-            icon.textContent = "+";
           } else {
             answer.style.maxHeight = answer.scrollHeight + "px";
-            icon.textContent = "-";
           }
         });
       });

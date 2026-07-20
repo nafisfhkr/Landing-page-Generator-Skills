@@ -91,6 +91,20 @@
   border-top-color: #68d391;
 }
 
+/* Layout Overrides for Images */
+.pas.has-image .pas-content {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--space-md) !important;
+}
+
+/* Z-pattern: image on left side (desktop only) */
+@media (min-width: 993px) {
+  .pas.pas--image-left .pas-content-wrapper {
+    flex-direction: row-reverse;
+  }
+}
+
 /* Responsive */
 @media (max-width: 992px) {
   .pas-content-wrapper {

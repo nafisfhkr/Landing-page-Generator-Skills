@@ -37,6 +37,7 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
 - **Visual & Gambar:** 
   - Wajib menyediakan `"image_url"` berupa gambar berkualitas tinggi yang relevan (misalnya wajah orang tersenyum lega untuk solusi, atau orang stres untuk problem).
   - Jika klien tidak melampirkan gambar khusus, AI wajib mencari/menerapkan stok foto elegan bebas hak cipta dari Unsplash dengan format kata kunci pencarian berkualitas tinggi (contoh: `https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=600&q=80`). DILARANG menggunakan gambar/vektor kartun 3D generik.
+  - **Wajib menentukan `"image_position"` (left | right) untuk membentuk Z-Pattern (Pola Menyambung Selang-Seling):** AI harus memeriksa tata letak Hero. Jika Hero meletakkan gambar di sebelah kanan (seperti pada layout `split-left`), maka `"image_position"` pada seksi PAS ini harus diatur ke `"left"` (gambar di sebelah kiri), begitupun sebaliknya. Ini mencegah visual landing page menjadi berat sebelah.
 
 ## [P3] Layanan / Grid
 - **Tujuan:** Menjabarkan fitur/servis yang konkret dan mudah dibaca.
@@ -99,6 +100,8 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
 - **Copywriting:** 
   - Sebarkan **[D4] Key Vocabulary** di dalam daftar pertanyaan ini.
   - Susun 4-5 pertanyaan umum yang sering ditanyakan pembeli (Contoh harga, garansi, proses).
+- **Variasi Desain:**
+  - Wajib menentukan properti `"icon_style"` dengan nilai `"plus"`, `"caret"`, atau `"arrow-circle"`. AI harus memvariasikan atau memilih secara acak opsi ini di setiap pembuatan landing page yang berbeda agar tidak menghasilkan tampilan FAQ yang monoton.
 
 ## [P7] Final CTA
 - **Tujuan:** Menarik tuas emosi terakhir untuk memaksa konversi/klik.
