@@ -176,6 +176,18 @@ function renderLandingPage(config) {
     if(document.getElementById("pas-agitation")) document.getElementById("pas-agitation").textContent = sections.pas.agitation || "";
     if(document.getElementById("pas-solution")) document.getElementById("pas-solution").textContent = sections.pas.solution || "";
     
+    // Inject PAS image if provided
+    const pasImg = document.getElementById("pas-image");
+    const pasImgContainer = document.getElementById("pas-image-container");
+    if (pasImg && pasImgContainer) {
+      if (sections.pas.image_url && sections.pas.image_url !== "") {
+        pasImg.src = sections.pas.image_url;
+        pasImgContainer.style.display = "";
+      } else {
+        pasImgContainer.style.display = "none";
+      }
+    }
+
     // Inject Layout Variant
     if(sections.pas.layout_variant) {
       const pasSec = document.getElementById("pas");
@@ -248,7 +260,10 @@ function renderLandingPage(config) {
       testiContainer.innerHTML = testiItems.map(item => `
         <div class="testi-card">
           <p class="feedback">"${item.feedback}"</p>
-          <p class="name">- ${item.name}</p>
+          <div class="testi-user">
+            ${item.avatar_url && item.avatar_url !== "" ? `<img class="testi-avatar" src="${item.avatar_url}" alt="${item.name}">` : ''}
+            <p class="name">${item.name}</p>
+          </div>
         </div>
       `).join('');
     }

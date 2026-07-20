@@ -2,6 +2,32 @@
   text-align: center; 
 }
 
+.pas-content-wrapper {
+  display: flex;
+  gap: var(--space-lg);
+  align-items: center;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.pas-content {
+  flex: 1;
+  width: 100%;
+}
+
+.pas-image-wrapper {
+  flex: 0 0 45%;
+  max-width: 500px;
+}
+
+.pas-image-wrapper img {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  max-height: 450px;
+}
+
 .pas-block { 
   max-width: 700px; 
   margin: 0 auto var(--space-lg); 
@@ -67,6 +93,13 @@
 
 /* Responsive */
 @media (max-width: 992px) {
+  .pas-content-wrapper {
+    flex-direction: column-reverse;
+  }
+  .pas-image-wrapper {
+    width: 100%;
+    max-width: 100%;
+  }
   .pas--cards .pas-content {
     grid-template-columns: 1fr;
   }

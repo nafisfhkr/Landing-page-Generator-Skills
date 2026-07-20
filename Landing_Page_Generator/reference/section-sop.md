@@ -21,7 +21,7 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
   - Gunakan **[D1] Tagline** sebagai `headline` masif.
   - Tambahkan 1 kalimat sub-headline penjelas.
   - Tampilkan tombol utama menggunakan **[D5] Standard CTA**.
-  - Jika menampilkan statistik / trust indicators, gunakan tag HTML **FontAwesome** untuk ikonnya (seperti `<i class="fa-solid fa-trophy"></i>`). **DILARANG** menggunakan emoji seperti 🏆 atau ✅.
+  - Jika menampilkan statistik / trust indicators, gunakan tag HTML **Phosphor Icons** untuk ikonnya (seperti `<i class="ph ph-trophy"></i>`). **DILARANG** menggunakan emoji seperti 🏆 atau ✅.
 
 ## [P2] Problem-Agitation-Solution (PAS)
 - **Tujuan:** Menyadarkan audiens akan masalahnya dan memberikan empati.
@@ -34,6 +34,9 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
   - **Problem:** Tulis masalah spesifik yang dihadapi **[D3] Target Audience**.
   - **Agitation:** "Kipas" masalah tersebut agar terasa mendesak (Apa ruginya jika tidak diselesaikan?).
   - **Solution:** Perkenalkan brand ini sebagai pahlawan jalan keluar instan.
+- **Visual & Gambar:** 
+  - Wajib menyediakan `"image_url"` berupa gambar berkualitas tinggi yang relevan (misalnya wajah orang tersenyum lega untuk solusi, atau orang stres untuk problem).
+  - Jika klien tidak melampirkan gambar khusus, AI wajib mencari/menerapkan stok foto elegan bebas hak cipta dari Unsplash dengan format kata kunci pencarian berkualitas tinggi (contoh: `https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=600&q=80`). DILARANG menggunakan gambar/vektor kartun 3D generik.
 
 ## [P3] Layanan / Grid
 - **Tujuan:** Menjabarkan fitur/servis yang konkret dan mudah dibaca.
@@ -51,7 +54,7 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
   ```
 - **Copywriting:** 
   - Pecah layanan menjadi poin array terstruktur (disarankan genap: 4 atau 6). 
-  - Setiap layanan wajib memiliki **Ikon profesional dari library FontAwesome** (ditulis dalam bentuk tag HTML utuh seperti `<i class="fa-solid fa-bolt"></i>`). **DILARANG KERAS** menggunakan emoji/emoticon karena terkesan tidak profesional (AI Slop).
+  - Setiap layanan wajib memiliki **Ikon profesional dari library Phosphor Icons** (ditulis dalam bentuk tag HTML utuh seperti `<i class="ph ph-lightning"></i>`). **DILARANG KERAS** menggunakan emoji/emoticon karena terkesan tidak profesional (AI Slop).
   - Setiap layanan memiliki *Judul Pendek* dan *Deskripsi* maksimal 2 kalimat.
 
 ## [P4] Why Us / Keunggulan
@@ -80,6 +83,8 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
   ```
 - **Copywriting:** 
   - Jika klien tidak memberi data asli, buat *dummy* 3-4 testimoni realistis dengan pujian terhadap efektivitas solusi yang ditawarkan.
+- **Visual & Gambar:**
+  - Wajib menyediakan `"avatar_url"` berisi gambar foto wajah orang nyata berukuran kecil (misal: stok foto wajah dari Unsplash `https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&h=150&q=80` atau avatar premium). DILARANG dikosongkan.
 
 ## [P6] FAQ (Akordion)
 - **Tujuan:** Menghilangkan pertanyaan di benak klien yang berpotensi membatalkan pembelian.

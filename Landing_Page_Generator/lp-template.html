@@ -27,6 +27,8 @@
   <meta name="twitter:image" id="twitter-image" content="">
 
   <!-- Performance & Preload -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" id="preload-hero" as="image" href="">
   
   <!-- Core Variables & Reset -->
@@ -42,8 +44,8 @@
   <link rel="stylesheet" href="layouts/faq.css">
   <link rel="stylesheet" href="layouts/cta.css">
   <link rel="stylesheet" href="layouts/trust-badge.css">
-  <!-- FontAwesome untuk ikon profesional -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Phosphor Icons untuk ikon premium & minimalis -->
+  <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 </head>
 <body>
 
@@ -94,18 +96,23 @@
         <h2 id="pas-title" class="section-title">Analisis Masalah & Solusi</h2>
         <p id="pas-subtitle" class="section-subtitle"></p>
       </div>
-      <div class="pas-content">
-        <div class="pas-block problem">
-          <h3>Masalah Anda</h3>
-          <p id="pas-problem">Text</p>
+      <div class="pas-content-wrapper">
+        <div class="pas-content">
+          <div class="pas-block problem">
+            <h3>Masalah Anda</h3>
+            <p id="pas-problem">Text</p>
+          </div>
+          <div class="pas-block agitation">
+            <h3>Mengapa Ini Bahaya?</h3>
+            <p id="pas-agitation">Text</p>
+          </div>
+          <div class="pas-block solution">
+            <h3>Solusi Kami</h3>
+            <p id="pas-solution">Text</p>
+          </div>
         </div>
-        <div class="pas-block agitation">
-          <h3>Mengapa Ini Bahaya?</h3>
-          <p id="pas-agitation">Text</p>
-        </div>
-        <div class="pas-block solution">
-          <h3>Solusi Kami</h3>
-          <p id="pas-solution">Text</p>
+        <div class="pas-image-wrapper" id="pas-image-container" style="display: none;">
+          <img id="pas-image" src="" alt="Visual Analisis Masalah & Solusi">
         </div>
       </div>
     </div>
@@ -182,9 +189,9 @@
   </footer>
 
   <!-- JSON Configuration (Injected by AI during Generation Phase) -->
-  <script src="config.js" id="config-script"></script>
+  <script src="config.js" id="config-script" defer></script>
   
   <!-- Logic Scripts -->
-  <script src="lp.js"></script>
+  <script src="lp.js" defer></script>
 </body>
 </html>
