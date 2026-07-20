@@ -56,17 +56,41 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
 
 ## [P4] Why Us / Keunggulan
 - **Tujuan:** Membangun *Unique Selling Proposition* (USP). Mengapa harus kami?
+- **Struktur JSON:** Wajib diubah menjadi objek yang memuat judul seksi:
+  ```json
+  "why_us": {
+    "section_title": "Mengapa Memilih Kami? (Kreatif)",
+    "section_subtitle": "Sub-penjelasan singkat USP (Kreatif)",
+    "items": [ ... ]
+  }
+  ```
 - **Copywriting:** 
   - Ekstrak intisari dari **[D2] Visi & Misi**.
   - Ubah menjadi argumen keunggulan yang tidak terbantahkan.
 
 ## [P5] Testimonial & Portfolio
 - **Tujuan:** Menghilangkan rasa skeptis menggunakan *Social Proof*.
+- **Struktur JSON:** Wajib diubah menjadi objek yang memuat judul seksi:
+  ```json
+  "testimonial": {
+    "section_title": "Apa Kata Klien Kami (Kreatif)",
+    "section_subtitle": "Cerita sukses dari mereka yang telah bermitra",
+    "items": [ ... ]
+  }
+  ```
 - **Copywriting:** 
   - Jika klien tidak memberi data asli, buat *dummy* 3-4 testimoni realistis dengan pujian terhadap efektivitas solusi yang ditawarkan.
 
 ## [P6] FAQ (Akordion)
 - **Tujuan:** Menghilangkan pertanyaan di benak klien yang berpotensi membatalkan pembelian.
+- **Struktur JSON:** Wajib diubah menjadi objek yang memuat judul seksi:
+  ```json
+  "faq": {
+    "section_title": "Pertanyaan Umum (Kreatif)",
+    "section_subtitle": "Ada pertanyaan? Temukan jawabannya di bawah ini",
+    "items": [ ... ]
+  }
+  ```
 - **Copywriting:** 
   - Sebarkan **[D4] Key Vocabulary** di dalam daftar pertanyaan ini.
   - Susun 4-5 pertanyaan umum yang sering ditanyakan pembeli (Contoh harga, garansi, proses).

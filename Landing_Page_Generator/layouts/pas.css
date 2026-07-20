@@ -35,7 +35,7 @@
    ========================================= */
 
 /* Variant: Cards (Side by side) */
-.pas--cards .container {
+.pas--cards .pas-content {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-md);
@@ -67,7 +67,7 @@
 
 /* Responsive */
 @media (max-width: 992px) {
-  .pas--cards .container {
+  .pas--cards .pas-content {
     grid-template-columns: 1fr;
   }
 }

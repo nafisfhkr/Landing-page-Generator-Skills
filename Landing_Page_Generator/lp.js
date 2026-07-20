@@ -115,6 +115,24 @@ function renderLandingPage(config) {
     }
   }
 
+  const renderSectionHeader = (sectionKey, sectionObj, defaultTitle) => {
+    const titleEl = document.getElementById(sectionKey + "-title");
+    const subtitleEl = document.getElementById(sectionKey + "-subtitle");
+    
+    if (titleEl) {
+      titleEl.innerHTML = (sectionObj && sectionObj.section_title) || defaultTitle;
+    }
+    
+    if (subtitleEl) {
+      if (sectionObj && sectionObj.section_subtitle) {
+        subtitleEl.innerHTML = sectionObj.section_subtitle;
+        subtitleEl.style.display = "";
+      } else {
+        subtitleEl.style.display = "none";
+      }
+    }
+  };
+
   const sections = config.sections;
   if(!sections) return;
 
@@ -153,6 +171,7 @@ function renderLandingPage(config) {
 
   // P2: PAS
   if (sections.pas) {
+    renderSectionHeader("pas", sections.pas, "Analisis Masalah & Solusi");
     if(document.getElementById("pas-problem")) document.getElementById("pas-problem").textContent = sections.pas.problem || "";
     if(document.getElementById("pas-agitation")) document.getElementById("pas-agitation").textContent = sections.pas.agitation || "";
     if(document.getElementById("pas-solution")) document.getElementById("pas-solution").textContent = sections.pas.solution || "";
@@ -170,9 +189,11 @@ function renderLandingPage(config) {
     let gridVariant = "";
     if (Array.isArray(sections.grid_layanan)) {
       gridItems = sections.grid_layanan;
-    } else if (sections.grid_layanan.items && Array.isArray(sections.grid_layanan.items)) {
-      gridItems = sections.grid_layanan.items;
+      renderSectionHeader("layanan", null, "Layanan Kami");
+    } else {
+      gridItems = sections.grid_layanan.items || [];
       gridVariant = sections.grid_layanan.layout_variant || "";
+      renderSectionHeader("layanan", sections.grid_layanan, "Layanan Kami");
     }
 
     const gridContainer = document.getElementById("grid-container");
@@ -192,10 +213,18 @@ function renderLandingPage(config) {
   }
 
   // P4: Why Us
-  if (sections.why_us && Array.isArray(sections.why_us)) {
+  if (sections.why_us) {
+    let whyUsItems = [];
+    if (Array.isArray(sections.why_us)) {
+      whyUsItems = sections.why_us;
+      renderSectionHeader("why-us", null, "Kenapa Memilih Kami?");
+    } else {
+      whyUsItems = sections.why_us.items || [];
+      renderSectionHeader("why-us", sections.why_us, "Kenapa Memilih Kami?");
+    }
     const whyUsList = document.getElementById("why-us-list");
-    if(whyUsList) {
-      whyUsList.innerHTML = sections.why_us.map(item => `
+    if(whyUsList && whyUsItems.length > 0) {
+      whyUsList.innerHTML = whyUsItems.map(item => `
         <li>
           <span class="checkmark">✓</span>
           <span>${item}</span>
@@ -205,10 +234,18 @@ function renderLandingPage(config) {
   }
 
   // P5: Testimonial
-  if (sections.testimonial && Array.isArray(sections.testimonial)) {
+  if (sections.testimonial) {
+    let testiItems = [];
+    if (Array.isArray(sections.testimonial)) {
+      testiItems = sections.testimonial;
+      renderSectionHeader("testimonial", null, "Apa Kata Klien Kami");
+    } else {
+      testiItems = sections.testimonial.items || [];
+      renderSectionHeader("testimonial", sections.testimonial, "Apa Kata Klien Kami");
+    }
     const testiContainer = document.getElementById("testimonial-container");
-    if(testiContainer) {
-      testiContainer.innerHTML = sections.testimonial.map(item => `
+    if(testiContainer && testiItems.length > 0) {
+      testiContainer.innerHTML = testiItems.map(item => `
         <div class="testi-card">
           <p class="feedback">"${item.feedback}"</p>
           <p class="name">- ${item.name}</p>
@@ -218,10 +255,18 @@ function renderLandingPage(config) {
   }
 
   // P6: FAQ
-  if (sections.faq && Array.isArray(sections.faq)) {
+  if (sections.faq) {
+    let faqItems = [];
+    if (Array.isArray(sections.faq)) {
+      faqItems = sections.faq;
+      renderSectionHeader("faq", null, "Pertanyaan Umum");
+    } else {
+      faqItems = sections.faq.items || [];
+      renderSectionHeader("faq", sections.faq, "Pertanyaan Umum");
+    }
     const faqContainer = document.getElementById("faq-container");
-    if(faqContainer) {
-      faqContainer.innerHTML = sections.faq.map(item => `
+    if(faqContainer && faqItems.length > 0) {
+      faqContainer.innerHTML = faqItems.map(item => `
         <div class="faq-item">
           <button class="faq-question">
             ${item.question}

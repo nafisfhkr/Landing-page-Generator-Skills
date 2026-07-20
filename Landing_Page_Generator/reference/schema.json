@@ -47,12 +47,16 @@
     },
     "pas": {
       "layout_variant": "stack | cards | simple",
+      "section_title": "Tantangan Utama Bisnis Anda (Kreatif)",
+      "section_subtitle": "Sub-penjelasan masalah (Kreatif)",
       "problem": "Rasa sakit audiens",
       "agitation": "Konsekuensi masalah",
       "solution": "Jalan keluar (produk ini)"
     },
     "grid_layanan": {
       "layout_variant": "2-cols | 3-cols | 4-cols | list",
+      "section_title": "Layanan Terbaik Kami (Kreatif)",
+      "section_subtitle": "Mengapa layanan kami paling pas untuk Anda",
       "items": [
         {
           "icon": "<i class=\"fa-solid fa-rocket\"></i>",
@@ -66,23 +70,35 @@
         }
       ]
     },
-    "why_us": [
-      "Argumen USP 1 (dari Misi)",
-      "Argumen USP 2",
-      "Argumen USP 3"
-    ],
-    "testimonial": [
-      {
-        "name": "Budi Santoso",
-        "feedback": "Hasilnya luar biasa, masalah saya selesai!"
-      }
-    ],
-    "faq": [
-      {
-        "question": "Apakah ini bergaransi?",
-        "answer": "Tentu saja, kami memberikan garansi uang kembali."
-      }
-    ],
+    "why_us": {
+      "section_title": "Mengapa Memilih Kami? (Kreatif)",
+      "section_subtitle": "Keunggulan mutlak yang kami tawarkan",
+      "items": [
+        "Argumen USP 1 (dari Misi)",
+        "Argumen USP 2",
+        "Argumen USP 3"
+      ]
+    },
+    "testimonial": {
+      "section_title": "Apa Kata Klien Kami (Kreatif)",
+      "section_subtitle": "Testimoni jujur dari mereka yang telah mencoba",
+      "items": [
+        {
+          "name": "Budi Santoso",
+          "feedback": "Hasilnya luar biasa, masalah saya selesai!"
+        }
+      ]
+    },
+    "faq": {
+      "section_title": "Pertanyaan Umum (Kreatif)",
+      "section_subtitle": "Segala hal yang sering ditanyakan tentang layanan kami",
+      "items": [
+        {
+          "question": "Apakah ini bergaransi?",
+          "answer": "Tentu saja, kami memberikan garansi uang kembali."
+        }
+      ]
+    },
     "final_cta": {
       "headline": "Jangan tunggu lagi, mulai sekarang!",
       "cta_text": "Teks Tombol CTA"
