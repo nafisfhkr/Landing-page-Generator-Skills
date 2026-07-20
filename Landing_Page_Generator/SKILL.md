@@ -42,6 +42,7 @@ Pola P1-P8 wajib berurutan secara ketat dari atas ke bawah:
 ### Langkah 2 — Konstruksi JSON (Fase Kritis)
 - Susun *copywriting* dan data secara berurutan sesuai pedoman `reference/section-sop.md`.
 - Wajib menambahkan objek `"seo"` pada JSON config dengan meta tag lengkap, slug, dan Structured Data type (JSON-LD).
+- **Varian Desain Dinamis (Anti-AI-Slop):** AI wajib menentukan properti `"layout_variant"` pada seksi Hero, PAS, dan Grid Layanan dengan memilih secara variatif (misal: acak atau sesuai karakteristik brand). DILARANG menggunakan varian default yang sama secara berturut-turut untuk proyek yang berbeda.
 - Export data tersebut ke dalam file `config.json` (format harus strictly mematuhi `reference/schema.json`).
 
 ### Langkah 3 — Eksekusi & QC

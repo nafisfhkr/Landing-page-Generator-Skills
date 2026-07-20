@@ -22,6 +22,7 @@
   },
   "sections": {
     "hero": {
+      "layout_variant": "split-left | split-right | center",
       "headline": "Headline Utama <span>Teks Highlight</span>",
       "subheadline": "Kalimat penjelas hook",
       "cta_text": "Teks Tombol CTA",
@@ -45,22 +46,26 @@
       ]
     },
     "pas": {
+      "layout_variant": "stack | cards | simple",
       "problem": "Rasa sakit audiens",
       "agitation": "Konsekuensi masalah",
       "solution": "Jalan keluar (produk ini)"
     },
-    "grid_layanan": [
-      {
-        "icon": "<i class=\"fa-solid fa-rocket\"></i>",
-        "title": "Nama Layanan 1",
-        "description": "Penjelasan singkat layanan 1"
-      },
-      {
-        "icon": "<i class=\"fa-solid fa-bolt\"></i>",
-        "title": "Nama Layanan 2",
-        "description": "Penjelasan singkat layanan 2"
-      }
-    ],
+    "grid_layanan": {
+      "layout_variant": "2-cols | 3-cols | 4-cols | list",
+      "items": [
+        {
+          "icon": "<i class=\"fa-solid fa-rocket\"></i>",
+          "title": "Nama Layanan 1",
+          "description": "Penjelasan singkat layanan 1"
+        },
+        {
+          "icon": "<i class=\"fa-solid fa-bolt\"></i>",
+          "title": "Nama Layanan 2",
+          "description": "Penjelasan singkat layanan 2"
+        }
+      ]
+    },
     "why_us": [
       "Argumen USP 1 (dari Misi)",
       "Argumen USP 2",

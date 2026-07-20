@@ -12,7 +12,11 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
 
 ## [P1] Hero Section
 - **Tujuan:** Memancing ketertarikan instan (*hook*) dalam 3 detik pertama.
-- **Fleksibilitas Layout (Kreativitas AI):** Secara default gunakan layout Split 2-Kolom (Kiri Teks, Kanan Gambar) seperti struktur baku `hero.css`. Namun, AI diizinkan (bebas) bertanya kepada klien apakah mereka menginginkan layout Center-Aligned (Teks di tengah) atau Split-Kolom, lalu modifikasi properti CSS sesuai pilihan klien (asalkan tetap pada blok `#hero`).
+- **Pilihan Layout (`layout_variant`):**
+  - `split-left`: Teks di kiri (rata kiri), Gambar di kanan (Default/Venturo style).
+  - `split-right`: Teks di kanan (rata kiri), Gambar di kiri.
+  - `center`: Semua elemen rata tengah, gambar diletakkan di bawah teks.
+  *Wajib tentukan properti `layout_variant` ini di JSON untuk memvariasikan tampilan.*
 - **Copywriting:** 
   - Gunakan **[D1] Tagline** sebagai `headline` masif.
   - Tambahkan 1 kalimat sub-headline penjelas.
@@ -21,6 +25,11 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
 
 ## [P2] Problem-Agitation-Solution (PAS)
 - **Tujuan:** Menyadarkan audiens akan masalahnya dan memberikan empati.
+- **Pilihan Layout (`layout_variant`):**
+  - `stack`: Blok masalah, agitasi, dan solusi menumpuk ke bawah (Default).
+  - `cards`: Tiga kolom kartu berjejer horizontal (sangat ideal untuk menghemat ruang vertikal).
+  - `simple`: Gaya minimalis tanpa background card tebal, hanya dibatasi garis pembatas atas yang elegan.
+  *Wajib tentukan properti `layout_variant` ini di JSON.*
 - **Copywriting:** 
   - **Problem:** Tulis masalah spesifik yang dihadapi **[D3] Target Audience**.
   - **Agitation:** "Kipas" masalah tersebut agar terasa mendesak (Apa ruginya jika tidak diselesaikan?).
@@ -28,6 +37,18 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
 
 ## [P3] Layanan / Grid
 - **Tujuan:** Menjabarkan fitur/servis yang konkret dan mudah dibaca.
+- **Pilihan Layout (`layout_variant`):**
+  - `3-cols`: Kartu berjejer 3 kolom (Default untuk 3/6 item).
+  - `2-cols`: Kartu berjejer 2 kolom (Sangat baik jika deskripsi layanan agak panjang).
+  - `4-cols`: Kartu berjejer 4 kolom (Untuk 4 atau 8 item singkat).
+  - `list`: Desain daftar horizontal (ikon di kiri, judul & teks di kanan berurutan ke bawah). Sangat bagus untuk variasi tampilan yang segar.
+  *Struktur JSON diubah dari array menjadi objek:*
+  ```json
+  "grid_layanan": {
+    "layout_variant": "list",
+    "items": [ ... ]
+  }
+  ```
 - **Copywriting:** 
   - Pecah layanan menjadi poin array terstruktur (disarankan genap: 4 atau 6). 
   - Setiap layanan wajib memiliki **Ikon profesional dari library FontAwesome** (ditulis dalam bentuk tag HTML utuh seperti `<i class="fa-solid fa-bolt"></i>`). **DILARANG KERAS** menggunakan emoji/emoticon karena terkesan tidak profesional (AI Slop).

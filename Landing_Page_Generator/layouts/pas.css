@@ -29,3 +29,45 @@
   margin-bottom: 0.5rem; 
   font-size: 1.25rem; 
 }
+
+/* =========================================
+   Layout Variants
+   ========================================= */
+
+/* Variant: Cards (Side by side) */
+.pas--cards .container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.pas--cards .pas-block {
+  margin: 0;
+  height: 100%;
+}
+
+/* Variant: Simple (Border Top Minimalist) */
+.pas--simple .pas-block {
+  background-color: transparent !important;
+  border-left: none !important;
+  border-top: 4px solid #fc8181;
+  border-radius: 0;
+  padding: var(--space-md) 0;
+}
+.pas--simple .pas-block.problem {
+  border-top-color: #fc8181;
+}
+.pas--simple .pas-block.agitation {
+  border-top-color: #f6ad55;
+}
+.pas--simple .pas-block.solution {
+  border-top-color: #68d391;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .pas--cards .container {
+    grid-template-columns: 1fr;
+  }
+}
