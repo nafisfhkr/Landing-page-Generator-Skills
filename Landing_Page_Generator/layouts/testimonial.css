@@ -35,3 +35,18 @@
   text-align: left; 
   color: var(--primary-color);
 }
+
+/* Mobile Horizontal Scroll */
+@media (max-width: 768px) {
+  .testimonial-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 1rem;
+  }
+  .testi-card {
+    flex: 0 0 85%;
+    scroll-snap-align: center;
+  }
+}
