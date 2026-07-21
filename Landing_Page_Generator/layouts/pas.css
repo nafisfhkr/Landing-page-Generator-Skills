@@ -2,8 +2,10 @@
   text-align: center; 
 }
 
+/* Base Mobile Layout (Default) */
 .pas-content-wrapper {
   display: flex;
+  flex-direction: column-reverse; /* Teks di bawah, gambar di atas */
   gap: var(--space-lg);
   align-items: stretch;
   max-width: var(--max-width);
@@ -19,8 +21,10 @@
 }
 
 .pas-image-wrapper {
-  flex: 0 0 45%;
-  max-width: 500px;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   display: flex;
 }
 
@@ -65,10 +69,10 @@
    Layout Variants
    ========================================= */
 
-/* Variant: Cards (Side by side) */
+/* Variant: Cards (Side by side) - Mobile uses 1 Column */
 .pas--cards .pas-content {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr;
   gap: var(--space-md);
   max-width: 1200px;
   margin: 0 auto;
@@ -103,7 +107,7 @@
   border-left: 2px dashed var(--primary-color);
   text-align: left;
   max-width: 700px;
-  margin: 0 auto;
+  margin: 0 auto 0 1rem;
 }
 .pas--timeline .pas-block {
   background-color: transparent !important;
@@ -156,28 +160,30 @@
   gap: var(--space-sm);
 }
 
-/* Z-pattern: image on left side (desktop only) */
+/* =========================================
+   Layout Scale Up (Desktop: min-width: 993px)
+   ========================================= */
 @media (min-width: 993px) {
+  .pas-content-wrapper {
+    flex-direction: row; /* Bersebelahan di desktop */
+  }
+  
+  .pas-image-wrapper {
+    flex: 0 0 45%;
+    max-width: 540px; /* Target batas aman 520-560px */
+    aspect-ratio: auto; /* Ikuti tinggi flex-stretch */
+  }
+
+  .pas--cards .pas-content {
+    grid-template-columns: repeat(3, 1fr); /* 3 kolom di desktop */
+  }
+
+  .pas--timeline .pas-content {
+    margin: 0 auto;
+  }
+
+  /* Z-pattern: image on left side (desktop only) */
   .pas.pas--image-left .pas-content-wrapper {
     flex-direction: row-reverse;
-  }
-}
-
-/* Responsive */
-@media (max-width: 992px) {
-  .pas-content-wrapper {
-    flex-direction: column-reverse;
-  }
-  .pas-image-wrapper {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-  }
-  .pas--cards .pas-content {
-    grid-template-columns: 1fr;
-  }
-  .pas--timeline .pas-content {
-    margin-left: 1rem;
   }
 }

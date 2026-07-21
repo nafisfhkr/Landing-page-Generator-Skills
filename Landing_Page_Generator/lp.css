@@ -12,7 +12,7 @@ html {
 body {
   font-family: var(--font-main);
   color: var(--text-main);
-  font-size: 15px;
+  font-size: var(--font-size-body);
   line-height: 1.5;
   overflow-x: hidden;
   background-color: #ffffff;
@@ -23,12 +23,12 @@ body {
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 var(--space-lg);
+  padding: 0 clamp(1rem, 3vw, 2rem);
 }
 
-/* Base Padding untuk setiap pola P1-P8 */
+/* Base Padding untuk setiap pola P1-P8 - Menggunakan Fluid Spacing */
 .section {
-  padding: var(--space-xl) 0;
+  padding: var(--section-padding) 0;
 }
 
 /* Rhythm / Selang-seling Background antar Section agar tidak membosankan */
@@ -100,7 +100,7 @@ h1, h2, h3, h4 {
 }
 
 .section-title {
-  font-size: 2.25rem;
+  font-size: var(--font-size-h2);
   font-weight: 800;
   color: var(--text-main);
   margin-bottom: 0.75rem;

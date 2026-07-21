@@ -1,6 +1,6 @@
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: 1fr; /* Mobile default: 1 column */
   gap: var(--space-md);
   margin-top: var(--space-lg);
 }
@@ -53,9 +53,11 @@
   color: #ffffff;
 }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
+/* =========================================
+   Layout Scale Up (Tablet/Desktop: min-width: 769px)
+   ========================================= */
+@media (min-width: 769px) {
   .portfolio-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   }
 }
