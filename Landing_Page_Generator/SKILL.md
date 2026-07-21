@@ -41,7 +41,7 @@ Pola P1-P9 wajib berurutan secara ketat dari atas ke bawah:
 - Copy template blueprint ini (HTML, JS, CSS) ke folder tujuan.
 
 ### Langkah 2 — Konstruksi JSON (Fase Kritis)
-- Susun *copywriting* dan data secara berurutan sesuai pedoman `reference/section-sop.md`.
+- Susun *copywriting* dan data secara berurutan sesuai pedoman `reference/section-sop.md` dan panduan batas karakter/keputusan tata letak di `reference/layout-rules.md`.
 - Wajib menambahkan objek `"seo"` pada JSON config dengan meta tag lengkap, slug, dan Structured Data type (JSON-LD).
 - **Desain & Spacing Dinamis (Anti-AI-Slop):** 
   - AI wajib menentukan properti `"layout_variant"` pada seksi Hero, PAS, dan Grid Layanan dengan memilih secara variatif.
@@ -57,10 +57,13 @@ Pola P1-P9 wajib berurutan secara ketat dari atas ke bawah:
 ### Langkah 3 — Eksekusi & QC
 - Verifikasi tidak ada Banned Content pada *config.json*.
 - Sistem/AI akan membaca *config.json* lalu menyuntikkannya ke dalam *layout* HTML template.
-- **Wajib menjalankan SEO Audit (Skor 0-100)** secara mandiri dan cetak laporannya ke *chat user* dengan poin pemeriksaan berikut:
+- **Wajib menjalankan SEO & Responsive UI Audit (Skor 0-100)** secara mandiri dan cetak laporannya ke *chat user* dengan poin pemeriksaan berikut:
   - [ ] Meta Title & Description sesuai standar panjang karakter (Title <= 60, Desc <= 160)?
   - [ ] URL Slug menggunakan kebab-case?
   - [ ] Semantic HTML terpasang (<main>, <nav>, etc.) & hanya satu H1?
   - [ ] Structured Data (JSON-LD) terpilih dengan tepat sesuai bidang bisnis?
   - [ ] Image SEO diaktifkan (Alt, Lazy loading, Async)?
+  - [ ] Responsive Layout: Tidak ada horizontal scrolling di mobile/tablet, visual Hero tidak terlalu raksasa (zoom-in), dan white space seimbang.
+  - [ ] Navigation & Usability: Menu navigasi/hamburger bekerja dengan baik di mobile, tidak bertabrakan dengan logo.
+  - [ ] Accessibility (WCAG): Touch target link/tombol minimal 44x44px, kontras warna teks di atas primary-color terbaca jelas, dan alt-text terpasang pada gambar penting.
 - Tampilkan kepada user hasil `<brand>/index.html` berserta aset-aset pendukungnya.

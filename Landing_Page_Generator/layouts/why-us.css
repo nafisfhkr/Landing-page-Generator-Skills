@@ -1,6 +1,7 @@
-/* Why Us Layout with Image Support */
+/* Why Us Layout with Image Support - Mobile Default (Mobile-First) */
 .why-us-content-wrapper {
   display: flex;
+  flex-direction: column-reverse; /* Teks di bawah, gambar di atas */
   align-items: center;
   gap: var(--space-xl);
   width: 100%;
@@ -14,27 +15,8 @@
 }
 
 .why-us-image-wrapper {
-  flex: 1;
   width: 100%;
-  max-width: 500px;
-}
-
-/* Z-pattern: image on left side (desktop only) */
-@media (min-width: 993px) {
-  .why-us.why-us--image-left .why-us-content-wrapper {
-    flex-direction: row-reverse;
-  }
-}
-
-/* Responsive */
-@media (max-width: 992px) {
-  .why-us-content-wrapper {
-    flex-direction: column-reverse;
-  }
-  .why-us-image-wrapper {
-    width: 100%;
-    max-width: 100%;
-  }
+  max-width: 100%;
 }
 
 /* List Item Styles */
@@ -87,4 +69,23 @@
   margin-right: 1rem;
   display: inline-flex;
   align-items: center;
+}
+
+/* =========================================
+   Layout Scale Up (Desktop: min-width: 993px)
+   ========================================= */
+@media (min-width: 993px) {
+  .why-us-content-wrapper {
+    flex-direction: row; /* Bersebelahan di desktop */
+  }
+
+  .why-us-image-wrapper {
+    flex: 1;
+    max-width: 540px; /* Target batas aman 520-560px */
+  }
+
+  /* Z-pattern: image on left side (desktop only) */
+  .why-us.why-us--image-left .why-us-content-wrapper {
+    flex-direction: row-reverse;
+  }
 }
