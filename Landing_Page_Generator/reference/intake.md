@@ -1,9 +1,9 @@
 # GATE 0: Form Intake Klien
 
 **ATURAN UNTUK AI:** 
-JANGAN PERNAH membuat kerangka HTML atau konfigurasi JSON sebelum **kesembilan poin data (D1-D9)** di bawah ini terkumpul dan disetujui oleh user. Jika user hanya memberikan sebagian data, Anda wajib menanyakan sisanya secara interaktif.
+JANGAN PERNAH membuat kerangka HTML atau konfigurasi JSON sebelum **poin data (D1-D12)** di bawah ini terkumpul dan disetujui oleh user. Jika user hanya memberikan sebagian data, Anda wajib menanyakan sisanya secara interaktif.
 
-## Daftar Pertanyaan Wajib (D1 - D9)
+## Daftar Pertanyaan Wajib (D1 - D12)
 
 Ajukan pertanyaan ini kepada klien/user untuk mengumpulkan data:
 
@@ -18,6 +18,7 @@ Ajukan pertanyaan ini kepada klien/user untuk mengumpulkan data:
 9. **[D9] Copyright & Nama Perusahaan:** Bagaimana tulisan hak cipta (copyright) resmi di bagian bawah/footer yang Anda inginkan? (Contoh: `© 2026 TechNova. All Rights Reserved.`).
 10. **[D10] Aset Logo:** Apakah Anda sudah memiliki file Logo asli? Jika ada, sebutkan lokasinya atau upload. Jika belum memiliki logo, apakah Anda ingin menggunakan logo berupa teks elegan, atau ingin AI mencarikan/membuatkan ikon logo sederhana dari pustaka Phosphor Icons?
 11. **[D11] Preferensi Visual & Galeri:** Apakah Anda ingin menyisipkan gambar orang/produk di bagian bawah sebelum footer (Final CTA)? Berapa jumlah foto yang ingin disisipkan di seksi bawah Hero (minimal 3 foto)? Jika Anda tidak memiliki foto sendiri, apakah setuju jika AI mencarikan/men-generate foto yang relevan secara otomatis dari Unsplash?
+12. **[D12] Data Riset Keyword (SEO):** Apakah Anda memiliki data ekspor dari Google Search Console atau Keyword Planner terkait *Buying Keyword* dan *LSI Keywords*? Jika YA, mohon lampirkan datanya. Jika TIDAK ADA, sampaikan "Tidak Ada" agar AI yang merumuskannya untuk Anda (Asumsi AI).
 
 ---
-*Setelah user melengkapi formulir ini, AI berhak melanjutkan ke Fase Konstruksi JSON.*
+*Setelah user melengkapi formulir ini, AI berhak melanjutkan ke Fase 1 (Company Profile Analyzer).*
