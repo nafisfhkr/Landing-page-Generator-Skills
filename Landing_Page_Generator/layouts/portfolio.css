@@ -61,3 +61,18 @@
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   }
 }
+
+/* Mobile Horizontal Scroll */
+@media (max-width: 768px) {
+  .portfolio-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 1rem;
+  }
+  .portfolio-item {
+    flex: 0 0 85%;
+    scroll-snap-align: center;
+  }
+}

@@ -468,6 +468,9 @@ function renderLandingPage(config) {
       img.alt = config.brand + " Visual Asset - " + (config.tagline || "");
     }
     
+    // Wajib set atribut title sama dengan alt untuk panduan SEO mentor
+    img.title = img.alt;
+    
     // Tambahkan lazy loading ke semua gambar KECUALI hero image
     if (img.id !== "hero-image") {
       img.setAttribute("loading", "lazy");

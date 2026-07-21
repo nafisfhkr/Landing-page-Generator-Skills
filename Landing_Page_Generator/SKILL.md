@@ -1,16 +1,16 @@
 ---
 name: landing_page_generator
-description: Generate landing page vertikal modern beranimasi scroll. Pakai saat user minta buatkan landing page. Wajib merender struktur 8 komponen baku (P1-P8) dan dipicu oleh data D1-D9. Format output JSON config lalu disuntik ke HTML template.
+description: Generate landing page vertikal modern beranimasi scroll. Pakai saat user minta buatkan landing page. Wajib merender struktur 8 komponen baku (P1-P8) dan dipicu oleh data Q1-Q7. Format output JSON config lalu disuntik ke HTML template.
 ---
 
 # Landing Page Generator
 
-Skill agentik untuk men-generate **Landing Page bisnis/brand** modern bergaya *scroll* vertikal, berbasis data (D1-D9) dan komposisi kaku (P1-P8). 
+Skill agentik untuk men-generate **Landing Page bisnis/brand** modern bergaya *scroll* vertikal, berbasis data (Q1-Q7) dan komposisi kaku (P1-P8). 
 
 ## Prinsip (Jangan Dilanggar)
 1. **Satu Identitas Visual:** Semua seksi harus melink ke `core.css` yang terikat oleh `--primary-color` dan `--secondary-color`.
 2. **Scroll Vertikal Murni:** Jangan merender format presentasi atau memanggil library PPT (deck.js). Gunakan layout web vertikal dengan *IntersectionObserver*.
-3. **Data-Driven (GATE 0):** DILARANG memulai jika 9 elemen data D1-D9 belum terkumpul.
+3. **Data-Driven (GATE 0):** DILARANG memulai jika 7 elemen fundamental data Q1-Q7 belum terkumpul.
 4. **Output DI LUAR folder skill:** Output JSON config dan landing page HTML diletakkan di `<project>/landing_pages/<brand>/`.
 
 ## Pola Komposisi Wajib (Struktur Baku)
@@ -32,15 +32,30 @@ Pola P1-P9 wajib berurutan secara ketat dari atas ke bawah:
 - `layouts/*.css`: Styling khusus per komponen.
 - `reference/`: Kumpulan form wawancara (intake), SOP bahasa (section-sop), dan skema (schema.json).
 
-## Workflow Eksekusi AI
-### GATE 0 — INTAKE
-- Tanyakan 9 poin data (D1-D9) berdasarkan panduan `reference/intake.md` kepada user. Tunggu konfirmasi.
+## Workflow Eksekusi AI (SEO Engine Mode)
 
-### Langkah 1 — Setup Folder Target
-- Buat folder proyek khusus `landing_pages/<seo-friendly-slug-brand>/` (slug wajib berformat *kebab-case*, misalnya `EcoNest` -> `econest` atau `Solaris Finance` -> `solaris-finance`).
-- Copy template blueprint ini (HTML, JS, CSS) ke folder tujuan.
+### GATE 0 — INTAKE FORM
+- Tanyakan 7 poin data fundamental bisnis (Q1-Q7) berdasarkan panduan `reference/intake.md` kepada user. Tunggu konfirmasi. DILARANG melangkah ke Modul 1 sebelum data lengkap. AI diwajibkan untuk mengotomatisasikan properti teknis (Font, Copyright, HEX Color, Default CTA) secara mandiri.
 
-### Langkah 2 — Konstruksi JSON (Fase Kritis)
+### MODUL 1 — Company Profile Analyzer
+- Analisis profil bisnis dari data Q1-Q6: Ekstrak Value Proposition, USP, Target Market, dan tentukan Tone of Voice secara otonom berdasarkan audiens target.
+
+### MODUL 2 — SEO Keyword Planner (Dual-Mode)
+- **Cek Data Q7:**
+  - Jika user memberikan raw data (GSC/Keyword Planner): Prioritaskan *Opportunity Keywords* (CTR rendah/Impression tinggi).
+  - Jika user TIDAK ADA data: Hasilkan perkiraan *Primary Buying Keyword* dan 5-10 *LSI Keywords* berdasarkan industri klien. Tandai ini sebagai "Estimasi AI".
+- Output: Sajikan rumusan strategi keyword Anda ke user.
+
+### MODUL 3 — Landing Page SEO Planner
+- Rancang blueprint SEO Halaman sebelum coding:
+  1. Tentukan **URL Slug** (Wajib memuat Primary Buying Keyword berformat *kebab-case*).
+  2. Tentukan **Meta Title** (Wajib 2-3 Keyword Utama, CTR-oriented, maksimal **55 Karakter**).
+  3. Tentukan **Meta Description** (Wajib LSI Keyword, benefit/urgency, maksimal **155 Karakter**).
+  4. Tentukan **H1** dan sebaran **H2**.
+- Output: Sajikan blueprint (Title, Meta, URL, H1) ini ke user.
+
+### MODUL 4 — Setup Folder & JSON Generator (Fase Kritis)
+- Buat folder proyek `landing_pages/<seo-slug>/` lalu copy blueprint (HTML, JS, CSS).
 - Susun *copywriting* dan data secara berurutan sesuai pedoman `reference/section-sop.md` dan panduan batas karakter/keputusan tata letak di `reference/layout-rules.md`.
 - Wajib menambahkan objek `"seo"` pada JSON config dengan meta tag lengkap, slug, dan Structured Data type (JSON-LD).
 - **Desain & Spacing Dinamis (Anti-AI-Slop):** 
@@ -54,16 +69,19 @@ Pola P1-P9 wajib berurutan secara ketat dari atas ke bawah:
   - **Dinamika FAQ:** Wajib menyetel `"icon_style"` (plus / caret / arrow-circle) pada FAQ (P6) secara bervariasi agar tampilan akordion tidak seragam/membosankan.
 - Export data tersebut ke dalam file `config.json` (format harus strictly mematuhi `reference/schema.json`).
 
-### Langkah 3 — Eksekusi & QC
+### MODUL 5 — Eksekusi, QC, & Post-Generation Report
 - Verifikasi tidak ada Banned Content pada *config.json*.
-- Sistem/AI akan membaca *config.json* lalu menyuntikkannya ke dalam *layout* HTML template.
-- **Wajib menjalankan SEO & Responsive UI Audit (Skor 0-100)** secara mandiri dan cetak laporannya ke *chat user* dengan poin pemeriksaan berikut:
-  - [ ] Meta Title & Description sesuai standar panjang karakter (Title <= 60, Desc <= 160)?
+- Sistem/AI akan membaca *config.json* lalu menyuntikkannya ke dalam HTML template.
+- **Wajib menjalankan Final SEO & UI Audit (Skor 0-100)** dengan poin pemeriksaan berikut:
+  - [ ] Meta Title <= 55 Karakter & Meta Description <= 155 Karakter? (SUPER KETAT)
   - [ ] URL Slug menggunakan kebab-case?
   - [ ] Semantic HTML terpasang (<main>, <nav>, etc.) & hanya satu H1?
   - [ ] Structured Data (JSON-LD) terpilih dengan tepat sesuai bidang bisnis?
   - [ ] Image SEO diaktifkan (Alt, Lazy loading, Async)?
   - [ ] Responsive Layout: Tidak ada horizontal scrolling di mobile/tablet, visual Hero tidak terlalu raksasa (zoom-in), dan white space seimbang.
   - [ ] Navigation & Usability: Menu navigasi/hamburger bekerja dengan baik di mobile, tidak bertabrakan dengan logo.
-  - [ ] Accessibility (WCAG): Touch target link/tombol minimal 44x44px, kontras warna teks di atas primary-color terbaca jelas, dan alt-text terpasang pada gambar penting.
-- Tampilkan kepada user hasil `<brand>/index.html` berserta aset-aset pendukungnya.
+  - [ ] Accessibility (WCAG): Touch target link/tombol minimal 44x44px, kontras warna teks jelas, dan alt-text terpasang.
+- Tampilkan lokasi hasil `<brand>/index.html` kepada user.
+- **Post-Generation Advice (Off-Page & SMO):** Ingatkan user secara tertulis bahwa untuk hasil SEO maksimal, mereka harus:
+  1. Membuat 3 artikel Backlink dengan Anchor Text (*Primary Keyword*) dan mempublishnya di website eksternal yang berkualitas (seperti `wajibaca.com`).
+  2. Memproduksi minimal 1 Video Short/Reels untuk diunggah di platform sosial media guna mengoptimalkan SMO (Social Media Optimization).
