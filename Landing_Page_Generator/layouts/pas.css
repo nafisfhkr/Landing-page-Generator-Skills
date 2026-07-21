@@ -2,10 +2,12 @@
   text-align: center; 
 }
 
+/* Base Mobile Layout (Default) */
 .pas-content-wrapper {
   display: flex;
+  flex-direction: column-reverse; /* Teks di bawah, gambar di atas */
   gap: var(--space-lg);
-  align-items: center;
+  align-items: stretch;
   max-width: var(--max-width);
   margin: 0 auto;
 }
@@ -13,24 +15,31 @@
 .pas-content {
   flex: 1;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .pas-image-wrapper {
-  flex: 0 0 45%;
-  max-width: 500px;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: flex;
 }
 
 .pas-image-wrapper img {
   width: 100%;
+  height: 100%;
+  min-height: 100%;
   border-radius: 12px;
   object-fit: cover;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-  max-height: 450px;
 }
 
 .pas-block { 
   max-width: 700px; 
-  margin: 0 auto var(--space-lg); 
+  margin: 0 auto var(--space-md); 
   padding: var(--space-md); 
   border-radius: 8px; 
   text-align: left;
@@ -60,10 +69,10 @@
    Layout Variants
    ========================================= */
 
-/* Variant: Cards (Side by side) */
+/* Variant: Cards (Side by side) - Mobile uses 1 Column */
 .pas--cards .pas-content {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr;
   gap: var(--space-md);
   max-width: 1200px;
   margin: 0 auto;
@@ -98,14 +107,15 @@
   border-left: 2px dashed var(--primary-color);
   text-align: left;
   max-width: 700px;
-  margin: 0 auto;
+  margin: 0 auto 0 1rem;
 }
 .pas--timeline .pas-block {
   background-color: transparent !important;
   border-left: none !important;
-  padding: 0;
-  margin-bottom: var(--space-lg);
+  padding: 0 0 var(--space-sm) 0;
+  margin-bottom: var(--space-md);
   position: relative;
+  border-radius: 0;
 }
 .pas--timeline .pas-block::before {
   content: '';
@@ -119,39 +129,61 @@
   border: 2px solid #fff;
 }
 
+/* Variant: Minimalist */
+.pas--minimalist .pas-block {
+  background-color: transparent !important;
+  border-left: none !important;
+  padding: 0 0 var(--space-sm) 0;
+  margin-bottom: var(--space-md);
+  border-radius: 0;
+}
+.pas--minimalist .pas-block.problem h3 {
+  color: #e53e3e;
+}
+.pas--minimalist .pas-block.agitation h3 {
+  color: #dd6b20;
+}
+.pas--minimalist .pas-block.solution h3 {
+  color: #38a169;
+}
+
 /* Layout Overrides for Images */
 .pas.has-image .pas-content {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
+  gap: var(--space-sm);
 }
 
 .pas--cards.has-image .pas-content {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-md);
+  gap: var(--space-sm);
 }
 
-/* Z-pattern: image on left side (desktop only) */
+/* =========================================
+   Layout Scale Up (Desktop: min-width: 993px)
+   ========================================= */
 @media (min-width: 993px) {
+  .pas-content-wrapper {
+    flex-direction: row; /* Bersebelahan di desktop */
+  }
+  
+  .pas-image-wrapper {
+    flex: 0 0 45%;
+    max-width: 540px; /* Target batas aman 520-560px */
+    aspect-ratio: auto; /* Ikuti tinggi flex-stretch */
+  }
+
+  .pas--cards .pas-content {
+    grid-template-columns: repeat(3, 1fr); /* 3 kolom di desktop */
+  }
+
+  .pas--timeline .pas-content {
+    margin: 0 auto;
+  }
+
+  /* Z-pattern: image on left side (desktop only) */
   .pas.pas--image-left .pas-content-wrapper {
     flex-direction: row-reverse;
-  }
-}
-
-/* Responsive */
-@media (max-width: 992px) {
-  .pas-content-wrapper {
-    flex-direction: column-reverse;
-  }
-  .pas-image-wrapper {
-    width: 100%;
-    max-width: 100%;
-  }
-  .pas--cards .pas-content {
-    grid-template-columns: 1fr;
-  }
-  .pas--timeline .pas-content {
-    margin-left: 1rem;
   }
 }
