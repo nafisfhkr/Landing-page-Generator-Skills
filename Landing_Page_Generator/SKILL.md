@@ -1,16 +1,16 @@
 ---
 name: landing_page_generator
-description: Generate landing page vertikal modern beranimasi scroll. Pakai saat user minta buatkan landing page. Wajib merender struktur 8 komponen baku (P1-P8) dan dipicu oleh data D1-D9. Format output JSON config lalu disuntik ke HTML template.
+description: Generate landing page vertikal modern beranimasi scroll. Pakai saat user minta buatkan landing page. Wajib merender struktur 8 komponen baku (P1-P8) dan dipicu oleh data Q1-Q7. Format output JSON config lalu disuntik ke HTML template.
 ---
 
 # Landing Page Generator
 
-Skill agentik untuk men-generate **Landing Page bisnis/brand** modern bergaya *scroll* vertikal, berbasis data (D1-D9) dan komposisi kaku (P1-P8). 
+Skill agentik untuk men-generate **Landing Page bisnis/brand** modern bergaya *scroll* vertikal, berbasis data (Q1-Q7) dan komposisi kaku (P1-P8). 
 
 ## Prinsip (Jangan Dilanggar)
 1. **Satu Identitas Visual:** Semua seksi harus melink ke `core.css` yang terikat oleh `--primary-color` dan `--secondary-color`.
 2. **Scroll Vertikal Murni:** Jangan merender format presentasi atau memanggil library PPT (deck.js). Gunakan layout web vertikal dengan *IntersectionObserver*.
-3. **Data-Driven (GATE 0):** DILARANG memulai jika 9 elemen data D1-D9 belum terkumpul.
+3. **Data-Driven (GATE 0):** DILARANG memulai jika 7 elemen fundamental data Q1-Q7 belum terkumpul.
 4. **Output DI LUAR folder skill:** Output JSON config dan landing page HTML diletakkan di `<project>/landing_pages/<brand>/`.
 
 ## Pola Komposisi Wajib (Struktur Baku)
@@ -35,13 +35,13 @@ Pola P1-P9 wajib berurutan secara ketat dari atas ke bawah:
 ## Workflow Eksekusi AI (SEO Engine Mode)
 
 ### GATE 0 — INTAKE FORM
-- Tanyakan 12 poin data (D1-D12) berdasarkan panduan `reference/intake.md` kepada user. Tunggu konfirmasi. DILARANG melangkah ke Modul 1 sebelum data lengkap.
+- Tanyakan 7 poin data fundamental bisnis (Q1-Q7) berdasarkan panduan `reference/intake.md` kepada user. Tunggu konfirmasi. DILARANG melangkah ke Modul 1 sebelum data lengkap. AI diwajibkan untuk mengotomatisasikan properti teknis (Font, Copyright, HEX Color, Default CTA) secara mandiri.
 
 ### MODUL 1 — Company Profile Analyzer
-- Analisis profil bisnis dari data D1-D11: Ekstrak Value Proposition, USP, Target Market, dan Tone of Voice. Pahami *buying intent* audiens.
+- Analisis profil bisnis dari data Q1-Q6: Ekstrak Value Proposition, USP, Target Market, dan tentukan Tone of Voice secara otonom berdasarkan audiens target.
 
 ### MODUL 2 — SEO Keyword Planner (Dual-Mode)
-- **Cek Data D12:**
+- **Cek Data Q7:**
   - Jika user memberikan raw data (GSC/Keyword Planner): Prioritaskan *Opportunity Keywords* (CTR rendah/Impression tinggi).
   - Jika user TIDAK ADA data: Hasilkan perkiraan *Primary Buying Keyword* dan 5-10 *LSI Keywords* berdasarkan industri klien. Tandai ini sebagai "Estimasi AI".
 - Output: Sajikan rumusan strategi keyword Anda ke user.

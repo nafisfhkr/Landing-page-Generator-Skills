@@ -1,9 +1,9 @@
 # SOP Copywriting: 8 Pola Seksi Baku (P1-P8)
 
-Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruksi. Tulis konten pemasaran seolah-olah Anda adalah *copywriter* kelas atas yang berfokus pada konversi penjualan. Pastikan gaya bahasa selalu mematuhi **[D6] Tone of Voice** dan DILARANG mengandung **[D4] Banned Content**.
+Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruksi. Tulis konten pemasaran seolah-olah Anda adalah *copywriter* kelas atas yang berfokus pada konversi penjualan. Pastikan gaya bahasa selalu mematuhi gaya bahasa (Tone of Voice) yang diasumsikan dan DILARANG mengandung kata-kata berkonotasi buruk (banned content).
 
 ## Panduan Visual (Warna & Tipografi)
-- **Prioritas Warna User:** Jika klien memberikan warna tertentu (`[D8]`), gunakan warna tersebut sebagai `primary_color` dan `secondary_color`. Selalu pastikan kontras teks di atas warna latar belakang tersebut aman dan mudah dibaca (contrast ratio tinggi).
+- **Prioritas Warna User:** Jika klien memberikan warna tertentu (`[Q4]`), gunakan warna tersebut sebagai `primary_color` dan `secondary_color`. Selalu pastikan kontras teks di atas warna latar belakang tersebut aman dan mudah dibaca (contrast ratio tinggi).
 - **AI-Generated Colors (Jika User Tidak Memberikan Warna):** 
   - AI hanya diperbolehkan menentukan warna jika klien mengosongkannya. 
   - **DILARANG KERAS** menggunakan warna primer murni kasar/generik (seperti merah terang `#FF0000`, hijau neon `#00FF00`, kuning murni `#FFFF00`, dll.).
@@ -18,9 +18,9 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
   - `center`: Semua elemen rata tengah, gambar diletakkan di bawah teks.
   *Wajib tentukan properti `layout_variant` ini di JSON untuk memvariasikan tampilan.*
 - **Copywriting:** 
-  - Gunakan **[D1] Tagline** sebagai `headline` masif.
+  - Gunakan **[Q1] Brand & Bisnis** (nama brand & deskripsi singkat/tagline) sebagai `headline` masif.
   - Tambahkan 1 kalimat sub-headline penjelas.
-  - Tampilkan tombol utama menggunakan **[D5] Standard CTA**.
+  - Tampilkan tombol utama menggunakan **CTA** (bisa didasarkan pada pilihan default AI atau kustom jika diberikan).
   - Jika menampilkan statistik / trust indicators, gunakan tag HTML **Phosphor Icons** untuk ikonnya (seperti `<i class="ph ph-trophy"></i>`). **DILARANG** menggunakan emoji seperti 🏆 atau ✅.
 
 ## [P2] Problem-Agitation-Solution (PAS)
@@ -32,7 +32,7 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
   - `timeline`: Tampilan garis waktu vertikal dengan penanda bulat ikonik.
   *Wajib tentukan properti `layout_variant` ini di JSON.*
 - **Copywriting:** 
-  - **Problem:** Tulis masalah spesifik yang dihadapi **[D3] Target Audience**.
+  - **Problem:** Tulis masalah spesifik yang dihadapi **[Q3] Target Audience**.
   - **Agitation:** "Kipas" masalah tersebut agar terasa mendesak (Apa ruginya jika tidak diselesaikan?).
   - **Solution:** Perkenalkan brand ini sebagai pahlawan jalan keluar instan.
 - **Visual & Gambar:** 
@@ -73,7 +73,7 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
   }
   ```
 - **Copywriting:** 
-  - Ekstrak intisari dari **[D2] Visi & Misi**.
+  - Ekstrak intisari dari **[Q2] Produk/Layanan Utama**.
   - Ubah menjadi argumen keunggulan yang tidak terbantahkan.
 - **Variasi Gaya & Visual:**
   - AI wajib memilih `"list_style"` (bullets / checkmarks / numbers) secara acak agar bervariasi.
@@ -123,7 +123,7 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
   }
   ```
 - **Copywriting:** 
-  - Sebarkan **[D4] Key Vocabulary** di dalam daftar pertanyaan ini.
+  - Sebarkan **Keyword SEO Utama** di dalam daftar pertanyaan ini.
   - Susun 4-5 pertanyaan umum yang sering ditanyakan pembeli (Contoh harga, garansi, proses).
 - **Variasi Desain:**
   - Wajib menentukan properti `"icon_style"` dengan nilai `"plus"`, `"caret"`, atau `"arrow-circle"`. AI harus memvariasikan atau memilih secara acak opsi ini di setiap pembuatan landing page yang berbeda agar tidak menghasilkan tampilan FAQ yang monoton.
@@ -132,7 +132,7 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
 - **Tujuan:** Menarik tuas emosi terakhir untuk memaksa konversi/klik.
 - **Copywriting:** 
   - Tulis headline ajakan yang memicu *Fear of Missing Out* (FOMO).
-  - Tampilkan **[D5] Standard CTA** dengan tombol berukuran paling dominan.
+  - Tampilkan **CTA** dengan tombol berukuran paling dominan.
 - **Visual & Tata Letak:**
   - Wajib menanyakan jika user ingin menyisipkan gambar orang/produk berkualitas tinggi di seksi penutup ini (`"image_url"`). 
   - Jika ya, setel `"image_position"` agar bergantian secara Z-Pattern terhadap seksi di atasnya. Jika tidak ada aset dari user, AI wajib mencarikan gambar Unsplash yang dramatis dan relevan.
