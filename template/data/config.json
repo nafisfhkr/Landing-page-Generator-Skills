@@ -1,0 +1,101 @@
+{
+  "brand": "Zenith Clean",
+  "tagline": "Jasa Sedot Tungau & Hydro Cleaning Premium",
+  "seo": {
+    "slug": "zenith-clean-hydro-cleaning",
+    "meta_title": "Jasa Sedot Tungau & Hydro Cleaning - Zenith Clean",
+    "meta_description": "Layanan hydro cleaning kasur dan sofa bebas tungau standar medis.",
+    "keywords": "sedot tungau, hydro cleaning, cuci kasur, cuci sofa",
+    "author": "Zenith Clean",
+    "robots": "index, follow",
+    "canonical_url": "https://zenithclean.com",
+    "og_image": "https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1080",
+    "og_type": "website",
+    "twitter_card": "summary_large_image",
+    "json_ld_schema_type": "LocalBusiness"
+  },
+  "theme": {
+    "logo_url": "",
+    "logo_icon": "ph-sparkles",
+    "primary_color": "#007bff",
+    "secondary_color": "#6c757d",
+    "font_family": "Inter, sans-serif",
+    "button_style": "rounded"
+  },
+  "sections": {
+    "hero": {
+      "layout_variant": "split-left",
+      "headline": "Kasur Clean & Bebas Tungau dengan <span>Zenith Clean</span>",
+      "subheadline": "Teknologi hydro cleaning standar medis aman untuk bayi & keluarga.",
+      "cta_text": "Pesan Sesi Sekarang",
+      "image_url": "https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1080",
+      "stats": [
+        { "icon": "ph-trophy", "value": "500+", "label": "Kasur dibersihkan" },
+        { "icon": "ph-users", "value": "99%", "label": "Pelanggan Puas" }
+      ]
+    },
+    "pas": {
+      "layout_variant": "stack",
+      "section_title": "Masalah Alergi & Tungau Kasur",
+      "section_subtitle": "Jangan biarkan tungau mengganggu tidur Anda",
+      "problem": "Gatal-gatal dan bersin setiap pagi.",
+      "agitation": "Tungau berkembang biak jutaan ekor di kasur tanpa Anda sadari.",
+      "solution": "Hydro cleaning Zenith Clean memvakum hingga lapisan terdalam.",
+      "image_url": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1080",
+      "image_position": "left"
+    },
+    "grid_layanan": {
+      "layout_variant": "3-cols",
+      "section_title": "Layanan Unggulan Kami",
+      "section_subtitle": "Solusi kebersihan lengkap untuk rumah Anda",
+      "items": [
+        { "icon": "ph-bed", "title": "Cuci Kasur Hydro", "description": "Vakum tungau kedap air bebas debu." },
+        { "icon": "ph-armchair", "title": "Cuci Sofa", "description": "Pembersihan noda & bau pada sofa kain." },
+        { "icon": "ph-sparkles", "title": "Sanitasi UV-C", "description": "Sterilisasi kuman & bakteri ruangan." }
+      ]
+    },
+    "why_us": {
+      "section_title": "Mengapa Memilih Zenith Clean?",
+      "section_subtitle": "Keunggulan mutlak layanan kami",
+      "list_style": "checkmarks",
+      "items": [
+        "Tanpa Bahan Kimia Berbahaya",
+        "Air-Filtration System Standar Medis",
+        "Garansi Kepuasan Pelanggan"
+      ],
+      "image_url": "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?q=80&w=1080",
+      "image_position": "right"
+    },
+    "portfolio": {
+      "section_title": "Hasil Karya Pengerjaan",
+      "section_subtitle": "Sebelum dan sesudah pembersihan",
+      "items": [
+        { "image_url": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1080", "project_name": "Pembersihan Kasur King Size" }
+      ]
+    },
+    "testimonial": {
+      "section_title": "Apa Kata Pelanggan Kami",
+      "section_subtitle": "Ulasan asli dari pengguna jasa Zenith Clean",
+      "items": [
+        { "name": "Siti Nurhaliza", "feedback": "Anak saya sudah tidak gatal-gatal lagi semenjak pakai Zenith Clean!" }
+      ]
+    },
+    "faq": {
+      "section_title": "Pertanyaan Umum",
+      "section_subtitle": "Segala hal tentang proses hydro cleaning",
+      "icon_style": "plus",
+      "items": [
+        { "question": "Berapa lama proses pengerjaannya?", "answer": "Sekitar 45-60 menit per kasur." }
+      ]
+    },
+    "final_cta": {
+      "headline": "Tidur Nyenyak Bebas Debu & Tungau Hari Ini!",
+      "cta_text": "Hubungi WhatsApp Kami",
+      "image_url": "https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1080"
+    },
+    "footer": {
+      "trust_badge": "Terverifikasi 100% Bebas Bahan Kimia",
+      "copyright": "© 2026 PT Zenith Ruang Kolaborasi. All Rights Reserved."
+    }
+  }
+}
