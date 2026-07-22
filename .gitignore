@@ -1,12 +1,13 @@
-compro/
-
-# Mencegah output landing page klien ter-commit
+# Mencegah output landing page ter-commit
+landing-pages/*
+!landing-pages/.gitkeep
 landing_pages/
-config.json
-prompt.txt*
-.agents/
-fixplan1.md*
-plan.md*
-docs/
-.env*
+compro/
 Greadme/
+
+# Environment & Temp Files
+.env*
+node_modules/
+.next/
+out/
+build/

@@ -1,0 +1,60 @@
+.finalCta {
+  background-color: var(--primary-color); 
+  color: #fff; 
+  padding: var(--section-padding) 0;
+}
+
+.ctaContainer {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: var(--space-xl);
+  width: 100%;
+}
+
+.ctaContent {
+  flex: 1;
+  text-align: center;
+}
+
+.ctaImageWrapper {
+  width: 100%;
+  max-width: 100%;
+}
+
+.ctaImageWrapper img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.finalCta h2 { 
+  color: #fff; 
+  margin-bottom: var(--space-lg); 
+}
+
+.finalCta .btn { 
+  background-color: #fff; 
+  color: var(--primary-color); 
+}
+
+@media (min-width: 993px) {
+  .ctaContainer {
+    flex-direction: row;
+  }
+
+  .ctaImageWrapper {
+    flex: 1;
+    max-width: 540px;
+  }
+
+  .hasImage .ctaContent {
+    text-align: left;
+  }
+
+  .imageLeft .ctaContainer {
+    flex-direction: row-reverse;
+  }
+}
