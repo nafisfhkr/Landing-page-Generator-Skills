@@ -4,6 +4,7 @@ landing-pages/*
 landing_pages/
 compro/
 Greadme/
+docs/
 
 # Environment & Temp Files
 .env*
