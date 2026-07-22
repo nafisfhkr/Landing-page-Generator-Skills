@@ -1,0 +1,51 @@
+.testimonialGrid {
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+  gap: var(--space-lg);
+}
+
+.testiCard {
+  background: #fff; 
+  padding: var(--space-lg); 
+  border-radius: 8px; 
+  font-style: italic;
+  border-left: 4px solid var(--primary-color);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.testiUser {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: 1.5rem;
+}
+
+.testiAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.name { 
+  font-weight: bold; 
+  font-style: normal; 
+  margin-top: 0; 
+  text-align: left; 
+  color: var(--primary-color);
+}
+
+@media (max-width: 768px) {
+  .testimonialGrid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 1rem;
+  }
+  .testiCard {
+    flex: 0 0 85%;
+    scroll-snap-align: center;
+  }
+}

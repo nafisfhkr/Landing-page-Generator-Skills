@@ -1,0 +1,207 @@
+@import url("https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css");
+
+/* Token Identitas Visual Global (:root) */
+:root {
+  --primary-color: #007bff;
+  --secondary-color: #6c757d;
+  
+  --bg-light: #f8f9fa;
+  --bg-dark: #212529;
+  --text-main: #333333;
+  --text-muted: #666666;
+
+  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-size-h1: clamp(2.25rem, 5vw, 3.75rem);   
+  --font-size-h2: clamp(1.75rem, 4vw, 2.75rem);   
+  --font-size-body: clamp(1rem, 1.5vw, 1.25rem);  
+  
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 3.5rem;
+  --space-xxl: 5rem;
+  --section-padding: clamp(3.75rem, 8vw, 6.25rem); 
+
+  --max-width: 1200px;
+}
+
+/* Reset CSS & Utilitas Global untuk Vertical Scroll Landing Page */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--text-main);
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+  background-color: #ffffff;
+}
+
+/* Pembatas Max-Width Web Modern */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 2rem);
+}
+
+/* Base Padding untuk setiap pola P1-P8 */
+.section {
+  padding: var(--section-padding) 0;
+}
+
+.section:nth-child(even) {
+  background-color: var(--bg-light);
+}
+
+.section:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+/* Global Typography */
+h1, h2, h3, h4 {
+  margin-bottom: var(--space-md);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto var(--space-xl);
+}
+
+.section-title {
+  font-size: var(--font-size-h2);
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.5px;
+}
+
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+p {
+  margin-bottom: var(--space-md);
+}
+
+/* Tombol / Call To Action */
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.25rem;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: none;
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:hover { 
+  opacity: 0.95;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-large {
+  padding: 0.85rem 2.25rem;
+  font-size: 1.1rem;
+}
+
+/* Button style overrides via body class */
+.btn-style-pill .btn {
+  border-radius: 50px;
+}
+.btn-style-square .btn {
+  border-radius: 0;
+}
+.btn-style-rounded .btn {
+  border-radius: 12px;
+}
+
+/* Accessibility Helper */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Logo fallback with Icon */
+.logo-icon-fallback {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+.logo-icon-fallback i {
+  font-size: 1.5rem;
+}
+
+/* Image Gallery System */
+.image-gallery {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+.image-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+.image-gallery img:hover {
+  transform: scale(1.02);
+}
+
+.image-gallery.gallery-1 {
+  grid-template-columns: 1fr;
+}
+.image-gallery.gallery-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.image-gallery.gallery-3 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.image-gallery.gallery-3 .img-0 {
+  grid-column: span 2;
+  height: 250px;
+}
+.image-gallery.gallery-3 .img-1,
+.image-gallery.gallery-3 .img-2 {
+  height: 150px;
+}
+.image-gallery.gallery-4 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.image-gallery.gallery-4 img {
+  height: 150px;
+}
