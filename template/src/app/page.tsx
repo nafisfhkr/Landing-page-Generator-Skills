@@ -2,14 +2,14 @@ import { Metadata } from 'next';
 import { getConfig } from '@/lib/getConfig';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
-import { Hero } from '@/components/sections/Hero';
-import { PAS } from '@/components/sections/PAS';
-import { GridLayanan } from '@/components/sections/GridLayanan';
-import { WhyUs } from '@/components/sections/WhyUs';
-import { Portfolio } from '@/components/sections/Portfolio';
-import { Testimonial } from '@/components/sections/Testimonial';
-import { FAQ } from '@/components/sections/FAQ';
-import { FinalCTA } from '@/components/sections/FinalCTA';
+import { P1_Hero } from '@/components/sections/P1_Hero';
+import { P2_PAS } from '@/components/sections/P2_PAS';
+import { P3_GridLayanan } from '@/components/sections/P3_GridLayanan';
+import { P4_WhyUs } from '@/components/sections/P4_WhyUs';
+import { P5_Portfolio } from '@/components/sections/P5_Portfolio';
+import { P6_Testimonial } from '@/components/sections/P6_Testimonial';
+import { P7_FAQ } from '@/components/sections/P7_FAQ';
+import { P8_FinalCTA } from '@/components/sections/P8_FinalCTA';
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = getConfig();
@@ -53,7 +53,7 @@ export default function Home() {
     return (
       <main className="container" style={{ padding: '4rem 1rem', textAlign: 'center' }}>
         <h1>Landing Page Template</h1>
-        <p>File <code>data/config.json</code> belum ditemukan. Silakan jalankan AI Generator untuk membuat konfigurasi bisnis Anda.</p>
+        <p>File <code>config/config.json</code> belum ditemukan. Silakan jalankan AI Generator untuk membuat konfigurasi bisnis Anda.</p>
       </main>
     );
   }
@@ -78,14 +78,14 @@ export default function Home() {
         logoIcon={config.theme.logo_icon}
       />
       <main id="main-content">
-        <Hero data={config.sections.hero} />
-        <PAS data={config.sections.pas} />
-        <GridLayanan data={config.sections.grid_layanan} />
-        <WhyUs data={config.sections.why_us} />
-        {config.sections.portfolio && <Portfolio data={config.sections.portfolio} />}
-        <Testimonial data={config.sections.testimonial} />
-        <FAQ data={config.sections.faq} />
-        <FinalCTA data={config.sections.final_cta} />
+        <P1_Hero data={config.sections.hero} />
+        <P2_PAS data={config.sections.pas} />
+        <P3_GridLayanan data={config.sections.grid_layanan} />
+        <P4_WhyUs data={config.sections.why_us} />
+        {config.sections.portfolio && <P5_Portfolio data={config.sections.portfolio} />}
+        <P6_Testimonial data={config.sections.testimonial} />
+        <P7_FAQ data={config.sections.faq} />
+        <P8_FinalCTA data={config.sections.final_cta} />
       </main>
       <Footer
         trustBadge={config.sections.footer.trust_badge}

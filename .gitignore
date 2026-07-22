@@ -4,6 +4,8 @@ landing-pages/*
 landing_pages/
 compro/
 Greadme/
+docs/
+.agents/skills/frontend-design/
 
 # Environment & Temp Files
 .env*

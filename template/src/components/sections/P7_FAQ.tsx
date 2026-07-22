@@ -1,18 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
-import styles from './FAQ.module.css';
+import styles from './P7_FAQ.module.css';
+import type { FAQConfig } from '@/types/config';
 
 interface FAQProps {
-  data: {
-    section_title?: string;
-    section_subtitle?: string;
-    icon_style?: string;
-    items: Array<{ question: string; answer: string }>;
-  };
+  data: FAQConfig;
 }
 
-export const FAQ: React.FC<FAQProps> = ({ data }) => {
+export const P7_FAQ: React.FC<FAQProps> = ({ data }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const title = data.section_title || 'Pertanyaan Umum';
   const iconStyle = data.icon_style || 'plus';

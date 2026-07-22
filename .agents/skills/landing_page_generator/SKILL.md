@@ -11,19 +11,19 @@ Skill agentik untuk men-generate **Landing Page bisnis/brand** modern bergaya *s
 1. **Satu Identitas Visual:** Semua seksi terikat oleh `--primary-color` dan `--secondary-color` di `globals.css` serta CSS Modules per komponen.
 2. **Scroll Vertikal Murni:** Gunakan layout web vertikal dengan komponen React Next.js (App Router).
 3. **Data-Driven (GATE 0):** DILARANG memulai jika 7 elemen fundamental data Q1-Q7 belum terkumpul.
-4. **Output DI LUAR folder skill:** Duplikasi folder `template/` ke `landing-pages/<seo-slug>/` lalu letakkan `config.json` di `landing-pages/<seo-slug>/data/config.json`.
+4. **Output DI LUAR folder skill:** Duplikasi folder `template/` ke `landing-pages/<seo-slug>/` lalu letakkan `config.json` di `landing-pages/<seo-slug>/config/config.json`.
 
-## Pola Komposisi Wajib (Struktur Baku)
-Pola P1-P9 wajib berurutan secara ketat dari atas ke bawah:
-1. **[P1] Hero Section:** Tagline, CTA awal, Hook (`Hero.tsx`).
-2. **[P2] Problem-Agitation-Solution (PAS):** Penyelesaian masalah target audiens (`PAS.tsx`).
-3. **[P3] Layanan / Grid:** Array fitur/servis (`GridLayanan.tsx`).
-4. **[P4] Why Us / Keunggulan:** Visi/Misi dan USP (`WhyUs.tsx`).
-5. **[P9] Portfolio:** Galeri visual karya / proyek selesai (`Portfolio.tsx`).
-6. **[P5] Testimonial:** Social proof berupa ulasan teks dari klien (`Testimonial.tsx`).
-7. **[P6] FAQ:** Daftar pertanyaan akordion (`FAQ.tsx`).
-8. **[P7] Final CTA:** Ajakan agresif (`FinalCTA.tsx`).
-9. **[P8] Trust Badge:** Logo jaminan / Footer.
+## Pola Komposisi Wajib (Struktur Baku P1 - P8)
+Pola komponen P1 hingga P8 wajib berurutan secara ketat dari atas ke bawah:
+1. **[P1] Hero Section:** Tagline, CTA awal, Hook (`P1_Hero.tsx`).
+2. **[P2] Problem-Agitation-Solution (PAS):** Penyelesaian masalah target audiens (`P2_PAS.tsx`).
+3. **[P3] Layanan / Grid:** Array fitur/servis (`P3_GridLayanan.tsx`).
+4. **[P4] Why Us / Keunggulan:** Visi/Misi dan USP (`P4_WhyUs.tsx`).
+5. **[P5] Portfolio:** Galeri visual karya / proyek selesai (`P5_Portfolio.tsx`).
+6. **[P6] Testimonial:** Social proof berupa ulasan teks dari klien (`P6_Testimonial.tsx`).
+7. **[P7] FAQ:** Daftar pertanyaan akordion (`P7_FAQ.tsx`).
+8. **[P8] Final CTA:** Ajakan agresif (`P8_FinalCTA.tsx`).
+*(Disertai komponen pendukung Layout: `Navbar.tsx` & `Footer.tsx`)*.
 
 ## Struktur Blueprint Skill
 - `reference/`: Kumpulan form wawancara (intake), SOP bahasa (section-sop), tata letak (layout-rules), dan skema (schema.json).
@@ -63,14 +63,14 @@ Pola P1-P9 wajib berurutan secara ketat dari atas ke bawah:
   - **Variasi List:** Seksi Why Us (P4) wajib menentukan properti `"list_style"` (bullets / checkmarks / numbers) secara acak atau disesuaikan untuk menghindari kesamaan desain list yang kaku.
   - **Logo Fallback:** Jika user tidak memiliki logo, AI wajib menawarkan opsi logo berbasis teks elegan di bagian navigasi atau ikon logo Phosphor.
   - **Dinamika FAQ:** Wajib menyetel `"icon_style"` (plus / caret / arrow-circle) pada FAQ (P6) secara bervariasi agar tampilan akordion tidak seragam/membosankan.
-- Export data tersebut ke dalam file `landing-pages/<seo-slug>/data/config.json` (format harus strictly mematuhi `reference/schema.json`).
+- Export data tersebut ke dalam file `landing-pages/<seo-slug>/config/config.json` (format harus strictly mematuhi `reference/schema.json`).
 
 ### MODUL 5 — Eksekusi, QC, & Post-Generation Report
 - Verifikasi tidak ada Banned Content pada *config.json*.
 - **Wajib menjalankan Final SEO & UI Audit (Skor 0-100)** dengan poin pemeriksaan berikut:
   - [ ] Meta Title <= 55 Karakter & Meta Description <= 155 Karakter? (SUPER KETAT)
   - [ ] URL Slug menggunakan kebab-case?
-  - [ ] Semantic HTML terpasang (<main>, <nav>, etc.) & hanya satu H1?
+  - [ ] Semua struktur seksi konfigurasi JSON (P1-P8) terisi dengan baik dan tidak ada teks dummy/kosong?
   - [ ] Structured Data (JSON-LD) terpilih dengan tepat sesuai bidang bisnis?
   - [ ] Image SEO diaktifkan (Alt, Lazy loading, Async)?
   - [ ] Responsive Layout: Tidak ada horizontal scrolling di mobile/tablet, visual Hero tidak terlalu raksasa (zoom-in), dan white space seimbang.

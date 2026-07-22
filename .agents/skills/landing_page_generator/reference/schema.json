@@ -1,0 +1,134 @@
+{
+  "brand": "Nama Brand Klien",
+  "tagline": "Tagline/Slogan Utama",
+  "seo": {
+    "slug": "contoh-nama-brand",
+    "meta_title": "Judul Khusus SEO (Maks 60 Karakter)",
+    "meta_description": "Deskripsi memikat dan mengandung keyword (Maks 160 Karakter)",
+    "keywords": "keyword1, keyword2, keyword3",
+    "author": "Nama Brand",
+    "robots": "index, follow",
+    "canonical_url": "https://domain.com/contoh-nama-brand",
+    "og_image": "URL gambar untuk thumbnail sosmed",
+    "og_type": "website",
+    "twitter_card": "summary_large_image",
+    "json_ld_schema_type": "LocalBusiness"
+  },
+  "theme": {
+    "logo_url": "",
+    "logo_icon": "Nama ikon Phosphor jika tidak memiliki file gambar logo (contoh: ph-tree, ph-anchor) (opsional)",
+    "primary_color": "#000000",
+    "secondary_color": "#FFFFFF",
+    "font_family": "Inter, sans-serif",
+    "button_style": "rounded | pill | square"
+  },
+  "sections": {
+    "hero": {
+      "layout_variant": "split-left | split-right | center",
+      "headline": "Headline Utama <span>Teks Highlight</span>",
+      "subheadline": "Kalimat penjelas hook",
+      "cta_text": "Teks Tombol CTA",
+      "image_url": "",
+      "stats": [
+        {
+          "icon": "ph-trophy",
+          "value": "50+",
+          "label": "Proyek Selesai"
+        },
+        {
+          "icon": "ph-users",
+          "value": "30+",
+          "label": "Klien Puas"
+        },
+        {
+          "icon": "ph-check-circle",
+          "value": "99%",
+          "label": "Success Rate"
+        }
+      ]
+    },
+    "pas": {
+      "layout_variant": "stack | cards | simple | timeline",
+      "section_title": "Tantangan Utama Bisnis Anda (Kreatif)",
+      "section_subtitle": "Sub-penjelasan masalah (Kreatif)",
+      "image_url": "URL gambar pendukung masalah/solusi (opsional)",
+      "image_urls": ["URL 1", "URL 2", "URL 3"],
+      "image_position": "left | right",
+      "problem": "Rasa sakit audiens",
+      "agitation": "Konsekuensi masalah",
+      "solution": "Jalan keluar (produk ini)"
+    },
+    "grid_layanan": {
+      "layout_variant": "2-cols | 3-cols | 4-cols | list",
+      "section_title": "Layanan Terbaik Kami (Kreatif)",
+      "section_subtitle": "Mengapa layanan kami paling pas untuk Anda",
+      "items": [
+        {
+          "icon": "ph-rocket",
+          "title": "Nama Layanan 1",
+          "description": "Penjelasan singkat layanan 1"
+        },
+        {
+          "icon": "ph-lightning",
+          "title": "Nama Layanan 2",
+          "description": "Penjelasan singkat layanan 2"
+        }
+      ]
+    },
+    "why_us": {
+      "section_title": "Mengapa Memilih Kami? (Kreatif)",
+      "section_subtitle": "Keunggulan mutlak yang kami tawarkan",
+      "list_style": "bullets | checkmarks | numbers",
+      "image_url": "URL gambar pendukung keunggulan (opsional)",
+      "image_urls": ["URL 1", "URL 2", "URL 3"],
+      "image_position": "left | right",
+      "items": [
+        "Argumen USP 1 (dari Misi)",
+        "Argumen USP 2",
+        "Argumen USP 3"
+      ]
+    },
+    "portfolio": {
+      "section_title": "Portofolio Karya Terbaik Kami",
+      "section_subtitle": "Galeri proyek dan hasil kurasi seni eksklusif",
+      "items": [
+        {
+          "image_url": "URL gambar karya / foto proyek",
+          "project_name": "Judul Karya / Nama Proyek"
+        }
+      ]
+    },
+    "testimonial": {
+      "section_title": "Apa Kata Klien Kami (Kreatif)",
+      "section_subtitle": "Testimoni jujur dari mereka yang telah mencoba",
+      "items": [
+        {
+          "name": "Budi Santoso",
+          "avatar_url": "URL foto profil klien",
+          "feedback": "Hasilnya luar biasa, masalah saya selesai!"
+        }
+      ]
+    },
+    "faq": {
+      "section_title": "Pertanyaan Umum (Kreatif)",
+      "section_subtitle": "Segala hal yang sering ditanyakan tentang layanan kami",
+      "icon_style": "plus | caret | arrow-circle",
+      "items": [
+        {
+          "question": "Apakah ini bergaransi?",
+          "answer": "Tentu saja, kami memberikan garansi uang kembali."
+        }
+      ]
+    },
+    "final_cta": {
+      "headline": "Jangan tunggu lagi, mulai sekarang!",
+      "cta_text": "Teks Tombol CTA",
+      "image_url": "URL gambar penarik konversi (opsional)",
+      "image_position": "left | right"
+    },
+    "footer": {
+      "trust_badge": "Dipercaya oleh 1.000+ pelanggan (opsional, kosongkan jika tidak ingin ditampilkan)",
+      "copyright": "© 2026 Nama Perusahaan. All Rights Reserved."
+    }
+  }
+}

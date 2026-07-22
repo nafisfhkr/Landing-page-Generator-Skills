@@ -1,18 +1,12 @@
 import React from 'react';
-import styles from './Hero.module.css';
+import styles from './P1_Hero.module.css';
+import type { HeroConfig } from '@/types/config';
 
 interface HeroProps {
-  data: {
-    layout_variant?: string;
-    headline: string;
-    subheadline: string;
-    cta_text: string;
-    image_url?: string;
-    stats?: Array<{ icon: string; value: string; label: string }>;
-  };
+  data: HeroConfig;
 }
 
-export const Hero: React.FC<HeroProps> = ({ data }) => {
+export const P1_Hero: React.FC<HeroProps> = ({ data }) => {
   const variant = data.layout_variant || 'split-left';
   const variantClass = variant === 'split-right' 
     ? styles.splitRight 
