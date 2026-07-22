@@ -71,6 +71,17 @@ export interface WhyUsConfig {
   items: string[];
 }
 
+export interface PortfolioItem {
+  image_url: string;
+  project_name: string;
+}
+
+export interface PortfolioConfig {
+  section_title?: string;
+  section_subtitle?: string;
+  items: PortfolioItem[];
+}
+
 export interface TestimonialItem {
   name: string;
   avatar_url?: string;
@@ -81,17 +92,6 @@ export interface TestimonialConfig {
   section_title?: string;
   section_subtitle?: string;
   items: TestimonialItem[];
-}
-
-export interface PortfolioItem {
-  image_url: string;
-  project_name: string;
-}
-
-export interface PortfolioConfig {
-  section_title?: string;
-  section_subtitle?: string;
-  items: PortfolioItem[];
 }
 
 export interface FAQItem {
@@ -123,8 +123,8 @@ export interface SectionsConfig {
   pas: PASConfig;
   grid_layanan: GridLayananConfig;
   why_us: WhyUsConfig;
-  testimonial: TestimonialConfig;
   portfolio?: PortfolioConfig;
+  testimonial: TestimonialConfig;
   faq: FAQConfig;
   final_cta: FinalCTAConfig;
   footer: FooterConfig;

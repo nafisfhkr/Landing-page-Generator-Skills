@@ -70,7 +70,7 @@ Pola komponen P1 hingga P8 wajib berurutan secara ketat dari atas ke bawah:
 - **Wajib menjalankan Final SEO & UI Audit (Skor 0-100)** dengan poin pemeriksaan berikut:
   - [ ] Meta Title <= 55 Karakter & Meta Description <= 155 Karakter? (SUPER KETAT)
   - [ ] URL Slug menggunakan kebab-case?
-  - [ ] Semantic HTML terpasang (<main>, <nav>, etc.) & hanya satu H1?
+  - [ ] Semua struktur seksi konfigurasi JSON (P1-P8) terisi dengan baik dan tidak ada teks dummy/kosong?
   - [ ] Structured Data (JSON-LD) terpilih dengan tepat sesuai bidang bisnis?
   - [ ] Image SEO diaktifkan (Alt, Lazy loading, Async)?
   - [ ] Responsive Layout: Tidak ada horizontal scrolling di mobile/tablet, visual Hero tidak terlalu raksasa (zoom-in), dan white space seimbang.
