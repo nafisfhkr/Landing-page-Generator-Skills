@@ -1,16 +1,12 @@
 import React from 'react';
-import styles from './FinalCTA.module.css';
+import styles from './P8_FinalCTA.module.css';
+import type { FinalCTAConfig } from '@/types/config';
 
 interface FinalCTAProps {
-  data: {
-    headline: string;
-    cta_text: string;
-    image_url?: string;
-    image_position?: 'left' | 'right';
-  };
+  data: FinalCTAConfig;
 }
 
-export const FinalCTA: React.FC<FinalCTAProps> = ({ data }) => {
+export const P8_FinalCTA: React.FC<FinalCTAProps> = ({ data }) => {
   const hasImage = Boolean(data.image_url);
   const imageLeftClass = data.image_position === 'left' ? styles.imageLeft : '';
   const hasImageClass = hasImage ? styles.hasImage : '';

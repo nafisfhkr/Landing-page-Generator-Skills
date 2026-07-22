@@ -1,15 +1,12 @@
 import React from 'react';
-import styles from './Portfolio.module.css';
+import styles from './P5_Portfolio.module.css';
+import type { PortfolioConfig } from '@/types/config';
 
 interface PortfolioProps {
-  data?: {
-    section_title?: string;
-    section_subtitle?: string;
-    items: Array<{ image_url: string; project_name: string }>;
-  };
+  data?: PortfolioConfig;
 }
 
-export const Portfolio: React.FC<PortfolioProps> = ({ data }) => {
+export const P5_Portfolio: React.FC<PortfolioProps> = ({ data }) => {
   if (!data || !data.items || data.items.length === 0) {
     return null;
   }

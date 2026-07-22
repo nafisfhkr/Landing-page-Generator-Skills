@@ -21,7 +21,7 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
   - Gunakan **[Q1] Brand & Bisnis** (nama brand & deskripsi singkat/tagline) sebagai `headline` masif.
   - Tambahkan 1 kalimat sub-headline penjelas.
   - Tampilkan tombol utama menggunakan **CTA** (bisa didasarkan pada pilihan default AI atau kustom jika diberikan).
-  - Jika menampilkan statistik / trust indicators, gunakan tag HTML **Phosphor Icons** untuk ikonnya (seperti `<i class="ph ph-trophy"></i>`). **DILARANG** menggunakan emoji seperti 🏆 atau ✅.
+  - Jika menampilkan statistik / trust indicators, gunakan string nama class **Phosphor Icons** untuk ikonnya (seperti `"ph-trophy"`). **DILARANG** menggunakan emoji seperti 🏆 atau ✅.
 
 ## [P2] Problem-Agitation-Solution (PAS)
 - **Tujuan:** Menyadarkan audiens akan masalahnya dan memberikan empati.
@@ -57,7 +57,7 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
   ```
 - **Copywriting:** 
   - Pecah layanan menjadi poin array terstruktur (disarankan genap: 4 atau 6). 
-  - Setiap layanan wajib memiliki **Ikon profesional dari library Phosphor Icons** (ditulis dalam bentuk tag HTML utuh seperti `<i class="ph ph-lightning"></i>`). **DILARANG KERAS** menggunakan emoji/emoticon karena terkesan tidak profesional (AI Slop).
+  - Setiap layanan wajib memiliki **Ikon profesional dari library Phosphor Icons** (ditulis dalam bentuk nama class seperti `"ph-lightning"`). **DILARANG KERAS** menggunakan emoji/emoticon karena terkesan tidak profesional (AI Slop).
   - Setiap layanan memiliki *Judul Pendek* dan *Deskripsi* maksimal 2 kalimat.
 
 ## [P4] Why Us / Keunggulan
@@ -79,7 +79,7 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
   - AI wajib memilih `"list_style"` (bullets / checkmarks / numbers) secara acak agar bervariasi.
   - Sediakan `"image_url"` atau `"image_urls"` (jika user menyetujui galeri minimal 3 foto) untuk ditampilkan di samping daftar. Atur `"image_position"` agar berlawanan dengan posisi gambar seksi di atasnya guna menjaga keseimbangan pola-Z. DILARANG membiarkan seluruh seksi memiliki gambar di sisi yang sama.
 
-## [P9] Portfolio
+## [P5] Portfolio
 - **Tujuan:** Menunjukkan bukti fisik hasil karya / proyek nyata yang berhasil dikerjakan guna membangun kredibilitas.
 - **Struktur JSON:**
   ```json
@@ -97,7 +97,7 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
 - **Copywriting:** Tentukan nama proyek yang spesifik dan terdengar profesional.
 - **Visual & Gambar:** Galeri gambar di-render dalam bentuk grid dengan aspek rasio `4:3`. Gambar akan membesar secara halus saat di-*hover* dan memunculkan kepsyen judul proyek.
 
-## [P5] Testimonial
+## [P6] Testimonial
 - **Tujuan:** Menghilangkan rasa skeptis menggunakan *Social Proof*.
 - **Struktur JSON:** Wajib diubah menjadi objek yang memuat judul seksi:
   ```json
@@ -112,7 +112,7 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
 - **Visual & Gambar:**
   - Wajib menyediakan `"avatar_url"` berisi gambar foto wajah orang nyata berukuran kecil (misal: stok foto wajah dari Unsplash `https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&h=150&q=80` atau avatar premium). DILARANG dikosongkan.
 
-## [P6] FAQ (Akordion)
+## [P7] FAQ (Akordion)
 - **Tujuan:** Menghilangkan pertanyaan di benak klien yang berpotensi membatalkan pembelian.
 - **Struktur JSON:** Wajib diubah menjadi objek yang memuat judul seksi:
   ```json
@@ -128,7 +128,7 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
 - **Variasi Desain:**
   - Wajib menentukan properti `"icon_style"` dengan nilai `"plus"`, `"caret"`, atau `"arrow-circle"`. AI harus memvariasikan atau memilih secara acak opsi ini di setiap pembuatan landing page yang berbeda agar tidak menghasilkan tampilan FAQ yang monoton.
 
-## [P7] Final CTA
+## [P8] Final CTA
 - **Tujuan:** Menarik tuas emosi terakhir untuk memaksa konversi/klik.
 - **Copywriting:** 
   - Tulis headline ajakan yang memicu *Fear of Missing Out* (FOMO).
@@ -137,7 +137,7 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
   - Wajib menanyakan jika user ingin menyisipkan gambar orang/produk berkualitas tinggi di seksi penutup ini (`"image_url"`). 
   - Jika ya, setel `"image_position"` agar bergantian secara Z-Pattern terhadap seksi di atasnya. Jika tidak ada aset dari user, AI wajib mencarikan gambar Unsplash yang dramatis dan relevan.
 
-## [P8] Trust Badge & Footer
+## Komponen Layout: Footer
 - **Tujuan:** Meninggalkan kesan profesional penutup.
 - **Copywriting:** 
   - Tuliskan klaim bergaransi atau lencana kepuasan.
@@ -148,7 +148,7 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
   - `meta_title`: Pastikan ringkas (di bawah 60 karakter), informatif, dan mengandung kata kunci utama.
   - `meta_description`: Tulis kalimat persuasif (di bawah 160 karakter) yang memicu klik pencarian (Click-Through Rate).
 - **Struktur Semantic & Heading:**
-  - Seluruh seksi di HTML secara otomatis terbungkus `<main>`. AI harus memastikan hanya ada satu `<h1>` (di Hero section). Gunakan `<h2>` untuk judul seksi, dan `<h3>` untuk sub-seksi.
+  - AI cukup menyuplai teks biasa pada `section_title` maupun `section_subtitle`. Seluruh elemen HTML dan heading otomatis di-render oleh komponen React template. Pastikan tag HTML statis tidak masuk ke dalam field teks.
 - **Kesesuaian Schema (JSON-LD):**
   - Tentukan tipe schema secara presisi sesuai dengan karakteristik produk klien:
     - *LocalBusiness*: Untuk bisnis fisik lokal.

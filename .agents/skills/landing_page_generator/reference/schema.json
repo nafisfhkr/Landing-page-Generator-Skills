@@ -31,17 +31,17 @@
       "image_url": "",
       "stats": [
         {
-          "icon": "<i class=\"ph ph-trophy\"></i>",
+          "icon": "ph-trophy",
           "value": "50+",
           "label": "Proyek Selesai"
         },
         {
-          "icon": "<i class=\"ph ph-users\"></i>",
+          "icon": "ph-users",
           "value": "30+",
           "label": "Klien Puas"
         },
         {
-          "icon": "<i class=\"ph ph-check-circle\"></i>",
+          "icon": "ph-check-circle",
           "value": "99%",
           "label": "Success Rate"
         }
@@ -64,12 +64,12 @@
       "section_subtitle": "Mengapa layanan kami paling pas untuk Anda",
       "items": [
         {
-          "icon": "<i class=\"ph ph-rocket\"></i>",
+          "icon": "ph-rocket",
           "title": "Nama Layanan 1",
           "description": "Penjelasan singkat layanan 1"
         },
         {
-          "icon": "<i class=\"ph ph-lightning\"></i>",
+          "icon": "ph-lightning",
           "title": "Nama Layanan 2",
           "description": "Penjelasan singkat layanan 2"
         }
@@ -88,6 +88,16 @@
         "Argumen USP 3"
       ]
     },
+    "portfolio": {
+      "section_title": "Portofolio Karya Terbaik Kami",
+      "section_subtitle": "Galeri proyek dan hasil kurasi seni eksklusif",
+      "items": [
+        {
+          "image_url": "URL gambar karya / foto proyek",
+          "project_name": "Judul Karya / Nama Proyek"
+        }
+      ]
+    },
     "testimonial": {
       "section_title": "Apa Kata Klien Kami (Kreatif)",
       "section_subtitle": "Testimoni jujur dari mereka yang telah mencoba",
@@ -96,16 +106,6 @@
           "name": "Budi Santoso",
           "avatar_url": "URL foto profil klien",
           "feedback": "Hasilnya luar biasa, masalah saya selesai!"
-        }
-      ]
-    },
-    "portfolio": {
-      "section_title": "Portofolio Karya Terbaik Kami",
-      "section_subtitle": "Galeri proyek dan hasil kurasi seni eksklusif",
-      "items": [
-        {
-          "image_url": "URL gambar karya / foto proyek",
-          "project_name": "Judul Karya / Nama Proyek"
         }
       ]
     },

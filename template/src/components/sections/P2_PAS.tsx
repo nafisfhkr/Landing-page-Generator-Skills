@@ -1,21 +1,12 @@
 import React from 'react';
-import styles from './PAS.module.css';
+import styles from './P2_PAS.module.css';
+import type { PASConfig } from '@/types/config';
 
 interface PASProps {
-  data: {
-    layout_variant?: string;
-    section_title?: string;
-    section_subtitle?: string;
-    image_url?: string;
-    image_urls?: string[];
-    image_position?: 'left' | 'right';
-    problem: string;
-    agitation: string;
-    solution: string;
-  };
+  data: PASConfig;
 }
 
-export const PAS: React.FC<PASProps> = ({ data }) => {
+export const P2_PAS: React.FC<PASProps> = ({ data }) => {
   const variant = data.layout_variant || 'stack';
   const variantClass = styles[variant] || '';
   const imageLeftClass = data.image_position === 'left' ? styles.imageLeft : '';

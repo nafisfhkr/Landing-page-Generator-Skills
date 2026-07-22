@@ -1,19 +1,12 @@
 import React from 'react';
-import styles from './WhyUs.module.css';
+import styles from './P4_WhyUs.module.css';
+import type { WhyUsConfig } from '@/types/config';
 
 interface WhyUsProps {
-  data: {
-    section_title?: string;
-    section_subtitle?: string;
-    list_style?: string;
-    image_url?: string;
-    image_urls?: string[];
-    image_position?: 'left' | 'right';
-    items: string[];
-  };
+  data: WhyUsConfig;
 }
 
-export const WhyUs: React.FC<WhyUsProps> = ({ data }) => {
+export const P4_WhyUs: React.FC<WhyUsProps> = ({ data }) => {
   const title = data.section_title || 'Kenapa Memilih Kami?';
   const listStyle = data.list_style || 'checkmarks';
   const imageLeftClass = data.image_position === 'left' ? styles.imageLeft : '';

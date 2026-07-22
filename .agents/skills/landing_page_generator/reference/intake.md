@@ -1,7 +1,7 @@
 # GATE 0: Form Intake Klien
 
 **ATURAN UNTUK AI:** 
-JANGAN PERNAH membuat kerangka HTML atau konfigurasi JSON sebelum **poin data (Q1-Q7)** di bawah ini terkumpul dan disetujui oleh user. Jika user hanya memberikan sebagian data, Anda wajib menanyakan sisanya secara interaktif.
+JANGAN PERNAH men-generate konfigurasi JSON sebelum **poin data (Q1-Q7)** di bawah ini terkumpul dan disetujui oleh user. Jika user hanya memberikan sebagian data, Anda wajib menanyakan sisanya secara interaktif.
 
 ## Daftar Pertanyaan Wajib (Q1 - Q7)
 
@@ -16,4 +16,4 @@ Ajukan 7 pertanyaan fundamental ini kepada klien/user untuk mengumpulkan data bi
 7. **[Q7] Data SEO (Opsional):** Apakah Anda memiliki riset keyword dari Google Search Console atau Keyword Planner? Jika tidak, AI akan otomatis membuatkan strategi SEO (Meta Title, Description, LSI) untuk Anda.
 
 ---
-*Setelah user melengkapi formulir ini, AI berhak melanjutkan ke Fase 1 (Company Profile Analyzer).*
+*Setelah user melengkapi formulir ini, AI berhak melanjutkan ke Modul 1 (Company Profile Analyzer).*
