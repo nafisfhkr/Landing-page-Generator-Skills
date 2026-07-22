@@ -1,15 +1,12 @@
 import React from 'react';
-import styles from './Testimonial.module.css';
+import styles from './P6_Testimonial.module.css';
+import type { TestimonialConfig } from '@/types/config';
 
 interface TestimonialProps {
-  data: {
-    section_title?: string;
-    section_subtitle?: string;
-    items: Array<{ name: string; avatar_url?: string; feedback: string }>;
-  };
+  data: TestimonialConfig;
 }
 
-export const Testimonial: React.FC<TestimonialProps> = ({ data }) => {
+export const P6_Testimonial: React.FC<TestimonialProps> = ({ data }) => {
   const title = data.section_title || 'Apa Kata Klien Kami';
 
   return (

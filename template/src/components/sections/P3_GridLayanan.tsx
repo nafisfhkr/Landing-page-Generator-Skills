@@ -1,16 +1,12 @@
 import React from 'react';
-import styles from './GridLayanan.module.css';
+import styles from './P3_GridLayanan.module.css';
+import type { GridLayananConfig } from '@/types/config';
 
 interface GridLayananProps {
-  data: {
-    layout_variant?: string;
-    section_title?: string;
-    section_subtitle?: string;
-    items: Array<{ icon: string; title: string; description: string }>;
-  };
+  data: GridLayananConfig;
 }
 
-export const GridLayanan: React.FC<GridLayananProps> = ({ data }) => {
+export const P3_GridLayanan: React.FC<GridLayananProps> = ({ data }) => {
   const variant = data.layout_variant || '3-cols';
   const variantClass = variant === '2-cols' 
     ? styles.cols2 
