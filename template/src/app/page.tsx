@@ -88,7 +88,6 @@ export default function Home() {
         <P8_FinalCTA data={config.sections.final_cta} />
       </main>
       <Footer
-        trustBadge={config.sections.footer.trust_badge}
         copyright={config.sections.footer.copyright}
       />
     </>
