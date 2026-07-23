@@ -26,12 +26,14 @@ Pola komponen P1 hingga P8 wajib berurutan secara ketat dari atas ke bawah:
 *(Disertai komponen pendukung Layout: `Navbar.tsx` & `Footer.tsx`)*.
 
 ## Struktur Blueprint Skill
-- `reference/`: Kumpulan form wawancara (intake), SOP bahasa (section-sop), tata letak (layout-rules), dan skema (schema.json).
+- `reference/`: Kumpulan panduan ekstraksi data (intake), SOP bahasa (section-sop), tata letak (layout-rules), dan skema (schema.json).
 
 ## Workflow Eksekusi AI (SEO Engine Mode)
 
 ### GATE 0 — INTAKE FORM
-- Tanyakan 9 poin data fundamental bisnis (Q1-Q9) berdasarkan panduan `reference/intake.md` kepada user. Tunggu konfirmasi. DILARANG melangkah ke Modul 1 sebelum data lengkap. AI diwajibkan untuk mengotomatisasikan properti teknis (Font, Copyright, HEX Color) secara mandiri.
+- Minta user untuk mengunggah file Company Profile (PDF). Baca dokumen tersebut secara mendalam, lalu petakan (ekstrak) isinya ke dalam 9 elemen data fundamental (Q1-Q9) sesuai kriteria di `reference/intake.md` sebagai *internal checklist* Anda.
+- **Ekstraksi Logo & Aset:** AI cukup mendeteksi tautan logo jika tertulis di PDF. Jika tidak ada di PDF, AI cukup bertanya/meminta logo secara terpisah atau menggunakan *fallback* logo teks elegan. Hindari script penarik gambar.
+- DILARANG melangkah ke Modul 1 sebelum ekstraksi data dari PDF selesai. AI diwajibkan untuk mengotomatisasikan properti teknis (Font, Copyright, HEX Color) secara mandiri.
 
 ### MODUL 1 — Company Profile Analyzer
 - Analisis profil bisnis dari data Q1-Q9: Ekstrak Value Proposition, USP, Target Market, serta tautan CTA (dari Q6), dan tentukan Tone of Voice secara otonom berdasarkan audiens target.
