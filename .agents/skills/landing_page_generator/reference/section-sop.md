@@ -3,9 +3,11 @@
 Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruksi. Tulis konten pemasaran seolah-olah Anda adalah *copywriter* kelas atas yang berfokus pada konversi penjualan. Pastikan gaya bahasa selalu mematuhi gaya bahasa (Tone of Voice) yang diasumsikan dan DILARANG mengandung kata-kata berkonotasi buruk (banned content).
 
 ## Panduan Visual (Warna & Tipografi)
-- **Prioritas Warna User:** Jika klien memberikan warna tertentu (`[Q4]`), gunakan warna tersebut sebagai `primary_color` dan `secondary_color`. Selalu pastikan kontras teks di atas warna latar belakang tersebut aman dan mudah dibaca (contrast ratio tinggi).
-- **AI-Generated Colors (Jika User Tidak Memberikan Warna):** 
-  - AI hanya diperbolehkan menentukan warna jika klien mengosongkannya. 
+- **Prioritas Warna User:** Jika warna brand terdeteksi di PDF atau diberikan user (`[Q7]`), gunakan warna tersebut sebagai `primary_color` dan `secondary_color`.
+- **Koreksi Kontras & Visibilitas Teks (Light/Dark Adjustment):** 
+  - AI WAJIB secara otomatis melakukan koreksi warna terang/gelap demi visibilitas teks. Jika `primary_color` bernuansa gelap (misal Navy `#0F172A`, Charcoal, Dark Slate), `secondary_color` untuk teks/elemen sekunder HARUS diatur ke warna terang/putih (`#FFFFFF` atau `#F8FAFC`). Jika `primary_color` terang, `secondary_color` HARUS kontras dan cukup gelap. DILARANG KERAS membiarkan dua warna gelap atau dua warna terang dipasangkan bersamaan!
+- **AI-Generated Colors (Jika Tidak Terdeteksi di PDF):** 
+  - AI hanya diperbolehkan menentukan warna jika informasi ini tidak terdapat pada PDF. 
   - **DILARANG KERAS** menggunakan warna primer murni kasar/generik (seperti merah terang `#FF0000`, hijau neon `#00FF00`, kuning murni `#FFFF00`, dll.).
   - AI wajib men-generate palet warna modern yang harmonis, misalnya menggunakan gaya **Pastel modern**, **Muted Earth Tones** (hijau lumut teduh, terracotta), atau **Deep Corporate** (navy blue, slate gray) yang elegan.
 - **Tipografi:** Utamakan font modern dari Google Fonts seperti *Inter*, *Roboto*, *Outfit*, *Montserrat* (Sans-serif) atau *Playfair Display* (Serif).
@@ -36,8 +38,7 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
   - **Agitation:** "Kipas" masalah tersebut agar terasa mendesak (Apa ruginya jika tidak diselesaikan?).
   - **Solution:** Perkenalkan brand ini sebagai pahlawan jalan keluar instan.
 - **Visual & Gambar:** 
-  - AI wajib menanyakan ketersediaan gambar pribadi terlebih dahulu. Jika user tidak memiliki gambar, tawarkan pilihan: mencarikan dari Unsplash atau men-generate gambar AI.
-  - Jika disetujui, sediakan gambar berkualitas tinggi yang relevan. DILARANG KERAS menggunakan `source.unsplash.com`. Gunakan format URL terverifikasi `https://images.unsplash.com/photo-[ID]?q=80&w=1080` atau placeholder andal seperti `https://picsum.photos/1080/720?random=[1-10]`.
+  - AI WAJIB menyertakan gambar berkualitas tinggi yang relevan dengan masalah/solusi. DILARANG KERAS menggunakan `source.unsplash.com`. Gunakan format URL terverifikasi `https://images.unsplash.com/photo-[ID]?q=80&w=1080` atau placeholder andal seperti `https://picsum.photos/1080/720?random=[1-10]`.
   - **Wajib menentukan `"image_position"` (left | right) untuk membentuk Z-Pattern (Pola Menyambung Selang-Seling):** AI harus memeriksa tata letak Hero. Jika Hero meletakkan gambar di sebelah kanan (seperti pada layout `split-left`), maka `"image_position"` pada seksi PAS ini harus diatur ke `"left"` (gambar di sebelah kiri), begitupun sebaliknya. Ini mencegah visual landing page menjadi berat sebelah.
   - Seksi PAS ini bersifat opsional gambarnya. Jika user tidak menghendaki gambar, `"image_url"` dan `"image_urls"` dikosongkan.
 
@@ -97,7 +98,7 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
 - **Copywriting:** Tentukan nama proyek yang spesifik dan terdengar profesional.
 - **Visual & Gambar:** Galeri gambar di-render dalam bentuk grid dengan aspek rasio `4:3`. Gambar akan membesar secara halus saat di-*hover* dan memunculkan kepsyen judul proyek.
 
-## [P6] Testimonial
+## [P6] Testimonial / Social Proof
 - **Tujuan:** Menghilangkan rasa skeptis menggunakan *Social Proof*.
 - **Struktur JSON:** Wajib diubah menjadi objek yang memuat judul seksi:
   ```json
@@ -107,10 +108,13 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
     "items": [ ... ]
   }
   ```
-- **Copywriting:** 
-  - Jika klien tidak memberi data asli, buat *dummy* 3-4 testimoni realistis dengan pujian terhadap efektivitas solusi yang ditawarkan.
+- **Decision Tree Mitigation (Copywriting & Penentuan Seksi):**
+  AI wajib mengevaluasi ketersediaan data testimonial dari PDF dengan alur berikut:
+  1. **Apakah ada testimonial asli di PDF?** ➔ **Ya:** Tampilkan P6 sebagai Testimonial ulasan klien asli.
+  2. **Tidak** ➔ **Apakah ada *Social Proof* (angka pengguna/daftar klien)?** ➔ **Ya:** Pivot fungsi P6 menjadi "Fakta Kesuksesan / Social Proof".
+  3. **Tidak** ➔ Kosongkan (*drop*) seksi P6 dari array JSON (`"testimonial": null` atau tidak dicantumkan). AI **dilarang keras** mengarang *dummy testimonial*.
 - **Visual & Gambar:**
-  - Wajib menyediakan `"avatar_url"` berisi gambar foto wajah orang nyata berukuran kecil (misal: stok foto wajah dari Unsplash `https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&h=150&q=80` atau avatar premium). DILARANG dikosongkan.
+  - Jika P6 ditampilkan sebagai testimonial ulasan orang, wajib menyediakan `"avatar_url"` berisi gambar foto wajah orang nyata berukuran kecil (misal: stok foto wajah dari Unsplash `https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&h=150&q=80` atau avatar premium). DILARANG dikosongkan jika item ulasan ada.
 
 ## [P7] FAQ (Akordion)
 - **Tujuan:** Menghilangkan pertanyaan di benak klien yang berpotensi membatalkan pembelian.
