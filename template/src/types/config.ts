@@ -32,6 +32,7 @@ export interface HeroConfig {
   headline: string;
   subheadline: string;
   cta_text: string;
+  cta_link?: string;
   image_url?: string;
   stats?: StatItem[];
 }
@@ -109,12 +110,12 @@ export interface FAQConfig {
 export interface FinalCTAConfig {
   headline: string;
   cta_text: string;
+  cta_link?: string;
   image_url?: string;
   image_position?: 'left' | 'right';
 }
 
 export interface FooterConfig {
-  trust_badge?: string;
   copyright: string;
 }
 

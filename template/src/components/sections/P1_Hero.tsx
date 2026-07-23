@@ -38,7 +38,11 @@ export const P1_Hero: React.FC<HeroProps> = ({ data }) => {
             </div>
           )}
 
-          <a href="#cta" className="btn btn-primary btn-large">
+          <a 
+            href={data.cta_link || '#cta'} 
+            className="btn btn-primary btn-large"
+            {...(data.cta_link ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
             {data.cta_text}
           </a>
         </div>

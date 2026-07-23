@@ -16,7 +16,12 @@ export const P8_FinalCTA: React.FC<FinalCTAProps> = ({ data }) => {
       <div className={`container ${styles.ctaContainer}`}>
         <div className={styles.ctaContent}>
           <h2>{data.headline}</h2>
-          <a href="#navbar" className="btn btn-large" style={{ backgroundColor: '#fff', color: 'var(--primary-color)' }}>
+          <a 
+            href={data.cta_link || '#navbar'} 
+            className="btn btn-large" 
+            style={{ backgroundColor: '#fff', color: 'var(--primary-color)' }}
+            {...(data.cta_link ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
             {data.cta_text}
           </a>
         </div>

@@ -28,6 +28,7 @@
       "headline": "Headline Utama <span>Teks Highlight</span>",
       "subheadline": "Kalimat penjelas hook",
       "cta_text": "Teks Tombol CTA",
+      "cta_link": "https://wa.me/628...",
       "image_url": "",
       "stats": [
         {
@@ -123,11 +124,11 @@
     "final_cta": {
       "headline": "Jangan tunggu lagi, mulai sekarang!",
       "cta_text": "Teks Tombol CTA",
+      "cta_link": "https://wa.me/628...",
       "image_url": "URL gambar penarik konversi (opsional)",
       "image_position": "left | right"
     },
     "footer": {
-      "trust_badge": "Dipercaya oleh 1.000+ pelanggan (opsional, kosongkan jika tidak ingin ditampilkan)",
       "copyright": "© 2026 Nama Perusahaan. All Rights Reserved."
     }
   }

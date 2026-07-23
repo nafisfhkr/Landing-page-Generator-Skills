@@ -39,9 +39,10 @@ AI wajib menentukan nilai `"layout_variant"` di dalam `config.json` menggunakan 
 - **Centered Layout (`centered`):** Dipilih jika tidak ada gambar utama yang mumpuni, atau jika bisnis berfokus pada CTA minimalis (e.g. Aura Spa).
 
 ### Seksi PAS (Problem-Agitation-Solution)
-- **Minimalist Variant (`minimalist`):** Dipilih untuk bisnis bernuansa premium, kesehatan (spa/wellness), hukum, atau studio kreatif kelas atas. Tanpa kotak warna-warni, hanya tipografi bersih.
-- **Timeline Variant (`timeline`):** Dipilih jika masalah-agitasi-solusi dapat disusun runtut seperti sebuah perjalanan kronologis cerita pelanggan.
-- **Default/Cards Layout:** Dipilih jika ingin penekanan visual kotak pemisah yang kuat untuk produk teknologi atau finansial.
+- **Minimalist Variant (`minimalist`):** Wajib dipilih untuk bisnis bernuansa premium, B2B eksekutif, atau studio kreatif kelas atas. Tanpa kotak warna-warni, hanya tipografi bersih.
+- **Timeline Variant (`timeline`):** Wajib dipilih jika narasi masalah-agitasi-solusi dapat disusun runtut seperti sebuah perjalanan/kronologi pelanggan.
+- **Simple Variant (`simple`):** Wajib dipilih jika *copywriting* berfokus langsung pada poin rasa sakit audiens (to the point) tanpa narasi panjang.
+- **Default/Cards Layout (`stack` / `cards`):** Hanya boleh dipilih JIKA ketiga kriteria di atas tidak terpenuhi (untuk produk teknologi massal/finansial). **JANGAN JADIKAN INI PILIHAN OTOMATIS!** Pilihlah secara cerdas.
 
 ### Seksi Layanan / Grid
 - **Grid Layout:** Wajib jika jumlah item layanan genap (4 atau 6 item).
