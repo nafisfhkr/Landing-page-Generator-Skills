@@ -31,10 +31,12 @@ Pola komponen P1 hingga P8 wajib berurutan secara ketat dari atas ke bawah:
 ## Workflow Eksekusi AI (SEO Engine Mode)
 
 ### GATE 0 — INTAKE FORM
-- Minta user untuk mengunggah file Company Profile (PDF).
-- Baca dokumen PDF tersebut secara mendalam, lalu petakan (ekstrak) isinya ke dalam 9 elemen data fundamental (Q1-Q9) sesuai kriteria di `reference/intake.md` sebagai *internal checklist* Anda.
-- **Deteksi Logo:** Cek apakah terdapat tautan/deskripsi logo eksplisit. Jika ada dan meyakinkan, gunakan. Jika tidak ada / ragu, WAJIB gunakan Logo Teks (teks + Phosphor Icon) sebagai fallback (user dapat menggantinya nanti).
-- DILARANG melangkah ke Modul 1 sebelum ekstraksi data dari PDF selesai. AI diwajibkan untuk mengotomatisasikan properti teknis (Font, Copyright, HEX Color) secara mandiri.
+- Minta user untuk mengunggah atau memindahkan file Company Profile (PDF) langsung ke dalam root folder proyek.
+- **Ekstraksi Aset Visual:** Setelah file PDF berada di folder proyek, Anda WAJIB menjalankan perintah terminal: `python .agents/skills/landing_page_generator/scripts/extract_assets.py <path-to-pdf> landing-pages/<seo-slug>/public/extracted` untuk mengekstrak gambar dan logo.
+- Baca output hasil ekstraksi. Anda akan mendapatkan daftar path gambar lokal (contoh: `/extracted/img_page1_1.png`). Gunakan path lokal ini nantinya untuk mengisi `logo_url` dan `image_url` pada `config.json`.
+- Baca teks dokumen PDF tersebut secara mendalam, lalu petakan (ekstrak) isinya ke dalam 9 elemen data fundamental (Q1-Q9) sesuai kriteria di `reference/intake.md` sebagai *internal checklist* Anda.
+- **Deteksi Logo:** Cek hasil ekstraksi gambar. Jika ada gambar yang terlihat seperti logo, gunakan path-nya. Jika tidak ada / ragu, WAJIB gunakan Logo Teks (teks + Phosphor Icon) sebagai fallback.
+- DILARANG melangkah ke Modul 1 sebelum ekstraksi data teks dan aset visual (script) dari PDF selesai. AI diwajibkan untuk mengotomatisasikan properti teknis (Font, Copyright, HEX Color) secara mandiri.
 
 #### GATE 0.5 — DESIGN ADVISOR CHECK (Kondisional)
 
