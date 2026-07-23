@@ -3,6 +3,19 @@
 Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruksi. Tulis konten pemasaran seolah-olah Anda adalah *copywriter* kelas atas yang berfokus pada konversi penjualan. Pastikan gaya bahasa selalu mematuhi gaya bahasa (Tone of Voice) yang diasumsikan dan DILARANG mengandung kata-kata berkonotasi buruk (banned content).
 
 ## Panduan Visual (Warna & Tipografi)
+
+### Hierarki Prioritas Sumber Data Visual (Wajib Diikuti Berurutan)
+
+AI wajib mengisi properti visual `config.json` menggunakan sumber data dengan urutan prioritas berikut. Gunakan sumber tertinggi yang tersedia; turun ke sumber berikutnya hanya jika sumber di atasnya tidak tersedia.
+
+| Prioritas | Sumber | Kondisi |
+|---|---|---|
+| **1 (Tertinggi)** | Data eksplisit dari PDF (Q7) | Ada HEX code atau nama warna brand resmi |
+| **2** | Rekomendasi Design Advisor (`search.py`) | Q7 tidak eksplisit, Design Advisor dipanggil |
+| **3 (Terendah)** | AI generate mandiri | Kedua sumber di atas gagal/tidak tersedia |
+
+> ⚠️ AI DILARANG menggunakan sumber Prioritas 3 jika Design Advisor sudah berhasil dipanggil dan memberikan output yang valid.
+
 - **Prioritas Warna User:** Jika warna brand terdeteksi di PDF atau diberikan user (`[Q7]`), gunakan warna tersebut sebagai `primary_color` dan `secondary_color`.
 - **Koreksi Kontras & Visibilitas Teks (Light/Dark Adjustment):** 
   - AI WAJIB secara otomatis melakukan koreksi warna terang/gelap demi visibilitas teks. Jika `primary_color` bernuansa gelap (misal Navy `#0F172A`, Charcoal, Dark Slate), `secondary_color` untuk teks/elemen sekunder HARUS diatur ke warna terang/putih (`#FFFFFF` atau `#F8FAFC`). Jika `primary_color` terang, `secondary_color` HARUS kontras dan cukup gelap. DILARANG KERAS membiarkan dua warna gelap atau dua warna terang dipasangkan bersamaan!

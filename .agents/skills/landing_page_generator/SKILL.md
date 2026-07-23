@@ -36,6 +36,36 @@ Pola komponen P1 hingga P8 wajib berurutan secara ketat dari atas ke bawah:
 - **Deteksi Logo:** Cek apakah terdapat tautan/deskripsi logo eksplisit. Jika ada dan meyakinkan, gunakan. Jika tidak ada / ragu, WAJIB gunakan Logo Teks (teks + Phosphor Icon) sebagai fallback (user dapat menggantinya nanti).
 - DILARANG melangkah ke Modul 1 sebelum ekstraksi data dari PDF selesai. AI diwajibkan untuk mengotomatisasikan properti teknis (Font, Copyright, HEX Color) secara mandiri.
 
+#### GATE 0.5 — DESIGN ADVISOR CHECK (Kondisional)
+
+Setelah ekstraksi Q1-Q9 selesai, AI wajib mengevaluasi kecukupan data visual menggunakan rule berikut:
+
+**Kriteria "DATA VISUAL TIDAK CUKUP" (panggil Design Advisor):**
+Kondisi ini terpenuhi jika SALAH SATU dari berikut terjadi:
+- [ ] Q7 kosong, ambigu (hanya "biru", "hijau" tanpa hex), atau tidak ditemukan di PDF
+- [ ] Tidak ada nama font yang disebutkan secara eksplisit di PDF
+- [ ] Tidak ada kata kunci gaya visual eksplisit (minimalis, modern, klasik, dll)
+
+**Kriteria "DATA VISUAL CUKUP" (lewati Design Advisor):**
+Semua kondisi berikut terpenuhi:
+- Q7 berisi kode warna HEX eksplisit (contoh: `#1A2B3C`) atau nama warna brand resmi yang terverifikasi
+- PDF menyebutkan nama font spesifik (contoh: "menggunakan Montserrat")
+
+**Jika DATA VISUAL TIDAK CUKUP:**
+AI wajib memanggil Design Advisor dengan menjalankan script berikut:
+
+```powershell
+python ".agents/skills/ui-ux-pro-max/scripts/search.py" "[Q1_industri] [Q2_target_audience]" --design-system
+```
+
+Ganti `[Q1_industri]` dengan jenis industri bisnis (contoh: "spa wellness lokal", "konsultan hukum", "startup SaaS B2B").
+Ganti `[Q2_target_audience]` dengan target audiens jika relevan (contoh: "ibu rumah tangga", "eksekutif korporat").
+
+Setelah mendapat output, ekstrak data visual sesuai panduan di `reference/design-advisor.md`.
+
+**Jika DATA VISUAL CUKUP:**
+Lewati langkah ini. Gunakan data Q7 langsung sebagai `primary_color` dan lanjut ke Modul 1.
+
 ### MODUL 1 — Company Profile Analyzer
 - Analisis profil bisnis dari data Q1-Q9: Ekstrak Value Proposition, USP, Target Market, serta tautan CTA (dari Q6), dan tentukan Tone of Voice secara otonom berdasarkan audiens target.
 
