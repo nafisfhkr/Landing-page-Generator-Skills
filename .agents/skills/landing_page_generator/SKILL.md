@@ -31,8 +31,9 @@ Pola komponen P1 hingga P8 wajib berurutan secara ketat dari atas ke bawah:
 ## Workflow Eksekusi AI (SEO Engine Mode)
 
 ### GATE 0 — INTAKE FORM
-- Minta user untuk mengunggah file Company Profile (PDF). Baca dokumen tersebut secara mendalam, lalu petakan (ekstrak) isinya ke dalam 9 elemen data fundamental (Q1-Q9) sesuai kriteria di `reference/intake.md` sebagai *internal checklist* Anda.
-- **Ekstraksi Logo & Aset:** AI cukup mendeteksi tautan logo jika tertulis di PDF. Jika tidak ada di PDF, AI cukup bertanya/meminta logo secara terpisah atau menggunakan *fallback* logo teks elegan. Hindari script penarik gambar.
+- Minta user untuk mengunggah file Company Profile (PDF).
+- Baca dokumen PDF tersebut secara mendalam, lalu petakan (ekstrak) isinya ke dalam 9 elemen data fundamental (Q1-Q9) sesuai kriteria di `reference/intake.md` sebagai *internal checklist* Anda.
+- **Deteksi Logo:** Cek apakah terdapat tautan/deskripsi logo eksplisit. Jika ada dan meyakinkan, gunakan. Jika tidak ada / ragu, WAJIB gunakan Logo Teks (teks + Phosphor Icon) sebagai fallback (user dapat menggantinya nanti).
 - DILARANG melangkah ke Modul 1 sebelum ekstraksi data dari PDF selesai. AI diwajibkan untuk mengotomatisasikan properti teknis (Font, Copyright, HEX Color) secara mandiri.
 
 ### MODUL 1 — Company Profile Analyzer

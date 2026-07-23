@@ -3,7 +3,9 @@
 Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruksi. Tulis konten pemasaran seolah-olah Anda adalah *copywriter* kelas atas yang berfokus pada konversi penjualan. Pastikan gaya bahasa selalu mematuhi gaya bahasa (Tone of Voice) yang diasumsikan dan DILARANG mengandung kata-kata berkonotasi buruk (banned content).
 
 ## Panduan Visual (Warna & Tipografi)
-- **Prioritas Warna User:** Jika warna brand terdeteksi di PDF atau diberikan user (`[Q7]`), gunakan warna tersebut sebagai `primary_color` dan `secondary_color`. Selalu pastikan kontras teks di atas warna latar belakang tersebut aman dan mudah dibaca (contrast ratio tinggi).
+- **Prioritas Warna User:** Jika warna brand terdeteksi di PDF atau diberikan user (`[Q7]`), gunakan warna tersebut sebagai `primary_color` dan `secondary_color`.
+- **Koreksi Kontras & Visibilitas Teks (Light/Dark Adjustment):** 
+  - AI WAJIB secara otomatis melakukan koreksi warna terang/gelap demi visibilitas teks. Jika `primary_color` bernuansa gelap (misal Navy `#0F172A`, Charcoal, Dark Slate), `secondary_color` untuk teks/elemen sekunder HARUS diatur ke warna terang/putih (`#FFFFFF` atau `#F8FAFC`). Jika `primary_color` terang, `secondary_color` HARUS kontras dan cukup gelap. DILARANG KERAS membiarkan dua warna gelap atau dua warna terang dipasangkan bersamaan!
 - **AI-Generated Colors (Jika Tidak Terdeteksi di PDF):** 
   - AI hanya diperbolehkan menentukan warna jika informasi ini tidak terdapat pada PDF. 
   - **DILARANG KERAS** menggunakan warna primer murni kasar/generik (seperti merah terang `#FF0000`, hijau neon `#00FF00`, kuning murni `#FFFF00`, dll.).
@@ -36,8 +38,7 @@ Panduan ini wajib digunakan oleh AI saat menyusun struktur JSON di Fase Konstruk
   - **Agitation:** "Kipas" masalah tersebut agar terasa mendesak (Apa ruginya jika tidak diselesaikan?).
   - **Solution:** Perkenalkan brand ini sebagai pahlawan jalan keluar instan.
 - **Visual & Gambar:** 
-  - AI memeriksa ketersediaan aset gambar pada PDF. Jika gambar tidak terdapat pada PDF, tawarkan pilihan: mencarikan dari Unsplash atau men-generate gambar AI.
-  - Jika disetujui, sediakan gambar berkualitas tinggi yang relevan. DILARANG KERAS menggunakan `source.unsplash.com`. Gunakan format URL terverifikasi `https://images.unsplash.com/photo-[ID]?q=80&w=1080` atau placeholder andal seperti `https://picsum.photos/1080/720?random=[1-10]`.
+  - AI WAJIB menyertakan gambar berkualitas tinggi yang relevan dengan masalah/solusi. DILARANG KERAS menggunakan `source.unsplash.com`. Gunakan format URL terverifikasi `https://images.unsplash.com/photo-[ID]?q=80&w=1080` atau placeholder andal seperti `https://picsum.photos/1080/720?random=[1-10]`.
   - **Wajib menentukan `"image_position"` (left | right) untuk membentuk Z-Pattern (Pola Menyambung Selang-Seling):** AI harus memeriksa tata letak Hero. Jika Hero meletakkan gambar di sebelah kanan (seperti pada layout `split-left`), maka `"image_position"` pada seksi PAS ini harus diatur ke `"left"` (gambar di sebelah kiri), begitupun sebaliknya. Ini mencegah visual landing page menjadi berat sebelah.
   - Seksi PAS ini bersifat opsional gambarnya. Jika user tidak menghendaki gambar, `"image_url"` dan `"image_urls"` dikosongkan.
 

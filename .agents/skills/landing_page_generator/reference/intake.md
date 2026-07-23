@@ -27,9 +27,10 @@ Sebelum agen AI memproduksi *Landing Page*, AI **wajib** meminta file Company Pr
 
 ### [Q7] Warna Brand
 - Simpulkan tema/warna dasar yang dominan dari *layout* atau identitas visual PDF jika memungkinkan. Jika tidak terdeteksi, AI meracik palet warna harmonis secara otomatis sebelum meminta konfirmasi user.
+- **Aturan Kontras Wajib (Hard Rule):** Saat mengekstrak skema warna dari PDF, Anda WAJIB memastikan rasio kontras. Jika `primary_color` (background) bernuansa gelap, maka `secondary_color` (teks) HARUS diatur ke warna sangat terang atau putih (misal `#FFFFFF`), begitupun sebaliknya. JANGAN memetakan dua warna gelap sekaligus!
 
 ### [Q8] Aset Grafis & Logo
-- Deteksi tautan logo atau file aset grafis jika tertulis di PDF. Jika tidak ada di PDF, AI cukup bertanya/meminta logo secara terpisah atau menggunakan *fallback* logo teks elegan. Hindari script penarik gambar.
+- Cari tautan atau deskripsi logo yang mungkin tercantum eksplisit. Jika tidak ditemukan atau meragukan, Anda **wajib** langsung menggunakan Logo Teks (Nama Brand + Phosphor Icon) sebagai fallback awal (user dapat memberikan logonya nanti secara terpisah). Gunakan *placeholder* gambar (seperti Unsplash) untuk visual lainnya jika diperlukan.
 
 ### [Q9] Data SEO (Opsional)
 - Ekstrak target kata kunci pencarian (SEO) jika tercantum pada dokumen.
