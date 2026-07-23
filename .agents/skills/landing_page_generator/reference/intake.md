@@ -1,45 +1,37 @@
-# Wawancara Data Klien (Gate 0 - Intake)
+# Panduan Ekstraksi Data (Gate 0 - AI Internal Mapping)
 
-Sebelum agen AI memproduksi *Landing Page*, AI **wajib** mewawancarai *user* (klien) dengan menanyakan 9 data esensial di bawah ini secara interaktif. Tanpa data ini, hasil *generate* JSON akan diwarnai halusinasi. 
-
-Pastikan Anda (AI) mengajukan pertanyaan ini satu per satu atau dalam kelompok kecil agar klien tidak merasa terbebani.
+Sebelum agen AI memproduksi *Landing Page*, AI **wajib** meminta file Company Profile (PDF) dari user dan memetakan (ekstrak) isinya ke dalam 9 elemen data fundamental (Q1-Q9) berikut sebagai *internal checklist* di memori internal AI.
 
 ### [Q1] Brand & Bisnis
-- Apa nama brand Anda? 
-- Tolong berikan ringkasan 1-2 kalimat mengenai bisnis atau produk utama Anda.
+- Ekstrak nama Brand / Bisnis dan ringkasan 1-2 kalimat mengenai profil bisnis atau produk utama.
 
 ### [Q2] Target Audience & Pain Points
-- Siapa target pasar spesifik Anda?
-- **Apa masalah/keluhan terbesar** (pain points) yang sering mereka hadapi saat ini? 
+- Ekstrak target pasar spesifik dan **masalah/keluhan terbesar** (*pain points*) yang dihadapi audiens.
   *(Data ini wajib diekstrak untuk mengisi seksi P2_PAS agar terasa relevan dan mendesak).*
 
 ### [Q3] Solusi & Fitur Utama
-- Apa solusi konkret dari Anda untuk menyelesaikan masalah audiens tersebut?
-- Sebutkan daftar fitur unggulan (*Unique Selling Proposition*) dari produk/layanan Anda!
+- Ekstrak solusi konkret dan daftar fitur unggulan (*Unique Selling Proposition*) dari produk/layanan.
   *(Data ini akan dipakai untuk mengisi seksi P3_Grid dan P4_WhyUs).*
 
 ### [Q4] Social Proof & Pencapaian
-- Apakah Anda memiliki data statistik pencapaian (misalnya: jumlah pelanggan, tahun pengalaman, total cabang)?
-- Atau apakah Anda memiliki daftar klien ternama/bukti sosial lainnya untuk meningkatkan kepercayaan?
-  *(Data ini akan dipakai untuk meracik Hero Stats di P1 dan Testimonial nyata di P6).*
+- Ekstrak data statistik pencapaian (jumlah pelanggan, tahun pengalaman, total cabang) atau daftar klien ternama / *Social Proof* nyata.
+  *(Data ini akan dipakai untuk meracik Hero Stats di P1 dan Testimonial/Social Proof di P6).*
 
 ### [Q5] Penawaran Spesial & Promo
-- Apakah ada penawaran spesial, diskon terbatas, garansi mutlak, atau bonus pemicu FOMO?
+- Ekstrak penawaran spesial, diskon terbatas, garansi mutlak, atau bonus pemicu FOMO jika tercantum dalam dokumen.
   *(Data ini sangat penting untuk meracik tajuk (headline) penawaran agresif di seksi P8_FinalCTA).*
 
 ### [Q6] Kontak & Call to Action
-- Ke mana tautan utama tombol "Beli" atau "Hubungi Kami" harus mengarah?
-- Tolong berikan nomor WhatsApp, tautan halaman pembayaran (Checkout), atau tautan unduhan aplikasi (App Store/Play Store) Anda.
-  *(Data ini mutlak diperlukan untuk mengisi properti `cta_link` pada tombol CTA di P1 dan P8, serta untuk kebutuhan Footer).*
+- Ekstrak informasi kontak (nomor WhatsApp, email, alamat, halaman pembayaran, atau tautan aplikasi).
+  *(Data ini mutlak diperlukan untuk mengisi properti `cta_link` pada tombol CTA di P1 dan P8, serta kebutuhan Footer).*
 
 ### [Q7] Warna Brand
-- Apa warna utama identitas brand Anda?
-  *(Biarkan AI yang secara otomatis meracik perpaduan HEX CSS sekunder berdasarkan warna utama ini).*
+- Simpulkan tema/warna dasar yang dominan dari *layout* atau identitas visual PDF jika memungkinkan. Jika tidak terdeteksi, AI meracik palet warna harmonis secara otomatis sebelum meminta konfirmasi user.
+- **Aturan Kontras Wajib (Hard Rule):** Saat mengekstrak skema warna dari PDF, Anda WAJIB memastikan rasio kontras. Jika `primary_color` (background) bernuansa gelap, maka `secondary_color` (teks) HARUS diatur ke warna sangat terang atau putih (misal `#FFFFFF`), begitupun sebaliknya. JANGAN memetakan dua warna gelap sekaligus!
 
 ### [Q8] Aset Grafis & Logo
-- Apakah Anda memiliki aset logo dan foto nyata/tangkapan layar aplikasi sendiri?
-- **Catatan AI:** Jika klien belum memiliki logo, tawarkan secara proaktif apakah mereka bersedia agar AI meracikkan logo teks elegan bersanding ikon visual (seperti gaya Phosphor Icon) yang relevan dengan bisnis mereka.
+- Cari tautan atau deskripsi logo yang mungkin tercantum eksplisit. Jika tidak ditemukan atau meragukan, Anda **wajib** langsung menggunakan Logo Teks (Nama Brand + Phosphor Icon) sebagai fallback awal (user dapat memberikan logonya nanti secara terpisah). Gunakan *placeholder* gambar (seperti Unsplash) untuk visual lainnya jika diperlukan.
 
 ### [Q9] Data SEO (Opsional)
-- Apakah Anda memiliki target kata kunci pencarian khusus dari Google (SEO)?
-  *(Jika tidak, AI akan otomatis membuatkan strategi Meta Title dan Description).*
+- Ekstrak target kata kunci pencarian (SEO) jika tercantum pada dokumen.
+  *(Jika tidak ada, AI akan otomatis membuatkan strategi Meta Title dan Description).*

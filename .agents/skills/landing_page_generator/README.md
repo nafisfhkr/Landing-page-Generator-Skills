@@ -8,7 +8,7 @@ Berikut adalah fungsi spesifik dari masing-masing *file* yang menggerakkan *skil
 
 - `SKILL.md`: **Otak Utama**. Berisi tata cara operasional tingkat tinggi (Modul 1-5). Jika Anda ingin mengubah urutan kerja AI secara makro, ubahlah file ini.
 - `reference/`
-  - `intake.md`: Formulir "wawancara awal" yang digunakan AI pada *Gate 0*. Mengandung poin-poin krusial yang wajib dijawab klien sebelum AI mulai bekerja.
+  - `intake.md`: Panduan ekstraksi data yang digunakan AI pada *Gate 0*. Mengandung 9 elemen data fundamental (Q1-Q9) yang diekstrak dari Company Profile (PDF).
   - `schema.json`: Kontrak konfigurasi mutlak (*Configuration Contract*). AI tidak boleh merancang JSON di luar bidang (*fields*) yang diizinkan skema ini.
   - `section-sop.md`: Standar Operasional Prosedur (SOP) Copywriting. Menuntun AI agar tidak *halu*, berisi aturan gaya penulisan, batas kalimat, dan variasi komponen (P1-P8).
   - `layout-rules.md`: Pedoman estetika dan ukuran pembatas teks. Mengontrol logika pengambilan keputusan tata letak (*layout*) berdasarkan batas ruang di *mobile*.
@@ -17,8 +17,8 @@ Berikut adalah fungsi spesifik dari masing-masing *file* yang menggerakkan *skil
 
 Jangan menambahkan *file* pendukung baru tanpa menyambungkannya ke dalam ekosistem. Jika Anda perlu mengubah atau menambah kapabilitas, ikuti rute berikut:
 
-### 1. Mengubah Pertanyaan Wawancara Awal
-Jika Anda membutuhkan data tambahan dari klien sebelum *landing page* dibuat (misal: "Apakah Anda melayani pengiriman luar kota?"):
+### 1. Mengubah Skema Ekstraksi Data (Intake)
+Jika Anda membutuhkan data tambahan dari dokumen Company Profile (PDF) sebelum *landing page* dibuat (misal: "Apakah Anda melayani pengiriman luar kota?"):
 - Edit **`reference/intake.md`**.
 - Jelaskan pada AI untuk mengekstrak data tersebut dan menaruhnya di seksi yang tepat.
 
