@@ -18,7 +18,8 @@ AI wajib mengisi properti visual `config.json` menggunakan sumber data dengan ur
 
 - **Prioritas Warna User:** Jika warna brand terdeteksi di PDF atau diberikan user (`[Q7]`), gunakan warna tersebut sebagai `primary_color` dan `secondary_color`.
 - **Koreksi Kontras & Visibilitas Teks (Light/Dark Adjustment):** 
-  - AI WAJIB secara otomatis melakukan koreksi warna terang/gelap demi visibilitas teks. Jika `primary_color` bernuansa gelap (misal Navy `#0F172A`, Charcoal, Dark Slate), `secondary_color` untuk teks/elemen sekunder HARUS diatur ke warna terang/putih (`#FFFFFF` atau `#F8FAFC`). Jika `primary_color` terang, `secondary_color` HARUS kontras dan cukup gelap. DILARANG KERAS membiarkan dua warna gelap atau dua warna terang dipasangkan bersamaan!
+  - AI WAJIB secara otomatis melakukan koreksi warna terang/gelap demi visibilitas teks. Jika `primary_color` bernuansa gelap (misal Navy `#0F172A`, Charcoal, Dark Slate), `secondary_color` untuk teks/elemen sekunder HARUS diatur ke warna terang/putih (`#FFFFFF` atau `#F8FAFC`). Jika `primary_color` terang, `secondary_color` HARUS kontras dan gelap (misal `#0F172A`). 
+  - **DILARANG KERAS** membiarkan dua warna gelap atau dua warna terang dipasangkan bersamaan! Jika Anda menghasilkan dua warna yang tingkat kecerahannya mirip, seksi seperti Final CTA (P8) akan memiliki warna teks yang sama persis dengan warna background-nya dan menjadi tidak terbaca. Selalu hasilkan sepasang warna dengan kontras tinggi (satu terang, satu gelap).
 - **AI-Generated Colors (Jika Tidak Terdeteksi di PDF):** 
   - AI hanya diperbolehkan menentukan warna jika informasi ini tidak terdapat pada PDF. 
   - **DILARANG KERAS** menggunakan warna primer murni kasar/generik (seperti merah terang `#FF0000`, hijau neon `#00FF00`, kuning murni `#FFFF00`, dll.).
@@ -127,7 +128,7 @@ AI wajib mengisi properti visual `config.json` menggunakan sumber data dengan ur
   2. **Tidak** ➔ **Apakah ada *Social Proof* (angka pengguna/daftar klien)?** ➔ **Ya:** Pivot fungsi P6 menjadi "Fakta Kesuksesan / Social Proof".
   3. **Tidak** ➔ Kosongkan (*drop*) seksi P6 dari array JSON (`"testimonial": null` atau tidak dicantumkan). AI **dilarang keras** mengarang *dummy testimonial*.
 - **Visual & Gambar:**
-  - Jika P6 ditampilkan sebagai testimonial ulasan orang, wajib menyediakan `"avatar_url"` berisi gambar foto wajah orang nyata berukuran kecil (misal: stok foto wajah dari Unsplash `https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&h=150&q=80` atau avatar premium). DILARANG dikosongkan jika item ulasan ada.
+  - Jika P6 ditampilkan sebagai testimonial ulasan orang, wajib menyediakan `"avatar_url"`. **DILARANG KERAS** menggunakan foto wajah fiktif/orang tak dikenal dari Unsplash. Sebagai gantinya, gunakan layanan **UI Avatars** untuk menghasilkan gambar inisial nama klien secara otomatis. Format: `https://ui-avatars.com/api/?name=[Nama+Klien]&background=random&color=fff&size=150`. DILARANG dikosongkan jika item ulasan ada.
 
 ## [P7] FAQ (Akordion)
 - **Tujuan:** Menghilangkan pertanyaan di benak klien yang berpotensi membatalkan pembelian.
