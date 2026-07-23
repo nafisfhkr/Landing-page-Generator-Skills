@@ -1,16 +1,16 @@
 ---
 name: landing_page_generator
-description: Generate landing page vertikal modern beranimasi scroll berbasis Next.js. Pakai saat user minta buatkan landing page. Wajib merender struktur 8 komponen baku (P1-P8) dan dipicu oleh data Q1-Q7. Format output JSON config diletakkan di template Next.js.
+description: Generate landing page vertikal modern beranimasi scroll berbasis Next.js. Pakai saat user minta buatkan landing page. Wajib merender struktur 8 komponen baku (P1-P8) dan dipicu oleh data Q1-Q9. Format output JSON config diletakkan di template Next.js.
 ---
 
 # Landing Page Generator (Next.js Factory Pattern)
 
-Skill agentik untuk men-generate **Landing Page bisnis/brand** modern bergaya *scroll* vertikal berbasis Next.js, menggunakan data (Q1-Q7) dan komposisi kaku (P1-P8).
+Skill agentik untuk men-generate **Landing Page bisnis/brand** modern bergaya *scroll* vertikal berbasis Next.js, menggunakan data (Q1-Q9) dan komposisi kaku (P1-P8).
 
 ## Prinsip (Jangan Dilanggar)
 1. **Satu Identitas Visual:** Semua seksi terikat oleh `--primary-color` dan `--secondary-color` di `globals.css` serta CSS Modules per komponen.
 2. **Scroll Vertikal Murni:** Gunakan layout web vertikal dengan komponen React Next.js (App Router).
-3. **Data-Driven (GATE 0):** DILARANG memulai jika 7 elemen fundamental data Q1-Q7 belum terkumpul.
+3. **Data-Driven (GATE 0):** DILARANG memulai jika 9 elemen fundamental data Q1-Q9 belum terkumpul.
 4. **Output DI LUAR folder skill:** Duplikasi folder `template/` ke `landing-pages/<seo-slug>/` lalu letakkan `config.json` di `landing-pages/<seo-slug>/config/config.json`.
 
 ## Pola Komposisi Wajib (Struktur Baku P1 - P8)
@@ -31,13 +31,13 @@ Pola komponen P1 hingga P8 wajib berurutan secara ketat dari atas ke bawah:
 ## Workflow Eksekusi AI (SEO Engine Mode)
 
 ### GATE 0 — INTAKE FORM
-- Tanyakan 7 poin data fundamental bisnis (Q1-Q7) berdasarkan panduan `reference/intake.md` kepada user. Tunggu konfirmasi. DILARANG melangkah ke Modul 1 sebelum data lengkap. AI diwajibkan untuk mengotomatisasikan properti teknis (Font, Copyright, HEX Color, Default CTA) secara mandiri.
+- Tanyakan 9 poin data fundamental bisnis (Q1-Q9) berdasarkan panduan `reference/intake.md` kepada user. Tunggu konfirmasi. DILARANG melangkah ke Modul 1 sebelum data lengkap. AI diwajibkan untuk mengotomatisasikan properti teknis (Font, Copyright, HEX Color) secara mandiri.
 
 ### MODUL 1 — Company Profile Analyzer
-- Analisis profil bisnis dari data Q1-Q6: Ekstrak Value Proposition, USP, Target Market, dan tentukan Tone of Voice secara otonom berdasarkan audiens target.
+- Analisis profil bisnis dari data Q1-Q9: Ekstrak Value Proposition, USP, Target Market, serta tautan CTA (dari Q6), dan tentukan Tone of Voice secara otonom berdasarkan audiens target.
 
 ### MODUL 2 — SEO Keyword Planner (Dual-Mode)
-- **Cek Data Q7:**
+- **Cek Data Q9 (SEO):**
   - Jika user memberikan raw data (GSC/Keyword Planner): Prioritaskan *Opportunity Keywords* (CTR rendah/Impression tinggi).
   - Jika user TIDAK ADA data: Hasilkan perkiraan *Primary Buying Keyword* dan 5-10 *LSI Keywords* berdasarkan industri klien. Tandai ini sebagai "Estimasi AI".
 - Output: Sajikan rumusan strategi keyword Anda ke user.
@@ -55,7 +55,7 @@ Pola komponen P1 hingga P8 wajib berurutan secara ketat dari atas ke bawah:
 - Susun *copywriting* dan data secara berurutan sesuai pedoman `reference/section-sop.md` dan panduan batas karakter/keputusan tata letak di `reference/layout-rules.md`.
 - Wajib menambahkan objek `"seo"` pada JSON config dengan meta tag lengkap, slug, dan Structured Data type (JSON-LD).
 - **Desain & Spacing Dinamis (Anti-AI-Slop):** 
-  - AI wajib menentukan properti `"layout_variant"` pada seksi Hero, PAS, dan Grid Layanan dengan memilih secara variatif.
+  - AI **WAJIB** menentukan properti `"layout_variant"` pada seksi Hero, PAS, dan Grid secara **acak dan agresif bervariasi**. JANGAN melulu menggunakan `stack` atau `cards`! Untuk `P2_PAS`, putar pilihan secara merata antara `stack`, `cards`, `simple`, `timeline`, dan `minimalist` (BACA KETENTUAN DI `layout-rules.md`). Setiap hasil generate landing page harus terlihat unik!
   - AI wajib merumuskan `"section_title"` dan `"section_subtitle"` yang kreatif dan spesifik untuk setiap seksi P2 hingga P6 berdasarkan karakteristik bisnis klien.
   - **Z-Pattern Layout & Gambar:** Wajib menggunakan **Phosphor Icons** (`ph ph-[icon-name]`) secara global. Atur tata letak gambar pada seksi PAS (P2), Why Us (P4), dan Final CTA (P7) secara menyilang bergantian posisi (kiri/kanan) lewat properti `"image_position"` (left/right) untuk membentuk pola-Z visual yang dinamis.
   - **Aturan Aset Gambar (PENTING):** AI wajib menanyakan ketersediaan gambar pribadi terlebih dahulu. Jika user tidak memiliki gambar, tawarkan pilihan: mencarikan dari Unsplash atau men-generate gambar AI. DILARANG KERAS menggunakan `source.unsplash.com` (karena sudah ditutup/blank). AI wajib menggunakan format URL terverifikasi `https://images.unsplash.com/photo-[ID]?q=80&w=1080` atau placeholder andal `https://picsum.photos/1080/720?random=[1-10]`.
