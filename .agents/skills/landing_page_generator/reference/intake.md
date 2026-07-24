@@ -30,7 +30,7 @@ Sebelum agen AI memproduksi *Landing Page*, AI **wajib** meminta file Company Pr
 - **Aturan Kontras Wajib (Hard Rule):** Saat mengekstrak skema warna dari PDF, Anda WAJIB memastikan rasio kontras. Jika `primary_color` (background) bernuansa gelap, maka `secondary_color` (teks) HARUS diatur ke warna sangat terang atau putih (misal `#FFFFFF`), begitupun sebaliknya. JANGAN memetakan dua warna gelap sekaligus!
 
 ### [Q8] Aset Grafis & Logo
-- Cari tautan atau deskripsi logo yang mungkin tercantum eksplisit. Jika tidak ditemukan atau meragukan, Anda **wajib** langsung menggunakan Logo Teks (Nama Brand + Phosphor Icon) sebagai fallback awal (user dapat memberikan logonya nanti secara terpisah). Gunakan *placeholder* gambar (seperti Unsplash) untuk visual lainnya jika diperlukan.
+- Pilih logo dan gambar pendukung dari daftar path lokal hasil ekstraksi script `extract_assets.py`. Jika script gagal mengekstrak apapun atau PDF murni teks, Anda **wajib** langsung menggunakan Logo Teks (Nama Brand + Phosphor Icon) sebagai fallback awal (user dapat memberikan logonya nanti secara terpisah). Gunakan *placeholder* gambar untuk visual lainnya hanya jika diperlukan.
 
 ### [Q9] Data SEO (Opsional)
 - Ekstrak target kata kunci pencarian (SEO) jika tercantum pada dokumen.
